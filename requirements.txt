@@ -1,2 +1,2 @@
-# Resolve and pin a tested release after the first successful Zensical build.
-zensical
+# Pinned to the release verified by the cloud build (Python 3.12, 2026-12-18). Upgrade deliberately: rebuild, run checks, update this pin.
+zensical==0.1.7

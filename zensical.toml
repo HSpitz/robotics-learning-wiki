@@ -1,7 +1,9 @@
 [project]
 site_name = "Robotics Learning Wiki"
 site_description = "A practical learning wiki for VEX V5 robotics. Development preview."
-# Set site_url to your actual public URL when deploying. Relative links work without it.
+# Default GitHub Pages project URL for HSpitz/robotics-learning-wiki. Confirm under Settings -> Pages after enabling;
+# update if a custom domain or different owner/repository name is used. Page content links stay relative.
+site_url = "https://hspitz.github.io/robotics-learning-wiki/"
 use_directory_urls = true
 extra_css = ["assets/stylesheets/wiki.css"]
 extra_javascript = ["assets/javascripts/roadmap.js", "assets/javascripts/widgets.js"]
