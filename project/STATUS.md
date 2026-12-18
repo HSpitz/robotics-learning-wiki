@@ -1,4 +1,12 @@
-# Status — 2026-12-18, cloud baseline verification (PR from `claude/epic-rubin-yu4ggp`)
+# Status — 2026-12-18, baseline deployed; preparing educational pilots
+
+## Current state and next action
+
+- Repository HSpitz/robotics-learning-wiki: initial baseline PR #1 merged into `main` (`71ba059bcd778501a13ff061897a178bf7383566`). GitHub Actions [publishing run](https://github.com/HSpitz/robotics-learning-wiki/actions/runs/50349204830) and Pages deployment both completed successfully. Live URL configured as https://hspitz.github.io/robotics-learning-wiki/; owner review of the actual site, on real devices and school network where relevant, is not verified.
+- ChatGPT GitHub connection confirmed. Owner requested conversational management and fewer administrative chats; new workflow/instructions consolidate responsibilities without changing site or curriculum. Follow WORKFLOW.md. Project-only memory is not required; prefer default if necessary for tools. Owner to refresh project settings with updated instructions once approved; static uploaded project sources are fallback snapshots.
+- Next: confirm owner's baseline review; begin P1 First Robot Program in a focused chat, then A3 and M3 pilot development. Discuss lesson scope and significant educational decisions before drafting final learner content. No new site/curriculum changes in this documentation-only update.
+
+## Baseline cloud validation (historical results from PR #1)
 
 ## Completed
 
@@ -30,23 +38,21 @@
 | Console / HTTP | no JS errors; no failed requests other than a deliberate 404 probe |
 | Prototype comparison | `project/prototypes/roadmap-preview-v2.html` opened beside the build (see differences below) |
 
-## Not verified / limitations
+## Baseline limitations (historical report, with current CI/deployment update above)
 
-- **GitHub Actions has not run on GitHub.** The workflow was checked for YAML validity, the same command sequence was run locally on 3.12, and action versions were compared with the official Zensical publishing guide (checkout v7, setup-python v6, upload-pages-artifact v5, deploy-pages v5, configure-pages v6 all match). Whether the first CI run passes will be visible on this PR. GitHub's own Pages documentation was not reachable from the cloud environment (host not allowed), so the Pages settings steps rely on the Zensical guide and README.
-- **No live site.** `has_pages` is false for the repository, so Pages is not enabled and no deployment exists. A passing PR build does not publish anything.
+- **At time of baseline PR preparation, GitHub Actions had not run on GitHub.** (Superseded: CI and publishing succeeded after merge.) The workflow was checked for YAML validity, the same command sequence was run locally on 3.12, and action versions were compared with the official Zensical publishing guide (checkout v7, setup-python v6, upload-pages-artifact v5, deploy-pages v5, configure-pages v6 all match). Whether the first CI run passes will be visible on this PR. GitHub's own Pages documentation was not reachable from the cloud environment (host not allowed), so the Pages settings steps rely on the Zensical guide and README.
+- **At time of baseline PR preparation, no live site existed.** (Superseded: deployment run succeeded after merge; owner live review remains to be confirmed.) A passing PR build alone does not publish anything.
 - The `site_url` is the standard `<owner>.github.io/<repo>/` form derived from the repository; the Pages API was not accessible, so confirm it under Settings → Pages once enabled (change it if a custom domain or different name is used). The 404 page's absolute URLs could not be exercised on the real host.
 - Not tested: Firefox/Safari, touch devices or real phones (390/320 px emulation in Chromium only), screen readers, school network filtering, Windows. Visuals were inspected from screenshots by the agent, not by the owner.
 - **Differences from the approved prototype (owner decision, not changed):** the generated page has a plainer intro (no "64 skills / 15 steps / All topics open" meta line or callout box), no arrowheads on connector lines, shorter beginner-path caption, and the Zensical theme's navigation/search replaces the prototype's custom sidebar/header. Structure (vertical beginner path, 2-column optional groups, previews) matches. Dark mode only follows the manual toggle, not the OS preference, because the palette has no `media` setting (add `media = "(prefers-color-scheme: ...)"` if wanted).
 - The roadmap page's search index includes the concatenated node card text, so some snippets look noisy. Cosmetic; not changed.
 - Instant navigation, `zensical serve` and PR preview hosting were not evaluated (deliberately not enabled per ARCHITECTURE.md).
 
-## Next (owner)
+## Remaining checks
 
-1. Review and merge this PR (CI should build without deploying; deploy job is skipped on PRs).
-2. **Enable Pages:** repository **Settings → Pages → Build and deployment → Source: GitHub Actions**. If the first push to `main` ran before this was set, re-run the failed workflow (Actions → Build and publish wiki → Re-run) or use *Run workflow*.
-3. Open the Pages URL shown by the deploy job; confirm it equals `site_url` in `zensical.toml`; review sidebar, search, roadmap preview, mobile, dark mode and calculator on a real device and on the school network if relevant.
-4. Decide on the prototype differences above (optional polish PR).
-5. Then start educational pilots P1, A3 and M3 with ChatGPT using `project/LESSON_HANDOFF_TEMPLATE.md`.
+- Confirm the owner has opened the deployed Pages URL and reviewed sidebar, search, roadmap preview, mobile, dark mode and calculator. School access can be checked before student use.
+- Address prototype differences only if desired; not a separate gate for educational pilot discussion.
+- Start educational pilots using the streamlined workflow; refine the guide after reviewing the real pilot pages.
 
 ## Working style
 
