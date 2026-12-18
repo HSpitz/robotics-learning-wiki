@@ -19,7 +19,7 @@ Accepted decisions are changeable through review. Current choices override the h
 | D13 | Physical passport and separate mastery handout | No online coach approval, locked pages, accounts or mastery overlays. |
 | D14 | Zensical replaces MkDocs Material | Modern static documentation architecture; no custom LMS. |
 | D15 | Neutral SIGBots Wiki style, vertically stacked roadmap, no sideways page scrolling | Smaller dependency-based paths and independent sensor choices, not misleading group sequences. |
-| D16 | Click roadmap node → brief preview → dedicated article | Direct link fallback, useful context before opening lesson. |
+| D16 | Click roadmap node → brief preview → dedicated article | Direct link fallback, useful context before opening lesson. Preview keeps compact Close (top right) and Open article (bottom right) always visible while only its content scrolls. Search must have an obvious, labeled Close control (owner review 2026-12-18). |
 | D17 | Temporary title Robotics Learning Wiki; all disciplines placeholder, programming first | Build early with public development notice. |
 | D18 | GitHub Pages initially; decide student access later | Portable static output, self-hosted assets, relative links; school filtering unknown. |
 | D19 | Reusable browser widgets | Animations/calculators/simulations without server or logins; build when lessons need them. |

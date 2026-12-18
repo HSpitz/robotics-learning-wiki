@@ -1,10 +1,23 @@
-# Status — 2026-12-18, baseline deployed; preparing educational pilots
+# Status — 2026-12-18, baseline deployed; UX fixes awaiting review; preparing educational pilots
 
 ## Current state and next action
 
 - Repository HSpitz/robotics-learning-wiki: initial baseline PR #1 merged into `main` (`71ba059bcd778501a13ff061897a178bf7383566`). GitHub Actions [publishing run](https://github.com/HSpitz/robotics-learning-wiki/actions/runs/50349204830) and Pages deployment both completed successfully. Live URL configured as https://hspitz.github.io/robotics-learning-wiki/; owner review of the actual site, on real devices and school network where relevant, is not verified.
 - ChatGPT GitHub connection confirmed. Owner requested conversational management and fewer administrative chats; new workflow/instructions consolidate responsibilities without changing site or curriculum. Follow WORKFLOW.md. Project-only memory is not required; prefer default if necessary for tools. Owner to refresh project settings with updated instructions once approved; static uploaded project sources are fallback snapshots.
 - Next: confirm owner's baseline review; begin P1 First Robot Program in a focused chat, then A3 and M3 pilot development. Discuss lesson scope and significant educational decisions before drafting final learner content. No new site/curriculum changes in this documentation-only update.
+
+## UX maintenance from first live review (issue #3) — implemented on branch, PR pending owner review/merge
+
+- **Owner review:** Hunter opened the deployed site and reported two UX problems: (1) the roadmap preview's Close and Open article controls scrolled out of view; (2) search had no obvious exit, especially on a phone.
+- **Implemented and tested on branch `claude/epic-rubin-yu4ggp` (not merged, not live):**
+  1. Preview: `roadmap.js` builds a fixed top bar (label + "× Close", top right), an independently scrolling, focusable content region and a fixed bottom bar ("Open article", bottom right); `wiki.css` sizes the dialog with `dvh`/safe-area limits. Generated dialog markup, `sync.py` and `roadmap.md` unchanged (no metadata change).
+  2. Search: Zensical 0.1.7 search is an open shadow root whose theme-provided "Close search" button was drawn as a magnifier. New `docs/assets/javascripts/search-close.js` (registered in `zensical.toml`) injects CSS only, so that same control shows as a labelled "× Close" at top right with a 44 px target. The theme still performs closing, Escape and focus return. No theme, search-engine or index change.
+  3. D16 and ARCHITECTURE.md updated; one new unit test checks that registered CSS/JS assets exist.
+- **Tests run on the branch (Python 3.12.3, zensical 0.1.7, Chromium via Playwright, site served under `/robotics-learning-wiki/`):** `sync.py --check` pass; 5 unit tests pass; `node --check` on 3 JS files pass; `zensical build --clean` no issues (79 pages); `check_site.py` 9231 references, 0 problems.
+  - Preview at 1280x800, 768x1024, 390x844, 320x568, 390x300 (short) and 568x320 (landscape), using the longest preview: Close and Open article fully inside the viewport at scroll top, 50% and end; content scrolls without horizontal overflow; last link ends above the bottom bar; Close works from the scrolled state; focus returns to the originating node; opening another node starts at scroll top; Escape closes; Open article lands on the selected topic; tab order stays inside the dialog; Enter on Close closes; JS-disabled node link still opens the article; targets 44 px high (40 px on screens shorter than 480 px); light and dark inspected.
+  - Search at the same widths: one Close control, visible with empty and populated results and after scrolling results to the end; closes the whole panel, URL unchanged, focus returns to the trigger, page not blocked; reopening still styled and functional (query "pid" gives 10 results; ArrowDown+Enter opens the result); Ctrl+K opens, Escape closes; tab order Search > Filters > Close; accessible name "Close search" contains the visible "Close"; light/dark inspected; no console errors. Earlier full-site regression (64 nodes, 15 steps, 64/64 node links 200, no overflow at 1280/768/390/320, calculator, mobile drawer) re-run and passing.
+- **Not verified:** real phones and real on-screen keyboards (a 390x300 viewport only emulates the reduced height; iOS Safari keyboard/visual-viewport behaviour in particular), Firefox/Safari, screen readers, touch hover quirks. **Owner: please confirm on an actual phone after deployment** (open a long preview, scroll, use Close/Open article; open search with the keyboard up and tap Close). Search styling depends on the theme's `aria-label="Close search"` and shadow-root structure; re-check after any Zensical upgrade.
+- Merged/live status: pending. A PR build does not publish the site.
 
 ## Baseline cloud validation (historical results from PR #1)
 

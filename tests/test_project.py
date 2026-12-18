@@ -36,6 +36,10 @@ class ProjectTests(unittest.TestCase):
                     if isinstance(val,list):walk(val)
                     else:self.assertTrue((sync.DOCS/val).is_file(),val)
         walk(cfg['project']['nav'])
+    def test_registered_assets_exist(self):
+        cfg=tomllib.loads(sync.CONFIG.read_text())['project']
+        for path in cfg.get('extra_css',[])+cfg.get('extra_javascript',[]):self.assertTrue((sync.DOCS/path).is_file(),path)
+        self.assertIn('assets/javascripts/search-close.js',cfg['extra_javascript'])
     def test_edit_preservation(self):
         old='pre\n'+sync.START+'\nold\n'+sync.END+'\nstudent-facing prose\n'
         self.assertEqual(sync.replace_block(old,sync.START,sync.END,'new'),'pre\n'+sync.START+'\nnew\n'+sync.END+'\nstudent-facing prose\n')
