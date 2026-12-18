@@ -64,11 +64,13 @@ In a supported Python environment:
 python -m pip install -r requirements.txt
 python scripts/sync.py --check
 python -m unittest discover -s tests
+for f in docs/assets/javascripts/*.js; do node --check "$f"; done
 zensical build --clean
+python scripts/check_site.py site   # built-link, anchor and roadmap-preview check
 ```
 
-If needed, use `zensical serve` in the development environment for browser checks. Its loopback URL is not automatically available on the owner's computer. GitHub Actions independently builds `site/`. Pin the Zensical version that actually passes testing.
+If needed, use `zensical serve` in the development environment for browser checks. Its loopback URL is not automatically available on the owner's computer. GitHub Actions independently builds `site/`. Zensical is pinned in `requirements.txt` to the release verified by the cloud build; upgrade deliberately (rebuild, run all checks, update the pin).
 
-**Verification status:** The starter has passed data, generated-file, standard-library test and JavaScript syntax checks, plus the earlier isolated browser-component fixture. The complete Zensical build remains unverified in the original/scratch development environment because its package index does not provide Zensical. The cloud first task and CI must validate it. No live deployment is claimed by this archive.
+**Verification status:** The cloud baseline task (2026-12-18) installed Zensical 0.1.7 from PyPI under Python 3.12, built all 79 pages, passed the sync, unit-test, JavaScript and built-link checks, and verified the roadmap, preview dialog, search, mobile layout, dark mode and calculator in Chromium under the repository URL prefix (details in `project/STATUS.md`). The GitHub Actions workflow has not yet run on GitHub, and no live deployment exists until the owner enables Pages and merges to `main`.
 
 Sources for setup: [Claude Code cloud](https://code.claude.com/docs/en/claude-code-on-the-web), [Zensical publishing](https://zensical.org/docs/publish-your-site/), [GitHub Pages publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [ChatGPT Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt), and [GitHub connection in ChatGPT](https://help.openai.com/en/articles/11145903-connecting-github-to-chatgpt).

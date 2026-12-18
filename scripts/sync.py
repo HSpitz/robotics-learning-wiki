@@ -54,6 +54,7 @@ def replace_block(old, start, end, new):
 def esc(x):return html.escape(str(x),quote=True)
 def title(n):return n['name']+': '+n['description'][0].upper()+n['description'][1:]
 def url(n):return '../topics/'+Path(n['page']).stem+'/'
+def src_href(n):return 'topics/'+Path(n['page']).name  # source-relative .md: Zensical rewrites raw-HTML hrefs like Markdown links
 def mdlink(n):return f"[{n['name']}]({Path(n['page']).name})"
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true',help='Fail if generated files differ; do not write');args=parser.parse_args()
@@ -78,12 +79,12 @@ def main():
         info+='[Return to the roadmap](../roadmap.md)'
         old=p.read_text(encoding='utf-8') if p.exists() else START+'\n'+END+'\n\n<!-- Write lesson content below this line. Do not edit the generated block. -->\n'
         write(p,replace_block(old,START,END,info))
-    def link(id):return f'<a href="{esc(url(by[id]))}" data-node="{id}">{esc(by[id]["name"])}</a>'
+    def link(id):return f'<a href="{esc(src_href(by[id]))}" data-node="{id}">{esc(by[id]["name"])}</a>'
     def card(id, step=None):
         n=by[id]; req=n['prerequisites']; label=' · '.join([n['level'],f'Beginner step {step}' if step else 'Optional path'])
         preview={'title':title(n),'description':n['description'],'label':label,'topics':n['topics'],'status':n['status'],'url':url(n),'prerequisites':[{'name':by[x]['name'],'url':url(by[x])} for x in req],'related':[{'name':by[x]['name'],'url':url(by[x])} for x in n['related']], 'next':[{'name':by[x]['name'],'url':url(by[x])} for x in next_ids(id)]}
         payload=esc(json.dumps(preview,ensure_ascii=False,separators=(',',':')))
-        markup=f'<div class="rlw-node{" rlw-core" if step else ""}" data-id="{id}" data-prereqs="{esc(" ".join(req))}"><a class="rlw-node-link" href="{esc(url(n))}" data-preview="{payload}">'
+        markup=f'<div class="rlw-node{" rlw-core" if step else ""}" data-id="{id}" data-prereqs="{esc(" ".join(req))}"><a class="rlw-node-link" href="{esc(src_href(n))}" data-rlw-preview="{payload}">'
         if step:markup+=f'<span class="rlw-step">{step:02}</span>'
         markup+=f'<span><strong>{esc(n["name"])}</strong><small>{esc(n["description"])}</small></span><span class="rlw-arrow" aria-hidden="true">›</span></a>'
         if req and not step:markup+='<div class="rlw-req">Recommended first: '+', '.join(link(x) for x in req)+'</div>'

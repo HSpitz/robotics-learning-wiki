@@ -20,7 +20,11 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python scripts/sync.py --check
       - run: python -m unittest discover -s tests
+      - name: JavaScript syntax check
+        run: for f in docs/assets/javascripts/*.js; do node --check "$f"; done
       - run: zensical build --clean
+      - name: Check built links (site_url prefix, anchors, roadmap previews)
+        run: python scripts/check_site.py site
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:
@@ -36,6 +40,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/configure-pages@v6
       - name: Deploy
         uses: actions/deploy-pages@v5
         id: deployment

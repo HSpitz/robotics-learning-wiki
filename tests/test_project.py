@@ -10,7 +10,7 @@ class Links(HTMLParser):
         d=dict(attrs)
         if 'data-id' in d:self.nodes.append(d['data-id'])
         if tag=='a' and 'href' in d:self.hrefs.append(d['href'])
-        if 'data-preview' in d:self.previews.append(json.loads(d['data-preview']))
+        if 'data-rlw-preview' in d:self.previews.append(json.loads(d['data-rlw-preview']))
 class ProjectTests(unittest.TestCase):
     def setUp(self):self.data=json.loads(sync.DATA.read_text());self.by=sync.validate(self.data)
     def test_graph(self):
@@ -19,9 +19,15 @@ class ProjectTests(unittest.TestCase):
     def test_roadmap_links(self):
         p=Links();p.feed((sync.DOCS/'programming/roadmap.md').read_text())
         self.assertCountEqual(p.nodes,self.by.keys());self.assertEqual(len(p.previews),len(self.by))
-        for href in p.hrefs:
-            if href.startswith('../topics/'):
-                slug=href.rstrip('/').rsplit('/',1)[-1];self.assertTrue((sync.DOCS/'programming/topics'/f'{slug}.md').exists(),href)
+        # Raw-HTML hrefs are rewritten by Zensical like Markdown links, so they must be source-relative .md paths.
+        topic_hrefs=[h for h in p.hrefs if h.startswith('topics/')]
+        self.assertGreaterEqual(len(topic_hrefs),len(self.by))
+        for href in topic_hrefs:self.assertTrue((sync.DOCS/'programming'/href).is_file(),href)
+        self.assertFalse([h for h in p.hrefs if h.startswith('../topics/')],'output-relative hrefs would be rewritten wrongly')
+        # Preview JSON is not rewritten, so its URLs are output-relative to /programming/roadmap/.
+        for pv in p.previews:
+            for u in [pv['url']]+[x['url'] for k in('prerequisites','next','related') for x in pv[k]]:
+                self.assertTrue((sync.DOCS/'programming/topics'/(u.rstrip('/').rsplit('/',1)[-1]+'.md')).is_file(),u)
     def test_navigation(self):
         cfg=tomllib.loads(sync.CONFIG.read_text())
         def walk(items):
