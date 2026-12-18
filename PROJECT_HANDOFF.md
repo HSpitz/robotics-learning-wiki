@@ -1,6 +1,6 @@
 # Robotics Learning Wiki — Project handoff
 
-Snapshot: 2026-12-17. Curriculum v1.2; approved visual prototype v2; Zensical starter v0.2 (cloud-first workflow).
+Snapshot: 2026-12-18. Curriculum v1.2; approved visual prototype v2; cloud baseline merged, low-friction workflow update.
 
 ## Start here
 
@@ -27,10 +27,10 @@ The canonical roadmap data is `docs/assets/data/roadmap.json`. It includes 64 un
 
 All nodes are visible, prerequisites are recommendations, and articles currently contain outlines. Programming is first; other areas are placeholders. Separate printed mastery requirements and physical Skill Passport remain outside the website.
 
-**Immediate goal:** connect/publish the repository to GitHub and run the initial Claude Code cloud task. Validate the actual Zensical build, pin the tested version, compare with the approved prototype, verify the GitHub Pages workflow, and submit a PR. The owner enables Pages and merges approved changes. First establish a working live development preview; then develop P1 (First Robot Program), A3 (Inertial Sensor), and M3 (PID Control) as educational pilots with ChatGPT. Do not impose a fixed lesson format or author full lessons during baseline setup.
+**Immediate goal:** finish the streamlined ChatGPT Project setup, confirm the owner's review of the deployed baseline, then develop P1 (First Robot Program), A3 (Inertial Sensor), and M3 (PID Control) as educational pilots with ChatGPT. Do not impose a fixed lesson format before the pilots.
 
 ## Verification and context
 
-The existing roadmap data, generated content, standard-library tests and JavaScript syntax have been checked. The earlier Chromium fixture verified browser components independently of Zensical. The actual Zensical build was verified in the cloud baseline task of 2026-12-18 (Zensical 0.1.7 pinned; see STATUS.md). GitHub Actions and Pages deployment remain unverified until the owner enables Pages and merges. GitHub repository and site status are not known to this archive; the coach may already have created the repository. Do not create a duplicate or assume the site is live.
+The existing roadmap data, generated content, standard-library tests and JavaScript syntax have been checked. The actual Zensical build was verified in the cloud baseline task of 2026-12-18 (Zensical 0.1.7 pinned; see STATUS.md). PR #1 was merged into main; GitHub Actions reports successful publishing and Pages deployment. Owner live review is not verified here.
 
-Keep context small: use one ChatGPT Project with separate lesson chats, the current repository revision and a concise approved handoff for each content task. Claude reads the relevant files and handoff for each new cloud session. No need to transfer full conversations. Update source documents after approval; refresh ChatGPT references or read GitHub directly when available. Never place private student data or credentials in a public repository.
+Keep context small: ChatGPT handles curriculum records, context, chat routing and approved handoffs, reading current GitHub files directly when available. Hunter does not need separate active management chats or regularly refreshed copies. Claude reads the relevant files and handoff for each new cloud session, updates site source and opens a PR. Hunter reviews and merges. See WORKFLOW.md. Never place private student data or credentials in the public repository.

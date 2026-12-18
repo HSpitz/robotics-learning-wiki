@@ -1,44 +1,40 @@
 # Curriculum and website development workflow
 
-## Roles
+## Working agreement
 
-Hunter is the owner, coach, reviewer and merge approver. ChatGPT is the curriculum designer and educational writer; Claude Code is the implementation and technical maintenance agent. GitHub holds all approved project records. GitHub Pages is the current development review site. Each tool can examine the work of the other, but educational substance is not delegated to Claude by default.
+Hunter is the coach, owner, educational reviewer and merge approver. ChatGPT owns curriculum development, research, context management, approved decision records, handoffs and educational review. Claude Code owns website implementation, technical maintenance and build/test work. GitHub main is the authoritative record of **merged** decisions, curriculum and implementation; GitHub Pages is the development review site.
+
+Hunter can work conversationally. He does not need to know which files to edit, keep separate trackers, memorize node IDs, carry context between agents or manually synchronize routine project copies. ChatGPT identifies the relevant node/files, asks focused questions when a significant choice is unclear, reconciles approved changes (including superseded decisions and dependencies), and explicitly explains whether the website, Claude or other files are affected. A new approved preference can override a previous decision; retain useful history without leaving contradictory current instructions.
 
 ## One-time setup
 
-1. Import the ZIP into the GitHub repository (GitHub Desktop is useful for first import only). No duplicate repo if already created. Ensure files are at its root. Check public-source privacy.
-2. Connect Claude Code on the web to the repository; send the initial setup task. Claude verifies dependencies, real build, layout and behavior in cloud/CI, pins a tested Zensical release and creates a PR.
-3. Enable GitHub Pages source = GitHub Actions, review CI, merge approved changes. Review live development preview.
-4. Establish one ChatGPT Project for education, not a project for each discipline. Use project-only memory if desired/available for isolation. Move relevant historical conversations, upload current reference files, paste CHATGPT_PROJECT_INSTRUCTIONS.md into Project settings. Connect GitHub to ChatGPT for reading if available and useful; otherwise refresh the explicit reference copies when the canonical files change.
+- Existing repository: [HSpitz/robotics-learning-wiki](https://github.com/HSpitz/robotics-learning-wiki), default branch `main`; initial cloud baseline and deployment completed. See STATUS.md for remaining verification.
+- Use the one Robotics Learning Wiki ChatGPT Project. Default memory is appropriate if project-only memory would disable needed Work/tool capabilities. Current project instructions and live repository files override unrelated memory and outdated project uploads.
+- Paste the current CHATGPT_PROJECT_INSTRUCTIONS.md into Project settings once; ChatGPT will identify future revisions when necessary. Retain research reports as reference. GitHub is connected for direct reads; static project copies are fallback snapshots, not a second source of truth.
 
-## Per-node development cycle
+## Normal lesson cycle
 
-| Step | Owner | Deliverable |
-|---|---|---|
-| Choose the next node and scope | Hunter + ChatGPT | Current node ID/path, prior knowledge, expected result |
-| Research and design | ChatGPT | Verified facts, original content, examples, illustrations, activities and interactive widget specification |
-| Review and approve | Hunter + ChatGPT | Approved content / unresolved questions |
-| Prepare handoff | ChatGPT | Completed LESSON_HANDOFF_TEMPLATE.md or equivalent concise package, approved Markdown and assets |
-| Implement | Claude Code | Website changes on task branch, only approved educational metadata changes |
-| Validate | Claude Code / GitHub Actions | Sync, tests, build, browser checks, working links; disclose gaps |
-| Review PR | Hunter, with ChatGPT when needed | Check content fidelity, scope and technical tests |
-| Merge and review live | Hunter | GitHub Actions deploys main; review actual student experience |
-| Iterate and record | Hunter + ChatGPT + Claude | Approve fixes, submit another PR, record decisions/status |
+1. Hunter names a lesson, concept, problem or change in ordinary language. ChatGPT reads the current roadmap and relevant files, establishes scope, prerequisites and learning goals, and asks only meaningful educational questions.
+2. ChatGPT researches and develops original explanations, examples, learning activities and useful visual/interactive concepts. Discuss significant choices; Hunter reviews and approves the substance. Iteration remains in the same lesson chat.
+3. ChatGPT prepares the complete implementation handoff (LESSON_HANDOFF_TEMPLATE.md or equivalent) after explicit approval. Identify affected metadata and documents, exact paths, sources and acceptance tests. Prefer a single public GitHub issue containing the approved handoff when write access is available and the content is suitable for a public repo. Provide its link and a ready-to-paste Claude prompt; if issue creation, access or attachment transfer is unavailable, provide a self-contained handoff and clear alternative. Do not put private/student information in an issue or repository. An issue records a pending approved request; it is not evidence that main or the live site changed.
+4. Claude Code on the web reads the handoff and current branch, implements and tests it on a small task branch, reconciles affected records, and opens/updates a PR. Preserve approved educational substance; flag any concerns. Run sync after roadmap changes, plus relevant tests/build/browser checks.
+5. Hunter reviews the PR and merges when satisfied. ChatGPT can help check educational fidelity and interpret CI. GitHub Actions publishes main; review the real page and iterate. ChatGPT checks merged state when relevant, distinguishes proposed/approved/pending/merged/deployed work, and identifies the next action.
 
-A PR does not deploy the published website. If a large change needs review before main is updated, use a preview environment only when agreed. Prefer small changes; don't introduce additional hosting or administrative systems until needed.
+## Changes outside a lesson
 
-## Context / token management
+- A clarification or brainstorm does not require a new record. Capture meaningful approved decisions, not every conversation.
+- If a change is just an internal project decision or instruction, ChatGPT may prepare a documentation-only branch/PR directly (without needing Claude) when GitHub writes are available. Do not bypass owner review or merge. Batch related documentation changes rather than making a PR for every small thought.
+- If an approved change affects a roadmap node, prerequisites, lesson, navigation, widget or site behavior, include the exact change and all documentation implications in the Claude handoff. Preserve stable IDs/URLs where possible; investigate affected lessons and links. Claude updates canonical metadata/records and runs sync/build checks in the same PR. Do not require Hunter to edit JSON, source files or separate copies.
+- If an approved change is not yet merged, keep the request traceable in its handoff/PR, and check for pending changes before treating it as applied. If direct GitHub reads/writes fail, say so and use the smallest practical fallback. Never claim auto-sync, cross-agent messaging or implementation that has not actually occurred.
 
-Use one ChatGPT Project called Robotics Learning Wiki. Keep a management chat and a historical roadmap chat; start fresh focused conversations for meaningful nodes or closely related lessons (e.g. P1 First Robot Program, A3 Inertial Sensor, M3 PID Control). A long or drifting conversation should end with a short decision/handoff summary; start a new chat with the relevant node and current repository files. No need to create every chat now. No need to monitor exact token counts; a new chat helps keep active context manageable but does not reset subscription limits.
+## Chat organization
 
-Project reference sources: PROJECT_HANDOFF.md, PROJECT_BRIEF.md, DECISIONS.md, CONTENT_GUIDE.md, STATUS.md, ROADMAP JSON, RESEARCH.md, and relevant completed Deep Research reports. Include the current WORKFLOW.md and optional lesson handoffs. Do not upload the whole codebase or duplicate all approved lessons just to maintain chat context. When GitHub reading is available, retrieve current relevant files; don't assume a live synchronized index or automatically available GitHub access. Otherwise update the small reference files after meaningful approved merges, removing stale duplicates. Use repository state/commit as truth; project memory is a convenience, not unlimited context.
+Use **one** ongoing management/setup chat for project-wide questions when convenient, and focused lesson chats for substantial nodes or closely related topics. Older roadmap/research chats may stay as historical context; no separate active roadmap, research, decisions, or status chat is required. Hunter may ask anything in the current chat. ChatGPT should recommend a new chat only when a topic genuinely warrants sustained independent work or the current chat is unwieldy; give the ready-to-paste opening message (node/scope and any unresolved decisions) and handle necessary record updates. Small cross-cutting questions can be answered where asked. Do not force the owner to relocate ordinary questions or manually maintain transcripts.
 
-For Claude Code, use a new focused cloud session for a major task or when the conversation grows unwieldy. It reads CLAUDE.md/AGENTS.md and relevant current files from the chosen branch. Supply the approved handoff instead of pasting all past conversations. Record results in STATUS.md and approved decisions in DECISIONS.md. Keep only useful decisions, not repetitive logs.
+Read the relevant latest repository files at the start of substantial work: PROJECT_HANDOFF.md, STATUS.md, DECISIONS.md, CONTENT_GUIDE.md, canonical roadmap JSON and relevant lesson(s), plus WORKFLOW/ARCHITECTURE/RESEARCH as needed. Check outstanding PRs/issues when relevant. Uploaded reference files and old chats are historical/fallback snapshots; identify staleness if GitHub is unavailable. No need to duplicate the codebase or continuously upload new copies. Keep separate historical research reports when useful. No need to monitor exact token counts.
 
-## What remains separate
+## Assessment and first pilots
 
-Formal coach verification, mastery projects and printed Skill Passport are separate deliverables. Self-directed mini-activities and learning checks can live in lessons. No logins, student-specific tracking or student records on this public site. Internal source documents are public if the repository is public; never commit private classroom/student information.
+Formal coach verification, mastery projects and printed Skill Passport remain separate deliverables. Self-directed mini-activities and learning checks can live in lessons. No logins, student-specific tracking or student records on this public site.
 
-## First educational pilots
-
-After the live starter has been verified, develop P1, A3 and M3 in separate focused sessions. Review each actual page and visual interactions before standardizing the format. Changes to the roadmap and prerequisites are expected as lesson development reveals better organization; request approval before implementing.
+Develop P1, A3 and M3 as focused educational pilots once the owner has reviewed the baseline. Review each actual page and visual interactions before standardizing the format. Changes to roadmap and prerequisites are expected as lesson development reveals better organization; obtain approval before implementation.

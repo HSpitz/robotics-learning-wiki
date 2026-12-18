@@ -27,9 +27,11 @@ Accepted decisions are changeable through review. Current choices override the h
 | D21 | Repository is authoritative and agent-agnostic | Current division: ChatGPT develops curriculum/educational content; Hunter reviews and approves; Claude Code implements and maintains the site. |
 | D22 | Claude Code on the web is preferred | GitHub connection, cloud build/test, task branch and PR. Owner-side Python/Zensical/local hosting not required. |
 | D23 | Owner reviews and merges; GitHub Actions publishes main | PR builds only. Live GitHub Pages is a development preview; separate PR preview hosting may be added later if needed. |
-| D24 | One ChatGPT Project with focused lesson chats | Current repository files and concise approved handoffs, not long chat histories or duplicated codebase. Optional GitHub read access in ChatGPT if available. |
+| D24 | One ChatGPT Project; one general management chat and focused lesson chats when useful | ChatGPT routes substantive work, supplies context and actively manages records. GitHub is connected; prioritize current repository files over duplicate uploads and old chats. Default memory is acceptable. |
 | D25 | Preserve approved learner-facing content in implementation | Claude may implement presentation/accessibility and technical fixes, flags educational issues for owner/ChatGPT review, does not independently rewrite the curriculum. |
 | D26 | Pin Zensical exactly (`zensical==0.1.7`); `site_url` = default project-Pages URL | Reproducible builds; 404 page and canonical URLs need the repository subpath. Owner confirms the URL after enabling Pages; upgrades are deliberate. |
+
+| D27 | Low-friction conversational project management | Hunter makes decisions and approves educational substance. ChatGPT identifies downstream implications, reconciles current instructions/records, prepares documentation-only PRs or complete Claude handoffs for site changes, and tells Hunter the exact next step. Proposed implementation is not current until merged; pending handoffs remain traceable. |
 
 ## Open decisions
 
