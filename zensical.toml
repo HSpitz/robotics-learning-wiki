@@ -1,0 +1,38 @@
+[project]
+site_name = "Robotics Learning Wiki"
+site_description = "A practical learning wiki for VEX V5 robotics. Development preview."
+# Set site_url to your actual public URL when deploying. Relative links work without it.
+use_directory_urls = true
+extra_css = ["assets/stylesheets/wiki.css"]
+extra_javascript = ["assets/javascripts/roadmap.js", "assets/javascripts/widgets.js"]
+# generated:nav:start
+nav = [
+  { "Home" = "index.md" },
+  { "Start Here" = "start-here/index.md" },
+  { "Programming" = [ { "Roadmap" = "programming/roadmap.md" }, { "Programming overview" = "programming/index.md" }, { "Start Programming" = [ { "First Robot Program" = "programming/topics/p1.md" }, { "Variables & Calculations" = "programming/topics/p2.md" }, { "Conditionals" = "programming/topics/p3.md" }, { "Loops" = "programming/topics/p4.md" }, { "Functions" = "programming/topics/p5.md" }, { "Objects & Project Structure" = "programming/topics/p6.md" } ] }, { "Testing & Debugging" = [ { "Debugging Basics" = "programming/topics/d1.md" }, { "Systematic Troubleshooting" = "programming/topics/d2.md" }, { "Diagnostics & Data" = "programming/topics/d3.md" } ] }, { "Robot Control" = [ { "Motors & Drivetrains" = "programming/topics/r1.md" }, { "Controller & Driving" = "programming/topics/r2.md" }, { "Mechanism Control" = "programming/topics/r3.md" }, { "Competition Programming" = "programming/topics/r4.md" }, { "Driver Input Processing" = "programming/topics/r5.md" }, { "Slew Rate" = "programming/topics/r6.md" }, { "Robot Interfaces" = "programming/topics/r7.md" } ] }, { "Autonomous" = [ { "Autonomous Sequences" = "programming/topics/a1.md" }, { "Motor Encoders" = "programming/topics/a2.md" }, { "Inertial Sensor" = "programming/topics/a3.md" }, { "Autonomous Routines" = "programming/topics/a4.md" }, { "Autonomous Selectors" = "programming/topics/a5.md" }, { "Autonomous Skills" = "programming/topics/a6.md" }, { "Adaptive Autonomous" = "programming/topics/a7.md" } ] }, { "Sensors" = [ { "Limit Switch" = "programming/topics/s1.md" }, { "Bumper Switch" = "programming/topics/s2.md" }, { "Distance Sensor" = "programming/topics/s3.md" }, { "Optical Sensor" = "programming/topics/s4.md" }, { "Rotation Sensor" = "programming/topics/s5.md" }, { "Shaft Encoder" = "programming/topics/s6.md" }, { "Potentiometer" = "programming/topics/s7.md" }, { "Vision Sensor" = "programming/topics/s13.md" }, { "AI Vision Sensor" = "programming/topics/s14.md" }, { "GPS Sensor" = "programming/topics/s15.md" } ] }, { "Automation" = [ { "Position Control" = "programming/topics/u1.md" }, { "Homing & Limits" = "programming/topics/u2.md" }, { "Nonblocking Code" = "programming/topics/u3.md" }, { "Sensor Automation" = "programming/topics/u4.md" }, { "State Machines" = "programming/topics/u5.md" }, { "Driver Assistance" = "programming/topics/u6.md" }, { "Subsystem Coordination" = "programming/topics/u7.md" } ] }, { "Motion & Control" = [ { "Feedback Control" = "programming/topics/m1.md" }, { "Proportional Control" = "programming/topics/m2.md" }, { "PID Control" = "programming/topics/m3.md" }, { "PID Tuning" = "programming/topics/m4.md" }, { "Feedforward Control" = "programming/topics/m5.md" }, { "Motion Profiling" = "programming/topics/m6.md" }, { "Robot Coordinates" = "programming/topics/m7.md" }, { "Tracking Systems" = "programming/topics/m8.md" }, { "Odometry" = "programming/topics/m9.md" }, { "Point-to-Point Motion" = "programming/topics/m10.md" }, { "Path Following" = "programming/topics/m11.md" }, { "Advanced Localization" = "programming/topics/m12.md" } ] }, { "Advanced Programming & Tools" = [ { "Code Organization" = "programming/topics/t1.md" }, { "VS Code" = "programming/topics/t2.md" }, { "Git & GitHub" = "programming/topics/t3.md" }, { "PROS" = "programming/topics/t4.md" }, { "Robotics Libraries" = "programming/topics/t5.md" }, { "EZ-Template" = "programming/topics/t6.md" }, { "LemLib" = "programming/topics/t7.md" }, { "Data Structures" = "programming/topics/t8.md" }, { "Object-Oriented Programming" = "programming/topics/t9.md" }, { "Concurrency" = "programming/topics/t10.md" }, { "Software Architecture" = "programming/topics/t11.md" }, { "Custom Libraries" = "programming/topics/t12.md" } ] } ] },
+  { "Mechanical & Design" = "mechanical/index.md" },
+  { "Electronics" = "electronics/index.md" },
+  { "Strategy" = "strategy/index.md" },
+  { "Testing & Engineering" = "engineering/index.md" },
+  { "Competition & Team Operations" = "competition/index.md" },
+  { "Reference" = [ { "Overview" = "reference/index.md" }, { "Robotics Mathematics" = "reference/math.md" }, { "C++ & VEX Commands" = "reference/cpp.md" }, { "Troubleshooting" = "reference/troubleshooting.md" }, { "Legacy Sensors" = "reference/legacy-sensors.md" } ] },
+]
+# generated:nav:end
+
+[project.theme]
+font = false
+features = ["navigation.path", "navigation.top", "content.code.copy"]
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "white"
+accent = "blue"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+scheme = "slate"
+primary = "black"
+accent = "light blue"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"

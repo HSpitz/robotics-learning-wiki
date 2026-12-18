@@ -1,0 +1,2 @@
+# Resolve and pin a tested release after the first successful Zensical build.
+zensical

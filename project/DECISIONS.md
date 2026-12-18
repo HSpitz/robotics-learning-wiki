@@ -1,0 +1,35 @@
+# Decision log
+
+Accepted decisions are changeable through review. Current choices override the historical original brief.
+
+| ID | Decision | Reason / implication |
+|---|---|---|
+| D01 | C++ only for programming specialization; assume zero coding experience | Blocks curriculum may be added separately later; shared phase teaches basic device operation, not general programming. |
+| D02 | Two season phases, not three | Foundational practices then specialization alongside competition build. |
+| D03 | All roadmap nodes visible; recommended beginner route | Motivation and direction without locked content. |
+| D04 | Hybrid node titles (technical name + understandable purpose) | Learn real terminology without confusing beginners. |
+| D05 | Relevant sensors have individual nodes; most legacy sensors move to reference | Common devices remain visible; avoid clutter. A2/A3 cover encoders/inertial. |
+| D06 | Built-in motor/drivetrain commands early, alongside custom motor commands | Early success and eventual understanding. Inertial turns core, no PID prerequisite. |
+| D07 | P6 Objects & Project Structure early | Understand generated VEXcode devices, constructors, member functions, namespaces and initialization. Write own classes later. |
+| D08 | Feedback → P → PID → tuning; own PID implementation before third-party motion libraries | Transferable control knowledge. PROS itself is an alternative API, not a PID library. EZ-Template and LemLib alternatives. |
+| D09 | Math integrated into robotics and separate reference | No mandatory mathematics course. |
+| D10 | Debugging integrated plus dedicated D1–D3 nodes | Deliberate troubleshooting practice. |
+| D11 | Keep advanced scope, moderate granularity | Long-term multi-season opportunities; not required for first competition. |
+| D12 | 64 nodes and 15 recommended beginner steps as current snapshot | Editable roadmap, not permanent curriculum specification. IDs remain stable. |
+| D13 | Physical passport and separate mastery handout | No online coach approval, locked pages, accounts or mastery overlays. |
+| D14 | Zensical replaces MkDocs Material | Modern static documentation architecture; no custom LMS. |
+| D15 | Neutral SIGBots Wiki style, vertically stacked roadmap, no sideways page scrolling | Smaller dependency-based paths and independent sensor choices, not misleading group sequences. |
+| D16 | Click roadmap node → brief preview → dedicated article | Direct link fallback, useful context before opening lesson. |
+| D17 | Temporary title Robotics Learning Wiki; all disciplines placeholder, programming first | Build early with public development notice. |
+| D18 | GitHub Pages initially; decide student access later | Portable static output, self-hosted assets, relative links; school filtering unknown. |
+| D19 | Reusable browser widgets | Animations/calculators/simulations without server or logins; build when lessons need them. |
+| D20 | Build initial site before final lesson format | Pilot P1, A3, M3 in real site and refine. |
+| D21 | Repository is authoritative and agent-agnostic | Current division: ChatGPT develops curriculum/educational content; Hunter reviews and approves; Claude Code implements and maintains the site. |
+| D22 | Claude Code on the web is preferred | GitHub connection, cloud build/test, task branch and PR. Owner-side Python/Zensical/local hosting not required. |
+| D23 | Owner reviews and merges; GitHub Actions publishes main | PR builds only. Live GitHub Pages is a development preview; separate PR preview hosting may be added later if needed. |
+| D24 | One ChatGPT Project with focused lesson chats | Current repository files and concise approved handoffs, not long chat histories or duplicated codebase. Optional GitHub read access in ChatGPT if available. |
+| D25 | Preserve approved learner-facing content in implementation | Claude may implement presentation/accessibility and technical fixes, flags educational issues for owner/ChatGPT review, does not independently rewrite the curriculum. |
+
+## Open decisions
+
+Final name/domain, school access and hosting, exact hardware inventory/testbeds, precise VEXcode project template/version, topic refinements, pilot lesson structure, mastery criteria/handouts/passports, and scope of other disciplines. No new gate before site development. Validate GRSF device legality and student-centered rules before teaching competition-specific guidance.

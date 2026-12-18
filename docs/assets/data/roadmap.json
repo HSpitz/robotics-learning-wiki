@@ -1,0 +1,1680 @@
+{
+  "version": "1.2",
+  "core": [
+    "P1",
+    "P2",
+    "D1",
+    "R1",
+    "P3",
+    "P4",
+    "R2",
+    "P5",
+    "P6",
+    "R3",
+    "R4",
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+  ],
+  "nodes": [
+    {
+      "id": "P1",
+      "name": "First Robot Program",
+      "description": "Writing your first code",
+      "group": "Start Programming",
+      "level": "Beginner",
+      "prerequisites": [],
+      "topics": [
+        "Program execution and main()",
+        "Syntax, comments and function calls",
+        "Control one motor",
+        "Compile, download and test",
+        "Safe testing and finding help"
+      ],
+      "related": [
+        "D1",
+        "P6"
+      ],
+      "page": "programming/topics/p1.md",
+      "status": "outline"
+    },
+    {
+      "id": "P2",
+      "name": "Variables & Calculations",
+      "description": "Storing and using values",
+      "group": "Start Programming",
+      "level": "Beginner",
+      "prerequisites": [
+        "P1"
+      ],
+      "topics": [
+        "Variables, constants and assignment",
+        "int, double and bool",
+        "Arithmetic and units",
+        "Change a motor speed using a variable"
+      ],
+      "related": [
+        "A2",
+        "M2"
+      ],
+      "page": "programming/topics/p2.md",
+      "status": "outline"
+    },
+    {
+      "id": "D1",
+      "name": "Debugging Basics",
+      "description": "Finding and fixing errors",
+      "group": "Testing & Debugging",
+      "level": "Beginner",
+      "prerequisites": [
+        "P1"
+      ],
+      "topics": [
+        "Compiler, runtime and logic errors",
+        "Read error messages",
+        "Print values",
+        "Check ports and connections",
+        "Safe testing"
+      ],
+      "related": [
+        "D2",
+        "D3"
+      ],
+      "page": "programming/topics/d1.md",
+      "status": "outline"
+    },
+    {
+      "id": "R1",
+      "name": "Motors & Drivetrains",
+      "description": "Making the robot move",
+      "group": "Robot Control",
+      "level": "Beginner",
+      "prerequisites": [
+        "P1",
+        "P2"
+      ],
+      "topics": [
+        "Motor direction, speed and position",
+        "Motor groups",
+        "Brake, coast and hold",
+        "Built-in drivetrain commands",
+        "Check motor configuration"
+      ],
+      "related": [
+        "P6",
+        "A2"
+      ],
+      "page": "programming/topics/r1.md",
+      "status": "outline"
+    },
+    {
+      "id": "P3",
+      "name": "Conditionals",
+      "description": "Making decisions",
+      "group": "Start Programming",
+      "level": "Beginner",
+      "prerequisites": [
+        "P2"
+      ],
+      "topics": [
+        "Comparisons and Boolean expressions",
+        "if, else and else if",
+        "AND, OR and NOT",
+        "Buttons and sensor readings"
+      ],
+      "related": [
+        "S1",
+        "S3"
+      ],
+      "page": "programming/topics/p3.md",
+      "status": "outline"
+    },
+    {
+      "id": "P4",
+      "name": "Loops",
+      "description": "Repeating actions",
+      "group": "Start Programming",
+      "level": "Beginner",
+      "prerequisites": [
+        "P2",
+        "P3"
+      ],
+      "topics": [
+        "while loops",
+        "Repeated inputs and loop timing",
+        "Stopping conditions",
+        "for loops",
+        "Avoid infinite loops"
+      ],
+      "related": [
+        "R2",
+        "U3"
+      ],
+      "page": "programming/topics/p4.md",
+      "status": "outline"
+    },
+    {
+      "id": "R2",
+      "name": "Controller & Driving",
+      "description": "Controlling the drivetrain",
+      "group": "Robot Control",
+      "level": "Beginner",
+      "prerequisites": [
+        "R1",
+        "P4"
+      ],
+      "topics": [
+        "Joystick axes and input ranges",
+        "Tank and arcade drive",
+        "Repeated controller input",
+        "Output limits"
+      ],
+      "related": [
+        "R5",
+        "R6"
+      ],
+      "page": "programming/topics/r2.md",
+      "status": "outline"
+    },
+    {
+      "id": "P5",
+      "name": "Functions",
+      "description": "Creating reusable actions",
+      "group": "Start Programming",
+      "level": "Beginner",
+      "prerequisites": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "topics": [
+        "Define and call functions",
+        "Parameters and return values",
+        "Scope",
+        "Decompose robot actions"
+      ],
+      "related": [
+        "P6",
+        "T1"
+      ],
+      "page": "programming/topics/p5.md",
+      "status": "outline"
+    },
+    {
+      "id": "P6",
+      "name": "Objects & Project Structure",
+      "description": "Understanding VEXcode",
+      "group": "Start Programming",
+      "level": "Beginner",
+      "prerequisites": [
+        "P1",
+        "P2",
+        "P5"
+      ],
+      "topics": [
+        "Classes, objects and constructors",
+        "Member functions and arguments",
+        "Generated device declarations",
+        "Includes and namespaces",
+        "main() and initialization",
+        "Read API documentation",
+        "Generated versus student-owned code"
+      ],
+      "related": [
+        "R1",
+        "R4",
+        "T9"
+      ],
+      "page": "programming/topics/p6.md",
+      "status": "outline"
+    },
+    {
+      "id": "R3",
+      "name": "Mechanism Control",
+      "description": "Operating robot mechanisms",
+      "group": "Robot Control",
+      "level": "Beginner",
+      "prerequisites": [
+        "R1",
+        "P3",
+        "P4"
+      ],
+      "topics": [
+        "Button mappings",
+        "Hold and toggle controls",
+        "Motorized mechanisms",
+        "Pneumatic outputs where available",
+        "Safe travel limits"
+      ],
+      "related": [
+        "U1",
+        "U2",
+        "U4"
+      ],
+      "page": "programming/topics/r3.md",
+      "status": "outline"
+    },
+    {
+      "id": "R4",
+      "name": "Competition Programming",
+      "description": "Preparing for matches",
+      "group": "Robot Control",
+      "level": "Beginner",
+      "prerequisites": [
+        "R2",
+        "R3",
+        "P5",
+        "P6"
+      ],
+      "topics": [
+        "Competition template",
+        "Initialization and autonomous/driver functions",
+        "Field-control states and disable behavior",
+        "Verify transitions and safe outputs"
+      ],
+      "related": [
+        "D2",
+        "A4"
+      ],
+      "page": "programming/topics/r4.md",
+      "status": "outline"
+    },
+    {
+      "id": "A1",
+      "name": "Autonomous Sequences",
+      "description": "Programming independent actions",
+      "group": "Autonomous",
+      "level": "Beginner",
+      "prerequisites": [
+        "R1",
+        "P5"
+      ],
+      "topics": [
+        "Sequence actions",
+        "Timed movement and stopping",
+        "Movement completion",
+        "Limitations of time-based movement"
+      ],
+      "related": [
+        "U3",
+        "A2",
+        "A3"
+      ],
+      "page": "programming/topics/a1.md",
+      "status": "outline"
+    },
+    {
+      "id": "A2",
+      "name": "Motor Encoders",
+      "description": "Driving a set distance",
+      "group": "Autonomous",
+      "level": "Beginner",
+      "prerequisites": [
+        "A1",
+        "P2"
+      ],
+      "topics": [
+        "Motor position and revolutions",
+        "Wheel circumference and gearing",
+        "Built-in distance commands",
+        "Measure and calibrate travel",
+        "Wheel slip and error"
+      ],
+      "related": [
+        "U1",
+        "M8"
+      ],
+      "page": "programming/topics/a2.md",
+      "status": "outline"
+    },
+    {
+      "id": "A3",
+      "name": "Inertial Sensor",
+      "description": "Turning accurately",
+      "group": "Autonomous",
+      "level": "Beginner",
+      "prerequisites": [
+        "A1",
+        "R1"
+      ],
+      "topics": [
+        "Configure and calibrate while stationary",
+        "Heading versus rotation",
+        "Relative and absolute turns",
+        "Built-in inertial turning",
+        "Basic custom turns using conditions and loops",
+        "Tolerances and timeouts"
+      ],
+      "related": [
+        "M1",
+        "M7"
+      ],
+      "page": "programming/topics/a3.md",
+      "status": "outline"
+    },
+    {
+      "id": "A4",
+      "name": "Autonomous Routines",
+      "description": "Combining robot actions",
+      "group": "Autonomous",
+      "level": "Beginner",
+      "prerequisites": [
+        "A1",
+        "A2",
+        "A3",
+        "P5",
+        "R3",
+        "R4"
+      ],
+      "topics": [
+        "Plan and measure a route",
+        "Reuse movement functions",
+        "Coordinate mechanisms",
+        "Consistent starting conditions",
+        "Timeouts and repeated testing"
+      ],
+      "related": [
+        "D2",
+        "A5",
+        "A6"
+      ],
+      "page": "programming/topics/a4.md",
+      "status": "outline"
+    },
+    {
+      "id": "S1",
+      "name": "Limit Switch",
+      "description": "Detecting movement limits",
+      "group": "Sensors",
+      "level": "Beginner",
+      "prerequisites": [
+        "P3"
+      ],
+      "topics": [
+        "Digital input and switch states",
+        "Detect endpoints",
+        "Test mounting and homing behavior"
+      ],
+      "related": [
+        "U2"
+      ],
+      "page": "programming/topics/s1.md",
+      "status": "outline"
+    },
+    {
+      "id": "S2",
+      "name": "Bumper Switch",
+      "description": "Detecting physical contact",
+      "group": "Sensors",
+      "level": "Beginner",
+      "prerequisites": [
+        "P3"
+      ],
+      "topics": [
+        "Pressed and released states",
+        "Contact detection",
+        "Alignment and debouncing basics"
+      ],
+      "related": [
+        "U4"
+      ],
+      "page": "programming/topics/s2.md",
+      "status": "outline"
+    },
+    {
+      "id": "S3",
+      "name": "Distance Sensor",
+      "description": "Measuring nearby objects",
+      "group": "Sensors",
+      "level": "Beginner",
+      "prerequisites": [
+        "P3"
+      ],
+      "topics": [
+        "Read distance and object detection",
+        "Thresholds and validity",
+        "Placement and repeatability"
+      ],
+      "related": [
+        "U4",
+        "M12"
+      ],
+      "page": "programming/topics/s3.md",
+      "status": "outline"
+    },
+    {
+      "id": "S4",
+      "name": "Optical Sensor",
+      "description": "Detecting colors and objects",
+      "group": "Sensors",
+      "level": "Beginner",
+      "prerequisites": [
+        "P3"
+      ],
+      "topics": [
+        "Hue, brightness and proximity",
+        "Lighting and thresholds",
+        "Color detection and calibration"
+      ],
+      "related": [
+        "U4"
+      ],
+      "page": "programming/topics/s4.md",
+      "status": "outline"
+    },
+    {
+      "id": "S5",
+      "name": "Rotation Sensor",
+      "description": "Measuring mechanism movement",
+      "group": "Sensors",
+      "level": "Intermediate",
+      "prerequisites": [
+        "P2",
+        "P3"
+      ],
+      "topics": [
+        "Angle, position and velocity",
+        "Reset and direction",
+        "Placement and gearing"
+      ],
+      "related": [
+        "U1",
+        "M8"
+      ],
+      "page": "programming/topics/s5.md",
+      "status": "outline"
+    },
+    {
+      "id": "S6",
+      "name": "Shaft Encoder",
+      "description": "Measuring rotation",
+      "group": "Sensors",
+      "level": "Intermediate",
+      "prerequisites": [
+        "P2",
+        "A2"
+      ],
+      "topics": [
+        "Quadrature encoder measurements",
+        "Direction and conversion",
+        "Tracking wheel applications"
+      ],
+      "related": [
+        "M8"
+      ],
+      "page": "programming/topics/s6.md",
+      "status": "outline"
+    },
+    {
+      "id": "S7",
+      "name": "Potentiometer",
+      "description": "Measuring shaft angles",
+      "group": "Sensors",
+      "level": "Intermediate",
+      "prerequisites": [
+        "P2",
+        "P3"
+      ],
+      "topics": [
+        "Analog position readings",
+        "Calibration and range limits",
+        "Mechanism positioning"
+      ],
+      "related": [
+        "U1",
+        "U2"
+      ],
+      "page": "programming/topics/s7.md",
+      "status": "outline"
+    },
+    {
+      "id": "S13",
+      "name": "Vision Sensor",
+      "description": "Detecting visual objects",
+      "group": "Sensors",
+      "level": "Intermediate",
+      "prerequisites": [
+        "P3",
+        "P4"
+      ],
+      "topics": [
+        "Color signatures",
+        "Object size and image coordinates",
+        "Lighting and detection limitations"
+      ],
+      "related": [
+        "U6"
+      ],
+      "page": "programming/topics/s13.md",
+      "status": "outline"
+    },
+    {
+      "id": "S14",
+      "name": "AI Vision Sensor",
+      "description": "Recognizing objects",
+      "group": "Sensors",
+      "level": "Intermediate",
+      "prerequisites": [
+        "P3",
+        "P4"
+      ],
+      "topics": [
+        "Supported detection modes",
+        "Image coordinates and confidence/validity",
+        "Detection testing and limitations"
+      ],
+      "related": [
+        "U6",
+        "M12"
+      ],
+      "page": "programming/topics/s14.md",
+      "status": "outline"
+    },
+    {
+      "id": "S15",
+      "name": "GPS Sensor",
+      "description": "Measuring field position",
+      "group": "Sensors",
+      "level": "Advanced",
+      "prerequisites": [
+        "M7"
+      ],
+      "topics": [
+        "Field coordinates and heading",
+        "Field code requirements",
+        "Mounting and position validity",
+        "Localization limitations"
+      ],
+      "related": [
+        "M12"
+      ],
+      "page": "programming/topics/s15.md",
+      "status": "outline"
+    },
+    {
+      "id": "U1",
+      "name": "Position Control",
+      "description": "Creating mechanism presets",
+      "group": "Automation",
+      "level": "Intermediate",
+      "prerequisites": [
+        "R3",
+        "A2"
+      ],
+      "topics": [
+        "Target motor positions",
+        "Repeatable presets",
+        "Encoder references and testing"
+      ],
+      "related": [
+        "S5",
+        "S7",
+        "M1"
+      ],
+      "page": "programming/topics/u1.md",
+      "status": "outline"
+    },
+    {
+      "id": "U2",
+      "name": "Homing & Limits",
+      "description": "Protecting mechanisms",
+      "group": "Automation",
+      "level": "Intermediate",
+      "prerequisites": [
+        "R3",
+        "P3"
+      ],
+      "topics": [
+        "Establish a reference position",
+        "Physical and software limits",
+        "Timeouts and safe failure behavior"
+      ],
+      "related": [
+        "S1",
+        "S5",
+        "S7"
+      ],
+      "page": "programming/topics/u2.md",
+      "status": "outline"
+    },
+    {
+      "id": "U3",
+      "name": "Nonblocking Code",
+      "description": "Performing simultaneous actions",
+      "group": "Automation",
+      "level": "Intermediate",
+      "prerequisites": [
+        "P4",
+        "P5",
+        "R3"
+      ],
+      "topics": [
+        "Blocking versus nonblocking commands",
+        "Timers and elapsed time",
+        "Completion and responsiveness"
+      ],
+      "related": [
+        "A4",
+        "T10"
+      ],
+      "page": "programming/topics/u3.md",
+      "status": "outline"
+    },
+    {
+      "id": "U4",
+      "name": "Sensor Automation",
+      "description": "Reacting automatically",
+      "group": "Automation",
+      "level": "Intermediate",
+      "prerequisites": [
+        "P3",
+        "P4",
+        "R3"
+      ],
+      "topics": [
+        "Detection thresholds",
+        "Automatic intake and sorting",
+        "Filtering and sensor-triggered actions"
+      ],
+      "related": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "page": "programming/topics/u4.md",
+      "status": "outline"
+    },
+    {
+      "id": "U5",
+      "name": "State Machines",
+      "description": "Managing robot behavior",
+      "group": "Automation",
+      "level": "Intermediate",
+      "prerequisites": [
+        "P3",
+        "P4",
+        "P5",
+        "U3"
+      ],
+      "topics": [
+        "States and transitions",
+        "Events and enumerations",
+        "Manual and automatic modes"
+      ],
+      "related": [
+        "T8",
+        "T10"
+      ],
+      "page": "programming/topics/u5.md",
+      "status": "outline"
+    },
+    {
+      "id": "U6",
+      "name": "Driver Assistance",
+      "description": "Automating difficult tasks",
+      "group": "Automation",
+      "level": "Advanced",
+      "prerequisites": [
+        "R2",
+        "U4"
+      ],
+      "topics": [
+        "Alignment and assisted scoring",
+        "Sensor-guided actions",
+        "Manual override and safe cancellation"
+      ],
+      "related": [
+        "S13",
+        "S14",
+        "M2"
+      ],
+      "page": "programming/topics/u6.md",
+      "status": "outline"
+    },
+    {
+      "id": "U7",
+      "name": "Subsystem Coordination",
+      "description": "Automating complex mechanisms",
+      "group": "Automation",
+      "level": "Advanced",
+      "prerequisites": [
+        "U2",
+        "U3",
+        "U4",
+        "U5"
+      ],
+      "topics": [
+        "Mechanism dependencies",
+        "Interlocks and coordination",
+        "Jam detection and recovery"
+      ],
+      "related": [
+        "T11"
+      ],
+      "page": "programming/topics/u7.md",
+      "status": "outline"
+    },
+    {
+      "id": "R5",
+      "name": "Driver Input Processing",
+      "description": "Improving control feel",
+      "group": "Robot Control",
+      "level": "Intermediate",
+      "prerequisites": [
+        "R2"
+      ],
+      "topics": [
+        "Deadbands and scaling",
+        "Joystick curves",
+        "Clamping and precision modes"
+      ],
+      "related": [
+        "R6"
+      ],
+      "page": "programming/topics/r5.md",
+      "status": "outline"
+    },
+    {
+      "id": "R6",
+      "name": "Slew Rate",
+      "description": "Creating smoother movement",
+      "group": "Robot Control",
+      "level": "Intermediate",
+      "prerequisites": [
+        "R5",
+        "P4"
+      ],
+      "topics": [
+        "Limit output rate of change",
+        "Traction and responsiveness",
+        "Test with driver feedback"
+      ],
+      "related": [
+        "M6"
+      ],
+      "page": "programming/topics/r6.md",
+      "status": "outline"
+    },
+    {
+      "id": "R7",
+      "name": "Robot Interfaces",
+      "description": "Communicating with the driver",
+      "group": "Robot Control",
+      "level": "Intermediate",
+      "prerequisites": [
+        "P3",
+        "P5"
+      ],
+      "topics": [
+        "Brain and controller screens",
+        "Buttons and menus",
+        "Status and feedback"
+      ],
+      "related": [
+        "A5"
+      ],
+      "page": "programming/topics/r7.md",
+      "status": "outline"
+    },
+    {
+      "id": "A5",
+      "name": "Autonomous Selectors",
+      "description": "Choosing different routines",
+      "group": "Autonomous",
+      "level": "Intermediate",
+      "prerequisites": [
+        "A4",
+        "P3"
+      ],
+      "topics": [
+        "Select among routines",
+        "Alliance variants and mirroring",
+        "Optional screen menus"
+      ],
+      "related": [
+        "R7"
+      ],
+      "page": "programming/topics/a5.md",
+      "status": "outline"
+    },
+    {
+      "id": "A6",
+      "name": "Autonomous Skills",
+      "description": "Planning efficient routes",
+      "group": "Autonomous",
+      "level": "Intermediate",
+      "prerequisites": [
+        "A4"
+      ],
+      "topics": [
+        "Longer routes",
+        "Time and scoring efficiency",
+        "Accumulated error and reliability"
+      ],
+      "related": [
+        "D3",
+        "M6"
+      ],
+      "page": "programming/topics/a6.md",
+      "status": "outline"
+    },
+    {
+      "id": "A7",
+      "name": "Adaptive Autonomous",
+      "description": "Responding to changing conditions",
+      "group": "Autonomous",
+      "level": "Advanced",
+      "prerequisites": [
+        "A4",
+        "U4",
+        "U5"
+      ],
+      "topics": [
+        "Sensor-dependent routes",
+        "Detect and recover from failures",
+        "Alternate actions and safe fallback"
+      ],
+      "related": [
+        "U7",
+        "M12"
+      ],
+      "page": "programming/topics/a7.md",
+      "status": "outline"
+    },
+    {
+      "id": "D2",
+      "name": "Systematic Troubleshooting",
+      "description": "Diagnosing robot problems",
+      "group": "Testing & Debugging",
+      "level": "Intermediate",
+      "prerequisites": [
+        "D1",
+        "R4"
+      ],
+      "topics": [
+        "Reproduce faults",
+        "Isolate hardware and software",
+        "Hypothesis testing",
+        "Edge cases and regression checks",
+        "Competition preparation"
+      ],
+      "related": [
+        "A4",
+        "D3"
+      ],
+      "page": "programming/topics/d2.md",
+      "status": "outline"
+    },
+    {
+      "id": "D3",
+      "name": "Diagnostics & Data",
+      "description": "Measuring robot performance",
+      "group": "Testing & Debugging",
+      "level": "Intermediate",
+      "prerequisites": [
+        "D1",
+        "P5"
+      ],
+      "topics": [
+        "Motor and battery diagnostics",
+        "Telemetry and data logging",
+        "Graphs and trial statistics",
+        "Controlled experiments"
+      ],
+      "related": [
+        "D2",
+        "M4",
+        "M9"
+      ],
+      "page": "programming/topics/d3.md",
+      "status": "outline"
+    },
+    {
+      "id": "M1",
+      "name": "Feedback Control",
+      "description": "Understanding robot accuracy",
+      "group": "Motion & Control",
+      "level": "Intermediate",
+      "prerequisites": [
+        "A2",
+        "A3"
+      ],
+      "topics": [
+        "Open-loop versus closed-loop",
+        "Setpoint, measurement and error",
+        "Repeated feedback",
+        "Overshoot and steady-state error"
+      ],
+      "related": [
+        "U1"
+      ],
+      "page": "programming/topics/m1.md",
+      "status": "outline"
+    },
+    {
+      "id": "M2",
+      "name": "Proportional Control",
+      "description": "Adjusting movement based on error",
+      "group": "Motion & Control",
+      "level": "Intermediate",
+      "prerequisites": [
+        "M1",
+        "P4",
+        "P5"
+      ],
+      "topics": [
+        "Signed error and proportional gain",
+        "Implement a P controller",
+        "Output limits, tolerances and timeouts",
+        "Test different gains"
+      ],
+      "related": [
+        "U1",
+        "A3"
+      ],
+      "page": "programming/topics/m2.md",
+      "status": "outline"
+    },
+    {
+      "id": "M3",
+      "name": "PID Control",
+      "description": "Improving movement accuracy",
+      "group": "Motion & Control",
+      "level": "Intermediate",
+      "prerequisites": [
+        "M2"
+      ],
+      "topics": [
+        "Proportional, integral and derivative terms",
+        "Discrete timing",
+        "Implement your own controller",
+        "Apply to a turn, drive or mechanism",
+        "Choose useful terms"
+      ],
+      "related": [
+        "M4",
+        "T6",
+        "T7"
+      ],
+      "page": "programming/topics/m3.md",
+      "status": "outline"
+    },
+    {
+      "id": "M4",
+      "name": "PID Tuning",
+      "description": "Improving controller performance",
+      "group": "Motion & Control",
+      "level": "Intermediate",
+      "prerequisites": [
+        "M3"
+      ],
+      "topics": [
+        "Gain tuning and repeatable experiments",
+        "Settling, overshoot and oscillation",
+        "Anti-windup and output limits",
+        "Exit conditions and sensor noise"
+      ],
+      "related": [
+        "D3",
+        "T6",
+        "T7"
+      ],
+      "page": "programming/topics/m4.md",
+      "status": "outline"
+    },
+    {
+      "id": "M5",
+      "name": "Feedforward Control",
+      "description": "Predicting motor output",
+      "group": "Motion & Control",
+      "level": "Advanced",
+      "prerequisites": [
+        "M3",
+        "M4"
+      ],
+      "topics": [
+        "Static friction and velocity feedforward",
+        "Acceleration and gravity compensation",
+        "Combine feedback and feedforward"
+      ],
+      "related": [
+        "M6",
+        "U1"
+      ],
+      "page": "programming/topics/m5.md",
+      "status": "outline"
+    },
+    {
+      "id": "M6",
+      "name": "Motion Profiling",
+      "description": "Planning smooth movement",
+      "group": "Motion & Control",
+      "level": "Advanced",
+      "prerequisites": [
+        "M4"
+      ],
+      "topics": [
+        "Velocity and acceleration targets",
+        "Trapezoidal and triangular profiles",
+        "Deceleration and tracking",
+        "Optional feedforward"
+      ],
+      "related": [
+        "M5",
+        "R6",
+        "M11"
+      ],
+      "page": "programming/topics/m6.md",
+      "status": "outline"
+    },
+    {
+      "id": "M7",
+      "name": "Robot Coordinates",
+      "description": "Understanding position and orientation",
+      "group": "Motion & Control",
+      "level": "Intermediate",
+      "prerequisites": [
+        "A2",
+        "A3"
+      ],
+      "topics": [
+        "X, Y, heading and pose",
+        "Coordinate conventions",
+        "Radians and trigonometry",
+        "Robot-relative versus field-relative motion"
+      ],
+      "related": [
+        "S15",
+        "M8"
+      ],
+      "page": "programming/topics/m7.md",
+      "status": "outline"
+    },
+    {
+      "id": "M8",
+      "name": "Tracking Systems",
+      "description": "Measuring robot movement",
+      "group": "Motion & Control",
+      "level": "Intermediate",
+      "prerequisites": [
+        "A2",
+        "A3",
+        "M7"
+      ],
+      "topics": [
+        "Drive encoders and tracking wheels",
+        "Sensor placement and offsets",
+        "Geometry and measurement errors"
+      ],
+      "related": [
+        "S5",
+        "S6"
+      ],
+      "page": "programming/topics/m8.md",
+      "status": "outline"
+    },
+    {
+      "id": "M9",
+      "name": "Odometry",
+      "description": "Tracking robot position",
+      "group": "Motion & Control",
+      "level": "Advanced",
+      "prerequisites": [
+        "M7",
+        "M8"
+      ],
+      "topics": [
+        "Incremental sensor movement",
+        "Translation and rotation",
+        "Update pose",
+        "Implement and calibrate odometry",
+        "Drift"
+      ],
+      "related": [
+        "D3",
+        "T7",
+        "M12"
+      ],
+      "page": "programming/topics/m9.md",
+      "status": "outline"
+    },
+    {
+      "id": "M10",
+      "name": "Point-to-Point Motion",
+      "description": "Driving to coordinates",
+      "group": "Motion & Control",
+      "level": "Advanced",
+      "prerequisites": [
+        "M7",
+        "M9",
+        "M4"
+      ],
+      "topics": [
+        "Target position and heading",
+        "Distance and angle calculations",
+        "Position controllers and pose motion"
+      ],
+      "related": [
+        "T7"
+      ],
+      "page": "programming/topics/m10.md",
+      "status": "outline"
+    },
+    {
+      "id": "M11",
+      "name": "Path Following",
+      "description": "Navigating complex routes",
+      "group": "Motion & Control",
+      "level": "Advanced",
+      "prerequisites": [
+        "M10"
+      ],
+      "topics": [
+        "Waypoints and lookahead",
+        "Pure pursuit and curves",
+        "Path tracking and velocity planning"
+      ],
+      "related": [
+        "M6",
+        "T7"
+      ],
+      "page": "programming/topics/m11.md",
+      "status": "outline"
+    },
+    {
+      "id": "M12",
+      "name": "Advanced Localization",
+      "description": "Improving position estimates",
+      "group": "Motion & Control",
+      "level": "Advanced",
+      "prerequisites": [
+        "M9"
+      ],
+      "topics": [
+        "Sensor fusion and filtering",
+        "Distance and vision corrections",
+        "GPS observations and drift correction"
+      ],
+      "related": [
+        "S3",
+        "S14",
+        "S15"
+      ],
+      "page": "programming/topics/m12.md",
+      "status": "outline"
+    },
+    {
+      "id": "T1",
+      "name": "Code Organization",
+      "description": "Managing larger programs",
+      "group": "Advanced Programming & Tools",
+      "level": "Intermediate",
+      "prerequisites": [
+        "P5",
+        "R4"
+      ],
+      "topics": [
+        "Naming and configuration",
+        "Separate responsibilities",
+        "Header and source files",
+        "Readable reusable functions"
+      ],
+      "related": [
+        "T3",
+        "D2"
+      ],
+      "page": "programming/topics/t1.md",
+      "status": "outline"
+    },
+    {
+      "id": "T2",
+      "name": "VS Code",
+      "description": "Using a development environment",
+      "group": "Advanced Programming & Tools",
+      "level": "Intermediate",
+      "prerequisites": [
+        "T1"
+      ],
+      "topics": [
+        "Editor navigation and VEX extension",
+        "Projects and build tools",
+        "Autocomplete and troubleshooting"
+      ],
+      "related": [
+        "T4"
+      ],
+      "page": "programming/topics/t2.md",
+      "status": "outline"
+    },
+    {
+      "id": "T3",
+      "name": "Git & GitHub",
+      "description": "Managing code versions",
+      "group": "Advanced Programming & Tools",
+      "level": "Intermediate",
+      "prerequisites": [
+        "T1"
+      ],
+      "topics": [
+        "Local repositories and commits",
+        "Restore history and branches",
+        "Optional GitHub collaboration"
+      ],
+      "related": [
+        "T2"
+      ],
+      "page": "programming/topics/t3.md",
+      "status": "outline"
+    },
+    {
+      "id": "T4",
+      "name": "PROS",
+      "description": "Exploring an alternative robotics API",
+      "group": "Advanced Programming & Tools",
+      "level": "Intermediate",
+      "prerequisites": [
+        "P5",
+        "P6",
+        "R4"
+      ],
+      "topics": [
+        "Toolchain and project structure",
+        "Hardware declarations and APIs",
+        "Competition lifecycle",
+        "Build, upload and documentation"
+      ],
+      "related": [
+        "T2",
+        "T5"
+      ],
+      "page": "programming/topics/t4.md",
+      "status": "outline"
+    },
+    {
+      "id": "T5",
+      "name": "Robotics Libraries",
+      "description": "Using existing software responsibly",
+      "group": "Advanced Programming & Tools",
+      "level": "Intermediate",
+      "prerequisites": [
+        "P5",
+        "A4",
+        "M3"
+      ],
+      "topics": [
+        "Evaluate APIs and compatibility",
+        "Configure dependencies",
+        "Understand behavior and limitations",
+        "Credit sources and write your own integration"
+      ],
+      "related": [
+        "T4"
+      ],
+      "page": "programming/topics/t5.md",
+      "status": "outline"
+    },
+    {
+      "id": "T6",
+      "name": "EZ-Template",
+      "description": "Library-assisted drivetrain control",
+      "group": "Advanced Programming & Tools",
+      "level": "Intermediate",
+      "prerequisites": [
+        "T4",
+        "T5",
+        "M3",
+        "M4"
+      ],
+      "topics": [
+        "Install compatible project",
+        "Configure drivetrain and sensors",
+        "Distance and turning commands",
+        "Tune and test",
+        "Student-designed routines"
+      ],
+      "related": [
+        "A4",
+        "M2"
+      ],
+      "page": "programming/topics/t6.md",
+      "status": "outline"
+    },
+    {
+      "id": "T7",
+      "name": "LemLib",
+      "description": "Library-assisted motion and odometry",
+      "group": "Advanced Programming & Tools",
+      "level": "Advanced",
+      "prerequisites": [
+        "T4",
+        "T5",
+        "M3",
+        "M4",
+        "M7",
+        "M8"
+      ],
+      "topics": [
+        "Configure drivetrain and tracking",
+        "Tune controllers",
+        "Conceptual odometry and pose",
+        "Coordinate motion and path features",
+        "Troubleshoot localization"
+      ],
+      "related": [
+        "M9",
+        "M10",
+        "M11"
+      ],
+      "page": "programming/topics/t7.md",
+      "status": "outline"
+    },
+    {
+      "id": "T8",
+      "name": "Data Structures",
+      "description": "Organizing information",
+      "group": "Advanced Programming & Tools",
+      "level": "Intermediate",
+      "prerequisites": [
+        "P2",
+        "P4",
+        "P5"
+      ],
+      "topics": [
+        "Arrays, vectors and structs",
+        "Routine collections",
+        "Coordinates and configuration data"
+      ],
+      "related": [
+        "U5",
+        "M7"
+      ],
+      "page": "programming/topics/t8.md",
+      "status": "outline"
+    },
+    {
+      "id": "T9",
+      "name": "Object-Oriented Programming",
+      "description": "Creating reusable components",
+      "group": "Advanced Programming & Tools",
+      "level": "Advanced",
+      "prerequisites": [
+        "P6",
+        "T1"
+      ],
+      "topics": [
+        "Define classes and constructors",
+        "Methods and access control",
+        "Encapsulation and useful abstractions"
+      ],
+      "related": [
+        "T8"
+      ],
+      "page": "programming/topics/t9.md",
+      "status": "outline"
+    },
+    {
+      "id": "T10",
+      "name": "Concurrency",
+      "description": "Running multiple tasks",
+      "group": "Advanced Programming & Tools",
+      "level": "Advanced",
+      "prerequisites": [
+        "U3",
+        "U5",
+        "T1"
+      ],
+      "topics": [
+        "Tasks and threads",
+        "Scheduling and shared state",
+        "Race conditions and synchronization",
+        "Task lifecycle"
+      ],
+      "related": [
+        "U7"
+      ],
+      "page": "programming/topics/t10.md",
+      "status": "outline"
+    },
+    {
+      "id": "T11",
+      "name": "Software Architecture",
+      "description": "Designing organized robot systems",
+      "group": "Advanced Programming & Tools",
+      "level": "Advanced",
+      "prerequisites": [
+        "T1",
+        "T9"
+      ],
+      "topics": [
+        "Subsystems and interfaces",
+        "Configuration and modularity",
+        "Separate hardware from behavior",
+        "Coordinate tasks when needed"
+      ],
+      "related": [
+        "T10",
+        "U7"
+      ],
+      "page": "programming/topics/t11.md",
+      "status": "outline"
+    },
+    {
+      "id": "T12",
+      "name": "Custom Libraries",
+      "description": "Developing reusable robotics software",
+      "group": "Advanced Programming & Tools",
+      "level": "Advanced",
+      "prerequisites": [
+        "T11"
+      ],
+      "topics": [
+        "API design and reusable algorithms",
+        "Testing and documentation",
+        "References, pointers and templates as needed",
+        "Version compatibility"
+      ],
+      "related": [
+        "M3",
+        "M9"
+      ],
+      "page": "programming/topics/t12.md",
+      "status": "outline"
+    }
+  ],
+  "layout_version": "2.0",
+  "sections": [
+    {
+      "id": "driver",
+      "title": "Driver control",
+      "description": "Refine your driver controls or create a useful interface.",
+      "rows": [
+        [
+          "R5",
+          "R7"
+        ],
+        [
+          "R6"
+        ]
+      ]
+    },
+    {
+      "id": "auton",
+      "title": "Autonomous extensions",
+      "description": "Choose routines, improve skills runs, or react to unexpected conditions. These are alternatives, not a sequence.",
+      "rows": [
+        [
+          "A5",
+          "A6"
+        ],
+        [
+          "A7"
+        ]
+      ]
+    },
+    {
+      "id": "sensors",
+      "title": "Sensor programming",
+      "description": "Choose a sensor for the problem you are solving. These are independent choices, not a required sequence.",
+      "rows": [
+        [
+          "S1",
+          "S2"
+        ],
+        [
+          "S3",
+          "S4"
+        ],
+        [
+          "S5",
+          "S6"
+        ],
+        [
+          "S7",
+          "S13"
+        ],
+        [
+          "S14",
+          "S15"
+        ]
+      ]
+    },
+    {
+      "id": "mechanisms",
+      "title": "Mechanism position & protection",
+      "description": "Learn presets and protect mechanisms from unsafe motion. Either topic can be explored first.",
+      "rows": [
+        [
+          "U1",
+          "U2"
+        ]
+      ]
+    },
+    {
+      "id": "automation",
+      "title": "Automation & coordination",
+      "description": "Build responsive behavior, then coordinate increasingly complex mechanisms.",
+      "rows": [
+        [
+          "U3",
+          "U4"
+        ],
+        [
+          "U5",
+          "U6"
+        ],
+        [
+          "U7"
+        ]
+      ]
+    },
+    {
+      "id": "feedback",
+      "title": "Feedback & PID",
+      "description": "Learn and implement feedback control before tuning or using motion libraries.",
+      "rows": [
+        [
+          "M1"
+        ],
+        [
+          "M2"
+        ],
+        [
+          "M3"
+        ],
+        [
+          "M4"
+        ],
+        [
+          "M5",
+          "M6"
+        ]
+      ]
+    },
+    {
+      "id": "localization",
+      "title": "Localization & navigation",
+      "description": "Learn geometry and tracking, then use estimated position to navigate.",
+      "rows": [
+        [
+          "M7"
+        ],
+        [
+          "M8"
+        ],
+        [
+          "M9"
+        ],
+        [
+          "M10",
+          "M12"
+        ],
+        [
+          "M11"
+        ]
+      ]
+    },
+    {
+      "id": "libraries",
+      "title": "PROS & motion libraries",
+      "description": "PROS is an alternative API; implement your own PID before exploring the motion libraries. Choose either library.",
+      "rows": [
+        [
+          "T4",
+          "T5"
+        ],
+        [
+          "T6",
+          "T7"
+        ]
+      ]
+    },
+    {
+      "id": "organization",
+      "title": "Code organization & development tools",
+      "description": "Organize growing projects and learn tools for maintaining code.",
+      "rows": [
+        [
+          "T1"
+        ],
+        [
+          "T2",
+          "T3"
+        ]
+      ]
+    },
+    {
+      "id": "software",
+      "title": "Advanced software engineering",
+      "description": "Develop larger reusable systems. Data structures and object-oriented concepts support architecture; concurrency is a separate skill.",
+      "rows": [
+        [
+          "T8",
+          "T10"
+        ],
+        [
+          "T9"
+        ],
+        [
+          "T11"
+        ],
+        [
+          "T12"
+        ]
+      ]
+    },
+    {
+      "id": "debug",
+      "title": "Troubleshooting & diagnostics",
+      "description": "Two complementary ways to improve reliability; neither is a prerequisite for the other.",
+      "rows": [
+        [
+          "D2",
+          "D3"
+        ]
+      ]
+    }
+  ]
+}
