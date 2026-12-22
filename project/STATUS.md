@@ -8,7 +8,7 @@
 
 ## Branch preview setup (issue #5) — implemented on branch, PR pending; Cloudflare NOT configured
 
-- **Status:** documentation and recorded build command only (README "Branch previews", D23, D26, WORKFLOW, ARCHITECTURE). **Pending:** owner creates the Cloudflare Pages project. **Not validated:** any actual Cloudflare deployment, `CF_PAGES_URL` value, branch controls, preview URL or PR check. No preview deployment is claimed.
+- **Status:** documentation and recorded build command only (README "Branch previews", D23, D26, WORKFLOW, ARCHITECTURE). **Pending:** owner creates the Cloudflare project (dashboard offered Workers, not Pages). **Not validated:** any actual Cloudflare deployment, Workers Builds branch controls, `wrangler versions upload` preview URL, preview URL or PR check. No preview deployment is claimed.
 - **Validated locally (Python 3.12.3, zensical 0.1.7, Chromium):** (a) production build under `/robotics-learning-wiki/` and (b) the proposed Cloudflare command run in an isolated checkout with `CF_PAGES_URL=https://abc123.rlw-preview.pages.dev` (root hostname, canonical rewritten, committed file untouched). Both: `sync.py --check` pass; 5 unit tests pass; `node --check` pass; `zensical build --clean` no issues (79 pages); `check_site.py` 9231 references, 0 problems. Browser, both builds: 64 roadmap nodes, preview dialog opens/closes, topic page m3, calculator inputs, search "PID" opens m3, `404.html` stylesheets all 200, no JS errors or failed requests.
 - **Next:** owner follows README steps, shares the preview URL for this PR; then verify the deployed preview and update this section.
 
