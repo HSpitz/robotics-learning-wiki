@@ -27,7 +27,7 @@ The canonical roadmap data is `docs/assets/data/roadmap.json`. It includes 64 un
 
 All nodes are visible, prerequisites are recommendations, and articles currently contain outlines. Programming is first; other areas are placeholders. Separate printed mastery requirements and physical Skill Passport remain outside the website.
 
-**Immediate goal:** owner review of the P1 First Robot Program draft (issue #7, PR on the task branch) on the Cloudflare branch preview; iterate on that PR. Then develop A3 (Inertial Sensor) and M3 (PID Control) as educational pilots with ChatGPT. P1 is a draft, not published or approved as final. Do not impose a fixed lesson format before the pilots.
+**Immediate goal:** owner review of the revised P1 First Robot Program draft (issues #7 and #9, PR #8) on the Cloudflare branch preview, including the choice between two provisional dark themes; iterate on that PR. Then develop A3 (Inertial Sensor) and M3 (PID Control) as educational pilots with ChatGPT. P1 is a draft, not published or approved as final. Do not impose a fixed lesson format before the pilots.
 
 ## Verification and context
 

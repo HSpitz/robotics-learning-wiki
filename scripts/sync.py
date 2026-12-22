@@ -11,6 +11,8 @@ DATA = DOCS / 'assets/data/roadmap.json'
 CONFIG = ROOT / 'zensical.toml'
 START = '<!-- generated:roadmap:start -->'
 END = '<!-- generated:roadmap:end -->'
+# Real lessons (draft/published) draw their own breadcrumb, so the theme's path is hidden through page front matter.
+LESSON_FRONT = '---\nhide:\n  - path\n---\n\n'
 NAV_START = '# generated:nav:start'
 NAV_END = '# generated:nav:end'
 
@@ -56,6 +58,33 @@ def title(n):return n['name']+': '+n['description'][0].upper()+n['description'][
 def url(n):return '../topics/'+Path(n['page']).stem+'/'
 def src_href(n):return 'topics/'+Path(n['page']).name  # source-relative .md: Zensical rewrites raw-HTML hrefs like Markdown links
 def mdlink(n):return f"[{n['name']}]({Path(n['page']).name})"
+def anchor(n):return 'roadmap-'+n['id'].lower()  # stable roadmap anchor from the canonical node ID
+def lesson_header(n):
+    """Compact generated header for draft/published lessons. Lesson prose, including "What you'll learn", is handwritten."""
+    crumbs=['<a href="../../index.md">Home</a>','<a href="../index.md">Programming</a>',esc(n['group'])]  # the group has no landing page
+    items=''.join(f'<li>{c}</li>' for c in crumbs)+f'<li aria-current="page">{esc(n["name"])}</li>'
+    status='<span class="rlw-lesson-status">Draft, under review</span> ' if n['status']=='draft' else ''
+    return (f'<nav class="rlw-breadcrumb" aria-label="Breadcrumb"><ol>{items}</ol></nav>\n\n# {n["name"]}\n\n'
+            f'<p class="rlw-lesson-meta">{status}<a href="../roadmap.md#{anchor(n)}">View on roadmap</a></p>')
+def outline_header(n,by,core,nodes):
+    """Roadmap scaffolding for pages that do not have a lesson yet."""
+    id=n['id']
+    def itemlinks(ids):return ' · '.join(mdlink(by[i]) for i in ids) if ids else 'None — start here.'
+    info=f'# {title(n)}\n\n{n["description"].capitalize()}.\n\n'
+    info+='> **Under development:** This page currently contains the planned learning topics, not a completed lesson.\n\n'
+    info+=f'**Level:** {n["level"]}'+(' · Recommended beginner path' if id in core else '')+'\n\n'
+    info+='## Planned topics\n\n'+''.join('- '+t+'\n' for t in n['topics'])+'\n'
+    info+='## Before you start\n\n'+itemlinks(n['prerequisites'])+'\n\n'
+    if id in core and core.index(id)+1<len(core):info+='**Next on the beginner path:** '+mdlink(by[core[core.index(id)+1]])+'\n\n'
+    ni=[m['id'] for m in nodes if id in m['prerequisites']]
+    info+='## Continue learning\n\n'+(itemlinks(ni) if ni else 'Explore another related topic.')+'\n\n'
+    if n['related']:info+='**Related topics:** '+itemlinks(n['related'])+'\n\n'
+    return info+'[Return to the roadmap](../roadmap.md)'
+def set_front(text,lesson):
+    """Add or remove only the front matter this script owns; anything else before the marker is left alone."""
+    if text.startswith(LESSON_FRONT):text=text[len(LESSON_FRONT):]
+    assert not (lesson and text.startswith('---')),'Unexpected front matter; merge it with LESSON_FRONT in sync.py'
+    return (LESSON_FRONT if lesson else '')+text
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true',help='Fail if generated files differ; do not write');args=parser.parse_args()
     d=json.loads(DATA.read_text(encoding='utf-8')); by=validate(d); core=d['core']; nodes=d['nodes']; changes=[]
@@ -64,27 +93,17 @@ def main():
             changes.append(str(p.relative_to(ROOT)))
             if not args.check:p.parent.mkdir(parents=True,exist_ok=True);p.write_text(content,encoding='utf-8')
     def next_ids(id):return [n['id'] for n in nodes if id in n['prerequisites']]
-    def itemlinks(ids):return ' · '.join(mdlink(by[i]) for i in ids) if ids else 'None — start here.'
     for n in nodes:
-        p=DOCS/n['page']; id=n['id']; label=title(n)
-        info=f'# {label}\n\n{n["description"].capitalize()}.\n\n'
-        if n['status']=='outline':info+='> **Under development:** This page currently contains the planned learning topics, not a completed lesson.\n\n'
-        elif n['status']=='draft':info+='> **Draft lesson:** Content is being reviewed.\n\n'
-        info+=f'**Level:** {n["level"]}'+(' · Recommended beginner path' if id in core else '')+'\n\n'
-        info+='## '+('Planned topics' if n['status']=='outline' else 'Topics covered')+'\n\n'+''.join('- '+t+'\n' for t in n['topics'])+'\n'
-        info+='## Before you start\n\n'+itemlinks(n['prerequisites'])+'\n\n'
-        if id in core and core.index(id)+1<len(core):info+='**Next on the beginner path:** '+mdlink(by[core[core.index(id)+1]])+'\n\n'
-        ni=next_ids(id); info+='## Continue learning\n\n'+(itemlinks(ni) if ni else 'Explore another related topic.')+'\n\n'
-        if n['related']:info+='**Related topics:** '+itemlinks(n['related'])+'\n\n'
-        info+='[Return to the roadmap](../roadmap.md)'
+        p=DOCS/n['page']; lesson=n['status']!='outline'
+        info=lesson_header(n) if lesson else outline_header(n,by,core,nodes)
         old=p.read_text(encoding='utf-8') if p.exists() else START+'\n'+END+'\n\n<!-- Write lesson content below this line. Do not edit the generated block. -->\n'
-        write(p,replace_block(old,START,END,info))
+        write(p,set_front(replace_block(old,START,END,info),lesson))
     def link(id):return f'<a href="{esc(src_href(by[id]))}" data-node="{id}">{esc(by[id]["name"])}</a>'
     def card(id, step=None):
         n=by[id]; req=n['prerequisites']; label=' · '.join([n['level'],f'Beginner step {step}' if step else 'Optional path'])
         preview={'title':title(n),'description':n['description'],'label':label,'topics':n['topics'],'status':n['status'],'url':url(n),'prerequisites':[{'name':by[x]['name'],'url':url(by[x])} for x in req],'related':[{'name':by[x]['name'],'url':url(by[x])} for x in n['related']], 'next':[{'name':by[x]['name'],'url':url(by[x])} for x in next_ids(id)]}
         payload=esc(json.dumps(preview,ensure_ascii=False,separators=(',',':')))
-        markup=f'<div class="rlw-node{" rlw-core" if step else ""}" data-id="{id}" data-prereqs="{esc(" ".join(req))}"><a class="rlw-node-link" href="{esc(src_href(n))}" data-rlw-preview="{payload}">'
+        markup=f'<div class="rlw-node{" rlw-core" if step else ""}" id="{anchor(n)}" data-id="{id}" data-prereqs="{esc(" ".join(req))}"><a class="rlw-node-link" href="{esc(src_href(n))}" data-rlw-preview="{payload}">'
         if step:markup+=f'<span class="rlw-step">{step:02}</span>'
         markup+=f'<span><strong>{esc(n["name"])}</strong><small>{esc(n["description"])}</small></span><span class="rlw-arrow" aria-hidden="true">›</span></a>'
         if req and not step:markup+='<div class="rlw-req">Recommended first: '+', '.join(link(x) for x in req)+'</div>'

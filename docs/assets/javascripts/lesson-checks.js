@@ -1,6 +1,8 @@
-/* Self-check multiple-choice questions and term-reminder popups for lessons.
-   Checks: <div data-widget="self-check"> with <li data-opt data-correct> options; each option holds a hidden
-   <span class="rlw-fb"> explanation. Without JavaScript the page shows the options plus an expandable answer.
+/* Optional question sets and term reminders for lessons.
+   Questions: <div data-widget="question-set"> holds one or more .rlw-q blocks. Each has .rlw-q-text, optional code, an optional
+   .rlw-q-options list (each <li> carries its own hidden .rlw-fb explanation, the right one has data-correct) and a
+   <details class="rlw-q-answer">. Without JavaScript every question and expandable answer is readable. With it, choices become
+   radio buttons with specific feedback and several questions share one space. Nothing is scored, stored or required.
    Terms: <a class="rlw-term" data-term="x" href="#term-x"> points at a glossary <dd id="term-x"> (the single definition source). */
 (() => {
   'use strict';
@@ -8,46 +10,64 @@
   const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   window.RLW = window.RLW || { widgets: {} };
   window.RLW.widgets = window.RLW.widgets || {};
+  let count = 0;
 
-  /* ---------- self-check ---------- */
-  window.RLW.widgets['self-check'] = root => {
-    const q = root.querySelector('.rlw-check-q');
-    const items = [...root.querySelectorAll('li[data-opt]')];
-    const hint = root.querySelector('.rlw-check-incorrect');
-    root.querySelectorAll('.rlw-check-nojs').forEach(n => n.remove());
-    const name = 'rlw-q-' + Math.random().toString(36).slice(2, 8);
-    const fs = h('fieldset', 'rlw-check-fs');
-    const lg = h('legend', 'rlw-check-legend'); lg.innerHTML = q.innerHTML;
-    fs.appendChild(lg);
-    const data = [];
-    items.forEach((li, k) => {
-      const letter = String.fromCharCode(65 + k);
-      const label = h('label', 'rlw-check-opt');
-      const input = document.createElement('input');
-      input.type = 'radio'; input.name = name; input.value = li.dataset.opt;
-      const text = h('span', 'rlw-check-text');
-      text.innerHTML = li.querySelector('.rlw-opt').innerHTML;
-      label.append(input, h('span', 'rlw-check-letter', letter + '.'), text);
-      fs.appendChild(label);
-      data.push({ input, label, fb: li.querySelector('.rlw-fb').innerHTML, correct: li.dataset.correct === 'true' });
+  /* ---------- pager shared with the coding stages: shows one panel at a time, keeps every panel's state ---------- */
+  window.RLW.pager = (panels, word, onShow) => {
+    let at = 0;
+    const nav = h('div', 'rlw-pager'); nav.setAttribute('role', 'group'); nav.setAttribute('aria-label', `${word} navigation`);
+    const mk = text => { const b = h('button', 'rlw-btn', text); b.type = 'button'; return b; };
+    const prev = mk('Previous'), next = mk('Next'), pos = h('span', 'rlw-pager-pos'); pos.setAttribute('role', 'status');
+    nav.append(prev, pos, next);
+    function show(k) {
+      at = Math.min(panels.length - 1, Math.max(0, k));
+      panels.forEach((p, i) => { p.hidden = i !== at; });
+      // aria-disabled (not disabled) so keyboard focus is never dropped at either end
+      prev.setAttribute('aria-disabled', String(at === 0)); next.setAttribute('aria-disabled', String(at === panels.length - 1));
+      pos.textContent = `${word} ${at + 1} of ${panels.length}`;
+      if (onShow) onShow(at);
+    }
+    prev.addEventListener('click', () => { if (at > 0) show(at - 1); });
+    next.addEventListener('click', () => { if (at < panels.length - 1) show(at + 1); });
+    return { nav, show };
+  };
+
+  /* ---------- question sets ---------- */
+  function choices(q, name) {
+    const list = q.querySelector('.rlw-q-options'); if (!list) return; // think-then-compare questions keep their <details>
+    const text = q.querySelector('.rlw-q-text');
+    const fs = h('fieldset', 'rlw-q-choices'), legend = h('legend', 'rlw-q-text'); legend.append(...text.childNodes); fs.append(legend);
+    const options = [...list.children].map((li, k) => {
+      const fb = li.querySelector('.rlw-fb'); fb.remove(); fb.hidden = false;
+      const label = h('label', 'rlw-q-option'), input = h('input'), body = h('span'), mark = h('span', 'rlw-q-mark');
+      input.type = 'radio'; input.name = name; body.append(...li.childNodes);
+      label.append(input, h('span', 'rlw-q-letter', String.fromCharCode(65 + k) + '.'), body, mark); fs.append(label);
+      return { input, label, mark, fb, correct: 'correct' in li.dataset };
     });
-    const btn = h('button', 'rlw-ex-btn rlw-ex-primary', 'Check answer'); btn.type = 'button';
-    const out = h('div', 'rlw-check-out'); out.setAttribute('role', 'status'); out.setAttribute('aria-live', 'polite');
-    root.textContent = '';
-    root.classList.add('rlw-check');
-    root.append(fs, btn, out);
-    btn.addEventListener('click', () => {
-      const pick = data.find(d => d.input.checked);
-      data.forEach(d => { d.label.classList.remove('is-right', 'is-wrong'); d.label.removeAttribute('data-mark'); });
-      out.textContent = '';
-      if (!pick) { out.appendChild(h('p', '', 'Choose an answer first, then check it.')); return; }
-      pick.label.classList.add(pick.correct ? 'is-right' : 'is-wrong');
-      pick.label.dataset.mark = pick.correct ? 'Correct' : 'Not quite';
-      const p = h('p'); p.appendChild(h('strong', '', pick.correct ? 'Correct. ' : 'Not quite. '));
-      const span = h('span'); span.innerHTML = pick.fb; p.appendChild(span);
-      out.appendChild(p);
-      if (!pick.correct) out.appendChild(h('p', 'rlw-check-retry', 'You can choose another answer and check again.'));
+    const check = h('button', 'rlw-btn rlw-primary', 'Check answer'); check.type = 'button';
+    const out = h('div', 'rlw-feedback'); out.setAttribute('role', 'status');
+    const clear = () => options.forEach(o => { o.label.removeAttribute('data-result'); o.mark.textContent = ''; });
+    fs.addEventListener('change', () => { clear(); out.replaceChildren(); out.removeAttribute('data-kind'); });
+    check.addEventListener('click', () => {
+      clear();
+      const pick = options.find(o => o.input.checked);
+      if (!pick) { out.dataset.kind = 'info'; out.replaceChildren(h('p', '', 'Choose an answer first, or skip this question.')); return; }
+      const kind = pick.correct ? 'success' : 'error';
+      pick.label.dataset.result = out.dataset.kind = kind; pick.mark.textContent = pick.correct ? '\u2713 Correct' : '\u2717 Not quite';
+      const p = h('p'); p.append(h('strong', '', pick.correct ? 'Correct. ' : 'Not quite. '), pick.fb.cloneNode(true));
+      if (!pick.correct) p.append(' You can try again.');
+      out.replaceChildren(p);
     });
+    text.replaceWith(fs); list.remove(); q.querySelector('.rlw-q-answer')?.remove();
+    q.append(check, out);
+  }
+  window.RLW.widgets['question-set'] = root => {
+    const questions = [...root.querySelectorAll('.rlw-q')], id = ++count;
+    root.setAttribute('role', 'group'); root.setAttribute('aria-label', root.dataset.label);
+    root.classList.add('is-ready');
+    questions.forEach((q, k) => choices(q, `rlw-q-${id}-${k}`));
+    if (questions.length > 1) { const pager = window.RLW.pager(questions, 'Question'); root.append(pager.nav); pager.show(0); }
+    root.prepend(h('p', 'rlw-qs-title', root.dataset.label));
   };
 
   /* ---------- term reminders ---------- */
@@ -58,9 +78,12 @@
     const defOf = a => { const d = document.getElementById('term-' + a.dataset.term); return d ? d.textContent.trim() : ''; };
     function ensure() {
       if (pop) return pop;
-      pop = h('div', 'rlw-pop'); pop.id = 'rlw-pop'; pop.setAttribute('role', 'tooltip'); pop.hidden = true;
+      pop = h('div', 'rlw-pop'); pop.id = 'rlw-pop'; pop.setAttribute('role', 'status'); pop.hidden = true;
+      // the pointer may move onto the popup without closing it
+      pop.addEventListener('pointerenter', () => clearTimeout(hoverTimer)); pop.addEventListener('pointerleave', leave);
       document.body.appendChild(pop); return pop;
     }
+    function leave(e) { if (e.pointerType !== 'mouse') return; clearTimeout(hoverTimer); if (!pinned) hoverTimer = setTimeout(() => { if (!pinned) close(false); }, 300); }
     function place() {
       if (!current || !pop || pop.hidden) return;
       const r = current.getBoundingClientRect();
@@ -76,10 +99,10 @@
       const p = ensure();
       if (current && current !== btn) current.setAttribute('aria-expanded', 'false');
       current = btn; pinned = pin;
-      p.textContent = '';
+      p.hidden = false; p.textContent = '';
       p.appendChild(h('strong', '', btn.dataset.name + ': '));
       p.appendChild(document.createTextNode(btn.dataset.def));
-      p.hidden = false; btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-describedby', p.id);
+      btn.setAttribute('aria-expanded', 'true'); btn.setAttribute('aria-describedby', p.id);
       place();
     }
     function close(returnFocus) {
@@ -99,7 +122,7 @@
       a.replaceWith(b);
       b.addEventListener('click', () => { if (current === b && pinned) close(false); else open(b, true); });
       b.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || pinned) return; clearTimeout(hoverTimer); hoverTimer = setTimeout(() => open(b, false), 150); });
-      b.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; clearTimeout(hoverTimer); if (current === b && !pinned) close(false); });
+      b.addEventListener('pointerleave', leave);
       b.addEventListener('focusout', e => { if (current === b && !(e.relatedTarget && pop && pop.contains(e.relatedTarget))) close(false); });
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && current) { e.stopPropagation(); close(true); } }, true);

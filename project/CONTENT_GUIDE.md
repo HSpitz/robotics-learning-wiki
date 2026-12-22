@@ -14,4 +14,13 @@ When making factual claims, confirm official device APIs against the current VEX
 
 Pilot P1 First Robot Program, A3 Inertial Sensor, M3 PID Control after the site is running. Review the student experience before expanding or imposing a fixed format.
 
-P1 pilot notes (provisional, see D28): the first draft tests read, predict, run, investigate, modify, make with typed practice at the end; first use of a term is a bold full-sentence definition and a few later uses are click/tap reminders backed by one glossary; conceptual activities need only a browser and hardware steps are optional, collapsed and safety-first; label simplified simulations and stylized drawings. Review density, repetition, popup frequency and activity difficulty on the real page before standardizing anything.
+P1 pilot notes (provisional, see D28 and D29; test on the real page before standardizing anything):
+
+- **Opening:** title only, then one short authored "What you'll learn". No repeated roadmap metadata, and mention a prerequisite only when it is essential.
+- **Order:** predict, see it run, then explain the details. Students do not need all the syntax before exploring a working example.
+- **Code blocks:** only code and real code comments. Put labels, callouts and explanations in the text around the block. Reviewed examples must be valid as shown.
+- **Terms:** a bold full-sentence definition at first use, then a few purposeful click/tap reminders from the single alphabetical glossary. Repeat an idea only when the repetition does new work.
+- **Questions:** optional sets of about 2 to 4 short questions where they help, with specific feedback for every option, no score and no gate. Do not reuse a question word for word. Use think-then-compare for explanations instead of matching typed prose.
+- **Coding practice:** increase independence in steps (modify, write, optional challenge), keep the needed commands next to the editor, offer hints and an example at any time. Do not require memorization.
+- **Hardware:** optional, collapsed, with safety steps kept in full. Everything conceptual works in the browser.
+- **Simulations and drawings:** label them as simplified and separate what was commanded from what a real motor measures.

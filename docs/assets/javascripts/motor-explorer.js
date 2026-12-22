@@ -1,70 +1,77 @@
 /* Motor Program Explorer: a guided, simplified simulation of
      Motor1.spin(direction, speed, percent); wait(seconds); Motor1.stop();
    The model is a small deterministic state machine (testable in Node); the widget below draws it.
-   Simulated program time only advances inside wait(); command dwell below is animation time, not program time. */
+   Program time (t) advances only inside wait(). The short dwell that shows a command being sent is animation time.
+   play() runs to the end. step() animates one statement, then pauses at the statement boundary with the last command still active. */
 (() => {
   'use strict';
-  const DWELL = 0.35;          // seconds of animation to show a command being sent (not simulated program time)
+  const DWELL = 0.35;                 // seconds shown for spin and stop during Play
+  const STEP_DWELL = 0.9;             // longer illustration of the same commands during Step
   const DEG_PER_SEC_AT_100 = 200 * 6; // illustrative: 200 rpm at 100%
   const SPEEDS = [10, 15, 20, 25, 30, 35, 40, 45, 50];
   const DURATIONS = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
 
-  function createModel(onPhase) {
-    const s = { phase: 'ready', t: 0, dwell: 0, playing: false, angle: 0, rate: 1, dir: 'forward', speed: 25, dur: 2, ran: false };
+  function createModel() {
+    // preview = the part of the wheel angle drawn while program time stands still
+    const s = { phase: 'ready', t: 0, dwell: 0, running: false, stepping: false, angle: 0, preview: 0, rate: 1, dir: 'forward', speed: 25, dur: 2, ran: false };
     const omega = () => (s.dir === 'forward' ? 1 : -1) * (s.speed / 100) * DEG_PER_SEC_AT_100;
-    const to = p => { s.phase = p; s.dwell = 0; if (onPhase) onPhase(p, s); };
+    const to = p => { s.phase = p; s.dwell = 0; };
+    const halt = () => { s.running = false; s.stepping = false; };
     const model = {
       state: s,
       commanded() { return s.phase === 'spin' || s.phase === 'wait'; },
-      reset() { s.playing = false; s.t = 0; s.dwell = 0; s.angle = 0; s.ran = false; to('ready'); },
-      setParam(key, value) { if (s.playing) return false; s[key] = value; model.reset(); return true; },
+      paused() { return !s.running && s.phase !== 'ready' && s.phase !== 'complete'; },
+      reset() { halt(); s.t = 0; s.angle = 0; s.preview = 0; s.ran = false; to('ready'); },
+      setParam(key, value) { if (s.running) return false; s[key] = value; model.reset(); return true; },
       setRate(r) { s.rate = r; },
       play() {
+        if (s.running) return false;
         if (s.phase === 'complete') model.reset();
-        s.playing = true; s.ran = true;
+        s.running = true; s.ran = true;
         if (s.phase === 'ready') to('spin');
+        return true;
       },
-      pause() { s.playing = false; },
+      pause() { halt(); },
       step() {
-        if (s.playing) return false;
-        s.ran = true;
+        if (s.running || s.phase === 'complete') return false; // no re-entrant steps
+        s.running = true; s.stepping = true; s.ran = true;
         if (s.phase === 'ready') to('spin');
-        else if (s.phase === 'spin') { s.t = 0; to('wait'); }
-        else if (s.phase === 'wait') { s.angle += omega() * (s.dur - s.t); s.t = s.dur; to('stop'); }
-        else if (s.phase === 'stop') to('complete');
-        else return false;
+        else if (s.phase === 'spin') to('wait');
+        else if (s.phase === 'wait' && s.t >= s.dur) to('stop');
+        // otherwise resume an interrupted wait or stop
         return true;
       },
       advance(dtReal) {
-        if (!s.playing) return;
         let rem = Math.max(0, dtReal) * s.rate;
-        let guard = 0;
-        while (rem > 1e-9 && s.playing && guard++ < 20) {
-          if (s.phase === 'ready') to('spin');
-          else if (s.phase === 'spin') {
-            const need = DWELL - s.dwell;
-            if (rem >= need) { rem -= need; s.t = 0; to('wait'); } else { s.dwell += rem; rem = 0; }
-          } else if (s.phase === 'wait') {
+        const hold = s.stepping ? STEP_DWELL : DWELL;
+        while (rem > 1e-9 && s.running) {
+          if (s.phase === 'wait') {
             const use = Math.min(rem, s.dur - s.t);
             s.t += use; s.angle += omega() * use; rem -= use;
-            if (s.dur - s.t < 1e-9) { s.t = s.dur; to('stop'); }
-          } else if (s.phase === 'stop') {
-            const need = DWELL - s.dwell;
-            if (rem >= need) { rem -= need; s.playing = false; to('complete'); } else { s.dwell += rem; rem = 0; }
-          } else { s.playing = false; }
+            if (s.dur - s.t < 1e-9) { s.t = s.dur; if (s.stepping) halt(); else to('stop'); }
+          } else {
+            const use = Math.min(rem, Math.max(0, hold - s.dwell));
+            s.dwell += use; rem -= use;
+            if (s.phase === 'spin') { s.angle += omega() * use; s.preview += omega() * use; }
+            if (hold - s.dwell < 1e-9) {
+              if (s.phase === 'stop') { halt(); to('complete'); }
+              else if (s.stepping) halt();
+              else to('wait');
+            }
+          }
         }
       }
     };
     return model;
   }
 
-  const api = { createModel, DWELL, DEG_PER_SEC_AT_100, SPEEDS, DURATIONS };
+  const api = { createModel, DWELL, STEP_DWELL, DEG_PER_SEC_AT_100, SPEEDS, DURATIONS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof window === 'undefined') return;
 
   /* ---------- browser widget ---------- */
   const NS = 'http://www.w3.org/2000/svg';
-  const fmt = n => String(n);
+  let count = 0;
   const el = (tag, attrs, parent) => {
     const e = document.createElementNS(NS, tag);
     for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
@@ -73,132 +80,115 @@
   };
   const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
+  // Each status names what the Brain does and what Motor1 has been told to do.
   const STATUS = {
-    ready: () => 'Press Play or Step to run the instructions.',
-    spin: m => `The Brain tells Motor1 to spin ${m.dir} at ${m.speed}% and continues to the next statement.`,
-    wait: () => 'The Brain is waiting; Motor1 keeps spinning at the requested speed.',
-    stop: () => 'The Brain sends the stop command to Motor1.',
-    complete: () => 'The instructions finished. Motor1 has been told to stop.'
+    ready: () => ['Ready. Press Play or Step to run the instructions.', 'Stopped.'],
+    spin: s => [`Tells Motor1 to spin ${s.dir} at ${s.speed}% and continues to the next statement.`, `Starts spinning ${s.dir}.`],
+    wait: s => [s.t < s.dur ? `Waiting for ${s.dur} ${s.dur === 1 ? 'second' : 'seconds'}.` : 'The wait is over.', 'Keeps spinning at the requested speed.'],
+    stop: () => ['Sends the stop command to Motor1.', 'Told to stop.'],
+    complete: () => ['The instructions finished.', 'Has been told to stop.']
   };
 
+  // Original simplified drawing: a Smart Motor behind an omni wheel seen face-on.
   function wheelSvg() {
-    const svg = el('svg', { viewBox: '0 0 200 200', class: 'rlw-ex-svg', role: 'img', 'aria-hidden': 'true', focusable: 'false' });
-    el('rect', { x: 8, y: 8, width: 184, height: 184, rx: 20, class: 'rlw-mo-housing' }, svg);
-    el('rect', { x: 8, y: 160, width: 184, height: 32, rx: 14, class: 'rlw-mo-accent' }, svg);
-    el('rect', { x: 8, y: 160, width: 184, height: 14, class: 'rlw-mo-accent' }, svg);
+    const X = 212, Y = 126;
+    const at = (deg, extra) => ({ transform: `rotate(${deg} ${X} ${Y})`, ...extra });
+    const svg = el('svg', { viewBox: '0 0 340 252', class: 'rlw-ex-svg', 'aria-hidden': 'true', focusable: 'false' });
+    el('path', { d: 'M 0 214 H 24 Q 44 214 44 194 V 160', class: 'rlw-d-cable' }, svg);
+    el('rect', { x: 8, y: 84, width: 190, height: 84, rx: 12, class: 'rlw-d-body' }, svg);
+    el('rect', { x: 8, y: 84, width: 24, height: 84, rx: 10, class: 'rlw-d-red' }, svg);
+    const label = el('text', { x: 40, y: 131, class: 'rlw-ex-motorlabel' }, svg); label.textContent = 'Motor1';
     const wheel = el('g', { class: 'rlw-wheel' }, svg);
-    el('circle', { cx: 100, cy: 100, r: 74, class: 'rlw-wh-tire' }, wheel);
-    for (let k = 0; k < 12; k++) el('ellipse', { cx: 100, cy: 34, rx: 8, ry: 12, class: 'rlw-wh-roller', transform: `rotate(${k * 30} 100 100)` }, wheel);
-    el('circle', { cx: 100, cy: 100, r: 50, class: 'rlw-wh-plate' }, wheel);
-    for (let k = 0; k < 6; k++) el('line', { x1: 100, y1: 74, x2: 100, y2: 56, class: 'rlw-wh-spoke', transform: `rotate(${k * 60} 100 100)` }, wheel);
-    el('circle', { cx: 100, cy: 100, r: 22, class: 'rlw-wh-hub' }, wheel);
-    el('circle', { cx: 100, cy: 100, r: 7, class: 'rlw-wh-shaft' }, wheel);
-    el('line', { x1: 100, y1: 100, x2: 100, y2: 50, class: 'rlw-wh-mark-line' }, wheel);
-    el('circle', { cx: 100, cy: 46, r: 8, class: 'rlw-wh-mark' }, wheel);
-    // Direction arrow (clockwise view for forward); hidden unless a spin command is active.
+    for (let k = 0; k < 10; k++) el('rect', at(k * 36 + 18, { x: X - 20, y: Y - 104, width: 40, height: 18, rx: 9, class: 'rlw-wh-roller-back' }), wheel);
+    el('circle', { cx: X, cy: Y, r: 88, class: 'rlw-wh-rim' }, wheel);
+    for (let k = 0; k < 10; k++) el('rect', at(k * 36, { x: X - 21, y: Y - 105, width: 42, height: 20, rx: 10, class: 'rlw-wh-roller' }), wheel);
+    el('circle', { cx: X, cy: Y, r: 74, class: 'rlw-wh-plate' }, wheel);
+    for (let k = 0; k < 6; k++) el('path', at(k * 60 + 30, { d: `M ${X - 13} ${Y - 62} Q ${X} ${Y - 68} ${X + 13} ${Y - 62} L ${X + 6} ${Y - 34} Q ${X} ${Y - 31} ${X - 6} ${Y - 34} Z`, class: 'rlw-wh-hole' }), wheel);
+    el('circle', { cx: X, cy: Y, r: 21, class: 'rlw-wh-rim' }, wheel);
+    el('rect', { x: X - 7, y: Y - 7, width: 14, height: 14, class: 'rlw-d-metal' }, wheel);
+    el('path', { d: `M ${X} ${Y - 24} V ${Y - 72}`, class: 'rlw-wh-mark-line' }, wheel);
+    el('circle', { cx: X, cy: Y - 95, r: 7, class: 'rlw-wh-mark' }, wheel);
     const arrow = el('g', { class: 'rlw-dir-arrow' }, svg);
-    el('path', { d: 'M 150 22 A 84 84 0 0 1 182 62', class: 'rlw-dir-path' }, arrow);
-    el('path', { d: 'M 182 62 l -9 -2 l 4 -9 z', class: 'rlw-dir-head' }, arrow);
-    return { svg, wheel, arrow };
+    el('path', { d: 'M 269 27 A 114 114 0 0 1 317 80', class: 'rlw-dir-path' }, arrow);
+    el('path', { d: 'M 324 96 L 307 84 L 327 75 Z', class: 'rlw-dir-head' }, arrow);
+    return { svg, wheel, arrow, mirror: `translate(${2 * X} 0) scale(-1 1)`, X, Y };
   }
 
   function build(root) {
-    const fallback = root.innerHTML;
     root.textContent = '';
     root.classList.add('rlw-explorer');
+    root.setAttribute('role', 'group'); root.setAttribute('aria-label', 'Motor Program Explorer');
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-    const model = createModel(onPhase);
+    const model = createModel();
     const s = model.state;
-    let raf = 0, last = 0, announced = '';
+    const id = root.dataset.rlwId = 'rlw-ex-' + (++count);
+    let raf = 0, last = 0;
 
-    const title = h('p', 'rlw-ex-title');
-    title.appendChild(h('strong', '', 'Motor Program Explorer'));
-    root.appendChild(title);
-    root.appendChild(h('p', 'rlw-ex-predict', 'Predict what will change, then press Play or Step to check your prediction.'));
-
-    const main = h('div', 'rlw-ex-main');
-    // --- code panel
-    const code = h('div', 'rlw-ex-code');
-    code.setAttribute('role', 'group');
-    code.setAttribute('aria-label', 'Program (values you can change are the three drop-down menus)');
+    // --- program with three editable arguments
+    const code = h('div', 'rlw-ex-code'); code.setAttribute('role', 'group'); code.setAttribute('aria-label', 'Program. Direction, speed and time can be changed.');
     const lines = [h('div', 'rlw-ex-line'), h('div', 'rlw-ex-line'), h('div', 'rlw-ex-line')];
     const sp = (cls, text) => h('span', cls, text);
-    const mk = (id, label, options, value) => {
-      const sel = h('select', 'rlw-ex-sel');
-      sel.id = `${root.dataset.rlwId}-${id}`;
-      sel.setAttribute('aria-label', label);
-      for (const o of options) { const op = h('option', '', fmt(o)); op.value = String(o); if (o === value) op.selected = true; sel.appendChild(op); }
+    const mk = (key, label, options, value) => {
+      const sel = h('select', 'rlw-ex-sel'); sel.id = `${id}-${key}`; sel.setAttribute('aria-label', label);
+      for (const o of options) { const op = h('option', '', String(o)); op.value = String(o); op.selected = o === value; sel.append(op); }
+      sel.addEventListener('change', () => { if (model.setParam(key, key === 'dir' ? sel.value : Number(sel.value))) { stopLoop(); drawTimeline(); render(); } });
       return sel;
     };
-    root.dataset.rlwId = 'rlw-ex-' + Math.random().toString(36).slice(2, 7);
-    const selDir = mk('dir', 'Direction argument of spin', ['forward', 'reverse'], 'forward');
-    const selSpeed = mk('speed', 'Speed argument of spin, in percent', SPEEDS, 25);
-    const selDur = mk('dur', 'Time argument of wait, in seconds', DURATIONS, 2);
-    const L0 = lines[0]; L0.append(sp('rlw-tok-obj', 'Motor1'), '.', sp('rlw-tok-fn', 'spin'), '(', selDir, ', ', selSpeed, ', ', sp('rlw-tok-kw', 'percent'), ');');
-    const L1 = lines[1]; L1.append(sp('rlw-tok-fn', 'wait'), '(', selDur, ', ', sp('rlw-tok-kw', 'seconds'), ');');
-    const L2 = lines[2]; L2.append(sp('rlw-tok-obj', 'Motor1'), '.', sp('rlw-tok-fn', 'stop'), '();');
-    lines.forEach(l => code.appendChild(l));
-    code.appendChild(h('p', 'rlw-ex-hint', 'Change the underlined menu values, then run again. Names, punctuation and units stay fixed.'));
-    main.appendChild(code);
+    const selects = [mk('dir', 'Direction', ['forward', 'reverse'], 'forward'), mk('speed', 'Speed in percent', SPEEDS, 25), mk('dur', 'Wait time in seconds', DURATIONS, 2)];
+    const arg = (sel, after) => { const g = h('span', 'rlw-ex-arg'); g.append(sel, after); return g; };
+    lines[0].append(sp('rlw-tok-name', 'Motor1'), '.', sp('rlw-tok-fn', 'spin'), '(', arg(selects[0], ','), ' ', arg(selects[1], ','), ' percent);');
+    lines[1].append(sp('rlw-tok-fn', 'wait'), '(', arg(selects[2], ','), ' seconds);');
+    lines[2].append(sp('rlw-tok-name', 'Motor1'), '.', sp('rlw-tok-fn', 'stop'), '();');
+    code.append(...lines);
 
-    // --- visual panel
-    const vis = h('div', 'rlw-ex-vis');
-    const wsvg = wheelSvg();
-    const stage = h('div', 'rlw-ex-stage'); stage.appendChild(wsvg.svg);
+    // --- stage, controls, status, live values
+    const w = wheelSvg(); const stage = h('div', 'rlw-ex-stage'); stage.append(w.svg);
+    const controls = h('div', 'rlw-controls'); controls.setAttribute('role', 'group'); controls.setAttribute('aria-label', 'Playback');
+    const btn = (text, cls) => { const b = h('button', 'rlw-btn' + (cls ? ' ' + cls : ''), text); b.type = 'button'; controls.append(b); return b; };
+    const bPlay = btn('Play', 'rlw-primary'), bStep = btn('Step'), bReset = btn('Reset'), bSlow = btn('Slow');
+    bSlow.setAttribute('aria-pressed', 'false');
+    const status = h('div', 'rlw-ex-status'); status.setAttribute('role', 'status');
+    const row = name => { const p = h('p'); p.append(h('strong', '', name + ' ')); const v = h('span'); p.append(v); status.append(p); return v; };
+    const stBrain = row('Brain:'), stMotor = row('Motor1:'); const stPause = h('p', 'rlw-ex-paused'); status.append(stPause);
     const read = h('dl', 'rlw-ex-read');
-    const rd = (label) => { const d = h('div'); d.appendChild(h('dt', '', label)); const v = h('dd'); d.appendChild(v); read.appendChild(d); return v; };
-    const rDir = rd('Direction'), rSpeed = rd('Commanded speed'), rTime = rd('Elapsed program time');
-    const stageRow = h('div', 'rlw-ex-stagerow'); stageRow.append(stage);
-    const status = h('p', 'rlw-ex-status'); status.setAttribute('role', 'status'); status.setAttribute('aria-live', 'polite');
-    const statusMain = h('span', 'rlw-ex-status-main'); const statusNote = h('span', 'rlw-ex-status-note');
-    status.append(statusMain, statusNote);
-    const controls = h('div', 'rlw-ex-controls'); controls.setAttribute('role', 'group'); controls.setAttribute('aria-label', 'Playback controls');
-    const bPlay = h('button', 'rlw-ex-btn rlw-ex-primary', 'Play'); bPlay.type = 'button';
-    const bStep = h('button', 'rlw-ex-btn', 'Step'); bStep.type = 'button';
-    const bReset = h('button', 'rlw-ex-btn', 'Reset'); bReset.type = 'button';
-    const bSlow = h('button', 'rlw-ex-btn rlw-ex-toggle', 'Slow: off'); bSlow.type = 'button'; bSlow.setAttribute('aria-pressed', 'false');
-    controls.append(bPlay, bStep, bReset, bSlow);
-    vis.append(status, stageRow, controls, read);
-    main.appendChild(vis);
-    root.appendChild(main);
-
-    // --- timeline
+    const rd = label => { const d = h('div'), v = h('dd'); d.append(h('dt', '', label), v); read.append(d); return v; };
+    const rDir = rd('Direction'), rSpeed = rd('Requested speed'), rTime = rd('Program time');
+    const main = h('div', 'rlw-ex-main'); main.append(stage, controls, status, read);
     const tlWrap = h('div', 'rlw-ex-tl');
-    root.appendChild(tlWrap);
-    root.appendChild(h('p', 'rlw-ex-note', 'Simplified simulation of commanded behavior; real motor acceleration and stopping may differ. Forward is drawn clockwise in this view; the real direction depends on device settings and how the motor is mounted. Program time moves only during wait().'));
+    root.append(code, main, tlWrap, h('p', 'rlw-ex-note', 'Simplified simulation of requested motion. Real motors take time to speed up and slow down. Forward is drawn clockwise here; the real direction depends on your motor settings and mounting.'));
 
     let tl = null;
     function drawTimeline() {
-      const W = Math.max(240, Math.floor(tlWrap.clientWidth || 320));
+      const W = Math.max(220, Math.floor(tlWrap.clientWidth || 320));
       const narrow = W < 460;
-      const Lp = narrow ? 8 : 70, Rp = 12;
+      const Lp = narrow ? 8 : 78, Rp = 12;
       const D = s.dur, T = D + Math.max(0.5, D * 0.3);
       const pw = W - Lp - Rp;
       const x = t => Lp + pw * t / T;
       const x0 = x(0), x1 = x(D);
-      const rowP = narrow ? 22 : 8, rowM = narrow ? rowP + 46 + 26 : rowP + 46 + 12;
-      const laneH = { p: 46, m: 36 };
-      const axisY = rowM + laneH.m + 14, H = axisY + 34;
+      const rowP = narrow ? 24 : 9, rowM = rowP + 50 + (narrow ? 28 : 12);
+      const laneH = { p: 50, m: 38 };
+      const axisY = rowM + laneH.m + 12, H = axisY + 26;
       tlWrap.textContent = '';
-      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: 'rlw-tl-svg', role: 'img', 'aria-label': `Two-track timeline. Program track: spin command at 0 seconds, wait for ${D} seconds, stop command at ${D} seconds. Motor track: ${s.dir} at ${s.speed} percent from 0 to ${D} seconds, then stopped.` });
+      const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, class: 'rlw-tl-svg', role: 'img', 'aria-label': `Two-track timeline. Brain track: spin command at 0 seconds, wait for ${D} seconds, stop command at ${D} seconds. Motor1 track: ${s.dir} at ${s.speed} percent from 0 to ${D} seconds, then stopped.` });
       const defs = el('defs', {}, svg);
       const clip = el('clipPath', { id: root.dataset.rlwId + '-clip' }, defs);
       const clipRect = el('rect', { x: x0, y: 0, width: 0, height: H }, clip);
       const lane = (y, hgt) => el('rect', { x: Lp, y, width: pw, height: hgt, class: 'rlw-tl-lane' }, svg);
       lane(rowP, laneH.p); lane(rowM, laneH.m);
       const label = (txt, y) => {
-        const t = el('text', { x: narrow ? Lp : 4, y: narrow ? y - 6 : y, class: 'rlw-tl-label' }, svg);
+        const t = el('text', { x: narrow ? Lp + 8 : 4, y: narrow ? y - 6 : y, class: 'rlw-tl-label' }, svg);
         t.textContent = txt; return t;
       };
-      label('Program', narrow ? rowP : rowP + 28); label('Motor', narrow ? rowM : rowM + 22);
+      label('Brain', narrow ? rowP : rowP + 30); label('Motor1', narrow ? rowM : rowM + 22);
       // guideline at end of wait, linking the two tracks
       el('line', { x1: x1, y1: rowP, x2: x1, y2: axisY, class: 'rlw-tl-guide' }, svg);
       // program track: wait interval (planned + elapsed)
-      const by = rowP + 24, bh = 16;
+      const by = rowP + 25, bh = 20;
       el('rect', { x: x0, y: by, width: x1 - x0, height: bh, class: 'rlw-tl-plan' }, svg);
-      const progWait = el('rect', { x: x0, y: by, width: x1 - x0, height: bh, class: 'rlw-tl-done', 'clip-path': `url(#${clip.id})` }, svg);
-      const wt = el('text', { x: (x0 + x1) / 2, y: by + 12, class: 'rlw-tl-text', 'text-anchor': 'middle' }, svg);
-      wt.textContent = (x1 - x0) > 78 ? `wait(${fmt(D)}, seconds)` : `wait ${fmt(D)} s`;
+      el('rect', { x: x0, y: by, width: x1 - x0, height: bh, class: 'rlw-tl-done', 'clip-path': `url(#${clip.id})` }, svg);
+      const wt = el('text', { x: (x0 + x1) / 2, y: by + 14.5, class: 'rlw-tl-text', 'text-anchor': 'middle' }, svg);
+      wt.textContent = (x1 - x0) > 110 ? `wait(${D}, seconds)` : 'wait';
       const diamond = (cx, cy) => el('path', { d: `M ${cx} ${cy - 6} l 6 6 l -6 6 l -6 -6 z`, class: 'rlw-tl-ev' }, svg);
       const dSpin = diamond(x0, rowP + 11), dStop = diamond(x1, rowP + 11);
       const t1 = el('text', { x: x0 + 9, y: rowP + 15, class: 'rlw-tl-text' }, svg); t1.textContent = 'spin';
@@ -209,102 +199,76 @@
       el('rect', { x: x0, y: my, width: x1 - x0, height: mh, class: 'rlw-tl-done rlw-tl-motor', 'clip-path': `url(#${clip.id})` }, svg);
       const mt = el('text', { x: (x0 + x1) / 2, y: my + mh / 2 + 4.5, class: 'rlw-tl-text', 'text-anchor': 'middle' }, svg);
       const arrow = s.dir === 'forward' ? '\u25B6' : '\u25C0';
-      mt.textContent = (x1 - x0) > 110 ? `${arrow} ${s.dir} ${s.speed}%` : `${arrow} ${s.speed}%`;
+      mt.textContent = (x1 - x0) > 120 ? `${arrow} ${s.dir} ${s.speed}%` : `${arrow} ${s.speed}%`;
       el('line', { x1: x1, y1: rowM + laneH.m - 4, x2: Lp + pw, y2: rowM + laneH.m - 4, class: 'rlw-tl-stopline' }, svg);
       if (Lp + pw - x1 > 50) { const st = el('text', { x: x1 + 6, y: rowM + laneH.m - 10, class: 'rlw-tl-text rlw-tl-dim' }, svg); st.textContent = 'stopped'; }
       // axis
       el('line', { x1: Lp, y1: axisY, x2: Lp + pw, y2: axisY, class: 'rlw-tl-axis' }, svg);
       const tick = (t, txt, anchor) => { el('line', { x1: x(t), y1: axisY, x2: x(t), y2: axisY + 6, class: 'rlw-tl-axis' }, svg); const tx = el('text', { x: x(t), y: axisY + 20, class: 'rlw-tl-text', 'text-anchor': anchor }, svg); tx.textContent = txt; };
-      tick(0, '0 s', 'start'); tick(D, `${fmt(D)} s`, 'middle');
-      const at = el('text', { x: Lp + pw, y: axisY + 32, class: 'rlw-tl-text rlw-tl-dim', 'text-anchor': 'end' }, svg); at.textContent = 'program time (simulated)';
+      tick(0, '0 s', 'start'); tick(D, `${D} s`, 'middle');
       // cursor
       const cursor = el('g', { class: 'rlw-tl-cursor' }, svg);
       el('line', { x1: 0, y1: rowP - 2, x2: 0, y2: axisY, class: 'rlw-tl-cursor-line' }, cursor);
       el('path', { d: `M -5 ${rowP - 6} L 5 ${rowP - 6} L 0 ${rowP + 1} z`, class: 'rlw-tl-cursor-head' }, cursor);
       tlWrap.appendChild(svg);
-      tl = { x, x0, x1, clipRect, cursor, dSpin, dStop, progWait };
+      tl = { x, x0, clipRect, cursor, dSpin, dStop };
       root.dataset.layout = narrow ? 'narrow' : 'wide';
       updateTimeline();
     }
     function updateTimeline() {
       if (!tl) return;
-      const t = s.phase === 'ready' || s.phase === 'spin' ? 0 : s.t;
-      const cx = tl.x(t);
+      const cx = tl.x(shownTime());
       tl.clipRect.setAttribute('width', Math.max(0, cx - tl.x0));
       tl.cursor.setAttribute('transform', `translate(${cx} 0)`);
       tl.dSpin.classList.toggle('on', s.phase !== 'ready');
       tl.dStop.classList.toggle('on', s.phase === 'stop' || s.phase === 'complete');
     }
 
-    function lineState() {
+    // Reduced motion: no wheel rotation, and time advances in half-second jumps instead of gliding.
+    const still = () => Boolean(reduce && reduce.matches);
+    const shownTime = () => still() && s.t < s.dur ? Math.floor(s.t * 2) / 2 : s.t;
+    const setText = (node, text) => { if (node.textContent !== text) node.textContent = text; }; // keeps the live region quiet between phases
+
+    function render() {
+      root.dataset.phase = s.phase; root.dataset.running = String(s.running);
+      root.dataset.angle = s.angle.toFixed(1); root.dataset.elapsed = s.t.toFixed(2);
+      const on = model.commanded();
+      setText(rDir, on ? s.dir : 'stopped'); setText(rSpeed, (on ? s.speed : 0) + '%'); setText(rTime, shownTime().toFixed(1) + ' s');
+      w.wheel.setAttribute('transform', `rotate(${still() ? 0 : s.angle % 360} ${w.X} ${w.Y})`);
+      w.arrow.setAttribute('transform', s.dir === 'reverse' ? w.mirror : ''); w.arrow.style.display = on ? '' : 'none';
       const active = { spin: 0, wait: 1, stop: 2 }[s.phase];
       lines.forEach((l, k) => {
-        const done = s.phase === 'complete' || (active != null && k < active);
         l.classList.toggle('is-active', active === k);
-        l.classList.toggle('is-done', done);
+        l.classList.toggle('is-done', s.phase === 'complete' || k < active);
+        if (active === k) l.setAttribute('aria-current', 'step'); else l.removeAttribute('aria-current');
       });
+      const [brain, motor] = STATUS[s.phase](s); setText(stBrain, brain); setText(stMotor, motor);
+      setText(stPause, !model.paused() ? '' : model.commanded() ? 'Simulation paused. Motor1\u2019s last command is still active.' : 'Simulation paused.');
+      setText(bPlay, s.running ? 'Pause' : s.phase === 'complete' ? 'Replay' : 'Play');
+      bStep.setAttribute('aria-disabled', String(s.running || s.phase === 'complete')); // stays focusable while a step runs
+      for (const sel of selects) sel.disabled = s.running;
+      updateTimeline();
     }
-    function statusText() {
-      const main = STATUS[s.phase](s);
-      let note = '';
-      if (!s.playing && (s.phase === 'spin' || s.phase === 'wait' || s.phase === 'stop')) note = s.phase === 'stop' ? ' Playback is paused. Press Play or Step to finish.' : ' Playback is paused; the motor command has not changed. Press Play to continue or Step for the next statement.';
-      if (statusMain.textContent !== main) statusMain.textContent = main;
-      if (statusNote.textContent !== note) statusNote.textContent = note;
-    }
-    function render() {
-      root.dataset.phase = s.phase;
-      root.dataset.playing = s.playing ? 'true' : 'false';
-      root.dataset.angle = String(Math.round(s.angle * 10) / 10);
-      root.dataset.elapsed = s.t.toFixed(2);
-      const spinning = model.commanded();
-      rDir.textContent = spinning ? s.dir : 'stopped';
-      rSpeed.textContent = (spinning ? s.speed : 0) + '%';
-      rTime.textContent = s.t.toFixed(1) + ' s';
-      wsvg.wheel.setAttribute('transform', `rotate(${(reduce && reduce.matches ? 0 : s.angle) % 360} 100 100)`);
-      wsvg.arrow.setAttribute('transform', s.dir === 'reverse' ? 'translate(200 0) scale(-1 1)' : '');
-      wsvg.arrow.style.display = spinning ? '' : 'none';
-      stage.dataset.spinning = spinning ? 'true' : 'false';
-      root.querySelector('.rlw-ex-predict').hidden = s.ran;
-      bPlay.textContent = s.playing ? 'Pause' : (s.phase === 'complete' ? 'Replay' : 'Play');
-      bStep.disabled = s.playing || s.phase === 'complete';
-      for (const sel of [selDir, selSpeed, selDur]) sel.disabled = s.playing;
-      lineState(); statusText(); updateTimeline();
-    }
-    function onPhase() { /* render() reads the model; kept so the model can report transitions */ }
 
     function frame(now) {
       raf = 0;
-      const dt = Math.min(0.1, (now - last) / 1000); last = now;
-      model.advance(dt);
+      model.advance(Math.min(0.1, (now - last) / 1000)); last = now;
       render();
-      if (s.playing) raf = requestAnimationFrame(frame);
+      if (s.running) raf = requestAnimationFrame(frame);
     }
     function startLoop() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-    function stopLoop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    function stopLoop() { cancelAnimationFrame(raf); raf = 0; }
 
-    bPlay.addEventListener('click', () => {
-      if (s.playing) { model.pause(); stopLoop(); } else { model.play(); startLoop(); }
-      render();
-    });
-    bStep.addEventListener('click', () => { model.step(); render(); });
+    bPlay.addEventListener('click', () => { if (s.running) { model.pause(); stopLoop(); } else { model.play(); startLoop(); } render(); });
+    bStep.addEventListener('click', () => { if (model.step()) { startLoop(); render(); } });
     bReset.addEventListener('click', () => { stopLoop(); model.reset(); render(); });
-    bSlow.addEventListener('click', () => {
-      const slow = s.rate === 1;
-      model.setRate(slow ? 0.5 : 1);
-      bSlow.setAttribute('aria-pressed', slow ? 'true' : 'false');
-      bSlow.textContent = slow ? 'Slow: on (0.5\u00D7)' : 'Slow: off';
-    });
-    const edit = (key, conv) => ev => { stopLoop(); model.setParam(key, conv(ev.target.value)); if (key === 'dir' || key === 'speed' || key === 'dur') drawTimeline(); render(); };
-    selDir.addEventListener('change', edit('dir', v => v));
-    selSpeed.addEventListener('change', edit('speed', Number));
-    selDur.addEventListener('change', edit('dur', Number));
+    bSlow.addEventListener('click', () => { const slow = s.rate === 1; model.setRate(slow ? 0.5 : 1); bSlow.setAttribute('aria-pressed', String(slow)); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && s.running) { model.pause(); stopLoop(); render(); } });
 
     let rw = 0;
-    const redraw = () => { const w = Math.floor(tlWrap.clientWidth); if (w && w !== rw) { rw = w; drawTimeline(); } };
+    const redraw = () => { const width = Math.floor(tlWrap.clientWidth); if (width && width !== rw) { rw = width; drawTimeline(); } };
     if (window.ResizeObserver) new ResizeObserver(redraw).observe(tlWrap); else window.addEventListener('resize', redraw);
-    document.addEventListener('visibilitychange', () => { if (document.hidden && s.playing) { model.pause(); stopLoop(); render(); } });
     drawTimeline(); render();
-    root.rlwExplorer = { model, selDir, selSpeed, selDur, bPlay, bStep, bReset, bSlow, fallback };
   }
 
   (window.RLW = window.RLW || { widgets: {} });

@@ -27,3 +27,10 @@ Reopen/export the original reports from the Library for detailed claims and cita
 - Owner-provided browser VEXcode V5 exports (app 4.68.1, SDK 20240802.15.00.00) showed `motor Motor1 = motor(PORT1, ratio18_1, false);` and the standard `main` skeleton. Maintainer verification only; deliberately not shown to learners until P6.
 - Teaching rationale: Sentance, Waite and Kallia (2019), PRIMM, https://doi.org/10.1080/08993408.2019.1608781 (guided read/predict/run/investigate/modify, then independent making; not a rigid universal format).
 - GRSF Student-Centered Policy: https://library.globalrobotics.org/hc/en-us/articles/51372675292820-Student-Centered-Policy . P1 is a standalone first-motor lesson with no rule-specific routine.
+
+## P1 revision references (issue #9, reviewed by ChatGPT; links not re-read during implementation)
+
+- **Standard to test against:** WCAG 2.2 https://www.w3.org/TR/WCAG22/ ; contrast https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html ; evaluation (tools alone cannot establish conformance) https://www.w3.org/WAI/test-evaluate/
+- **Design guidance:** W3C breadcrumb pattern https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/ ; USWDS typography https://designsystem.digital.gov/components/typography/ ; Nielsen Norman Group on dark mode https://www.nngroup.com/articles/dark-mode-users-issues/
+- **Teaching evidence:** PRIMM https://computingeducationresearch.org/projects/primm/ ; IES practice guide on worked examples, practice and graphics https://ies.ed.gov/ncee/wwc/PracticeGuide/1
+- **Preference, not evidence:** the A and B palettes, exact type sizes, question set size and the three practice stages are owner and design choices for this pilot. No source shows that one of these dark themes is better for these students.
