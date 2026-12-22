@@ -1,4 +1,4 @@
-# Status — 2026-12-22, baseline deployed; UX fixes merged (PR #4); branch preview pending Cloudflare setup
+# Status — 2026-12-22, baseline deployed; UX fixes merged (PR #4); branch preview verified by owner
 
 ## Current state and next action
 
@@ -6,12 +6,12 @@
 - ChatGPT GitHub connection confirmed. Owner requested conversational management and fewer administrative chats; new workflow/instructions consolidate responsibilities without changing site or curriculum. Follow WORKFLOW.md. Project-only memory is not required; prefer default if necessary for tools. Owner to refresh project settings with updated instructions once approved; static uploaded project sources are fallback snapshots.
 - Next: confirm owner's baseline review; begin P1 First Robot Program in a focused chat, then A3 and M3 pilot development. Discuss lesson scope and significant educational decisions before drafting final learner content. No new site/curriculum changes in this documentation-only update.
 
-## Branch preview setup (issue #5) — implemented on branch, PR pending; Cloudflare NOT configured
+## Branch preview setup (issue #5) — PR #6 open; Cloudflare configured and preview verified by owner
 
-- **Status:** documentation and recorded build command only (README "Branch previews", D23, D26, WORKFLOW, ARCHITECTURE). **Pending:** owner creates the Cloudflare project (dashboard offered Workers, not Pages). **Not validated:** any actual Cloudflare deployment, Workers Builds branch controls, `wrangler versions upload` preview URL, preview URL or PR check. No preview deployment is claimed.
+- **Status (updated):** Cloudflare Workers Builds project `robotics-learning-wiki` is configured. The branch build of this PR succeeded (Cloudflare check on the PR gives preview and branch-alias URLs). Hunter opened the preview alias and reported: site loads, roadmap preview "Open article" works, search "PID" works, 404 page works, and `main` also shows on Cloudflare. Not verified by Claude (workers.dev is blocked from the cloud session): the pages themselves, and how the first `main` deploy ran before `wrangler.jsonc` existed on main (probably Wrangler auto-detection). Original note: documentation and recorded build command only (README "Branch previews", D23, D26, WORKFLOW, ARCHITECTURE). **Pending:** owner creates the Cloudflare project (dashboard offered Workers, not Pages). **Not validated:** any actual Cloudflare deployment, Workers Builds branch controls, `wrangler versions upload` preview URL, preview URL or PR check. No preview deployment is claimed.
 - **Validated locally (Python 3.12.3, zensical 0.1.7, Chromium):** (a) production build under `/robotics-learning-wiki/` and (b) a root-hostname build with a test HTTPS URL (original Pages-style command), and (c) the current Workers command with its default placeholder `https://robotics-learning-wiki.invalid/` (build, sync, link check only; canonical rewritten, committed file untouched); `wrangler deploy --dry-run` accepts the new `wrangler.jsonc` (182 assets). All: `sync.py --check` pass; 5 unit tests pass; `node --check` pass; `zensical build --clean` no issues (79 pages); `check_site.py` 9231 references, 0 problems. Browser, builds (a) and (b): 64 roadmap nodes, preview dialog opens/closes, topic page m3, calculator inputs, search "PID" opens m3, `404.html` stylesheets all 200, no JS errors or failed requests.
 - **Owner report (2026-12-22):** after creating the Cloudflare project (Workers route) Hunter reports the first deploy of `main` succeeded. Not independently verified: no URL or log seen yet, and `main` has no `wrangler.jsonc`, so how it was served (likely Wrangler auto-detection) is unconfirmed.
-- **Next:** owner follows README steps, shares the preview URL for this PR; then verify the deployed preview and update this section.
+- **Next:** owner merges PR #6 when satisfied (merge also deploys `main` to GitHub Pages and Cloudflare production). Future task branches get previews from the same setup; note the Cloudflare check URL on each PR.
 
 ## UX maintenance from first live review (issue #3) — PR #4 merged into main (real-phone verification via issue #3 still outstanding)
 
