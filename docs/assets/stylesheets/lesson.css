@@ -132,8 +132,8 @@
 .md-typeset .rlw-figure { margin:1rem 0; text-align:left; }
 .rlw-figure figcaption { color:var(--rlw-muted); font-size:.72rem; margin-top:.35rem; }
 .rlw-annot { margin:0; padding:.3rem 0; border:1px solid var(--rlw-line); border-radius:8px; background:var(--rlw-card); white-space:normal; overflow-x:auto; font-size:.76rem; line-height:1.55; }
-.rlw-annot code { white-space:normal; background:none; display:block; padding:0; font-size:inherit; }
-.rlw-annot .l { display:block; white-space:pre; min-height:1.55em; padding:0 .6rem 0 5.4rem; border-left:5px solid transparent; position:relative; text-align:left; }
+.md-typeset .rlw-annot code { white-space:pre; background:none; display:block; padding:0; font-size:inherit; }
+.rlw-annot .l { display:inline-block; vertical-align:top; box-sizing:border-box; min-width:100%; white-space:pre; min-height:1.55em; padding:0 .6rem 0 5.4rem; border-left:5px solid transparent; position:relative; text-align:left; }
 .rlw-annot .rlw-prov { background:var(--l-prov); border-left:5px dashed var(--l-prov-edge); color:var(--rlw-muted); }
 .rlw-annot .rlw-mine { background:var(--l-mine); border-left:5px solid var(--l-mine-edge); color:var(--rlw-ink); font-weight:600; }
 .rlw-annot .l::after { content:attr(data-tag); position:absolute; left:.6rem; top:0; font:600 .62rem/1.9 system-ui,sans-serif; letter-spacing:.02em; color:var(--rlw-muted); user-select:none; }
@@ -154,8 +154,8 @@
 .rlw-p-num { color:var(--l-num); font-weight:600; text-decoration:underline; text-decoration-style:double; text-underline-offset:3px; }
 .rlw-p-unit { color:var(--l-unit); font-weight:600; text-decoration:underline; text-decoration-style:dashed; text-underline-offset:3px; }
 .md-typeset ol.rlw-parts { list-style:none; counter-reset:none; padding:0; margin:.6rem 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr)); gap:.25rem .8rem; font-size:.78rem; }
-.md-typeset ol.rlw-parts li { display:flex; align-items:baseline; gap:.45rem; margin:0; }
-.md-typeset ol.rlw-parts li::before { content:attr(value); flex:none; width:1.25rem; height:1.25rem; line-height:1.25rem; text-align:center; font-weight:700; font-size:.68rem; border:1.5px solid var(--rlw-edge); border-radius:50%; }
+.md-typeset ol.rlw-parts li { position:relative; padding-left:1.8rem; margin:0; }
+.md-typeset ol.rlw-parts li::before { content:attr(value); position:absolute; left:0; top:.1rem; width:1.25rem; height:1.25rem; line-height:1.25rem; text-align:center; font-weight:700; font-size:.68rem; border:1.5px solid var(--rlw-edge); border-radius:50%; }
 .md-typeset ol.rlw-parts code { background:none; padding:0 .15rem; font-size:.82rem; }
 
 /* ---------- hardware mapping ---------- */
@@ -232,3 +232,12 @@
 .rlw-explorer-wrap table, .rlw-practice-wrap table { font-size:.75rem; }
 .md-typeset .rlw-practice-wrap pre code, .md-typeset .rlw-pr-reveal pre code { font-size:.78rem; }
 @media (max-width:420px) { .rlw-syn-line code { font-size:.7rem; } .rlw-syn-line { padding-inline:.4rem; } }
+.md-typeset ol.rlw-parts code.rlw-p-obj { color:var(--l-obj); }
+.md-typeset ol.rlw-parts code.rlw-p-fn { color:var(--l-fn); }
+.md-typeset ol.rlw-parts code.rlw-p-dir { color:var(--l-dir); }
+.md-typeset ol.rlw-parts code.rlw-p-num { color:var(--l-num); }
+.md-typeset ol.rlw-parts code.rlw-p-unit { color:var(--l-unit); }
+.md-typeset ol.rlw-parts code.rlw-p-dot { color:var(--l-punct); }
+.md-typeset ol.rlw-parts code.rlw-p-par { color:var(--l-punct); }
+.md-typeset ol.rlw-parts code.rlw-p-com { color:var(--l-punct); }
+.md-typeset ol.rlw-parts code.rlw-p-semi { color:var(--l-punct); }

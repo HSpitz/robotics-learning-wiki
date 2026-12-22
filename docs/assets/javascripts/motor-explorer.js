@@ -247,7 +247,7 @@
     function statusText() {
       const main = STATUS[s.phase](s);
       let note = '';
-      if (!s.playing && (s.phase === 'spin' || s.phase === 'wait' || s.phase === 'stop')) note = ' Playback is paused; the motor command has not changed. Press Play to continue or Step for the next statement.';
+      if (!s.playing && (s.phase === 'spin' || s.phase === 'wait' || s.phase === 'stop')) note = s.phase === 'stop' ? ' Playback is paused. Press Play or Step to finish.' : ' Playback is paused; the motor command has not changed. Press Play to continue or Step for the next statement.';
       if (statusMain.textContent !== main) statusMain.textContent = main;
       if (statusNote.textContent !== note) statusNote.textContent = note;
     }

@@ -102,9 +102,12 @@
       if (errors.length) {
         const first = errors[0];
         const more = errors.length - 1;
-        const lead = errors.length === 1 ? 'Not yet. There is 1 problem that would stop this program from compiling.' : `Not yet. There are ${errors.length} problems that would stop this program from compiling. Start with the first one.`;
+        // Only these kinds are certain C++ errors; the others may be valid C++ that this small checker does not cover.
+        const compileError = ['semicolon', 'case', 'paren', 'punct'].includes(first.kind);
+        const count = errors.length === 1 ? '1 thing' : `${errors.length} things`;
+        const lead = `Not yet. There ${errors.length === 1 ? 'is' : 'are'} ${count} to fix. ` + (compileError ? 'This one would stop the program from compiling:' : 'This one does not match the commands this exercise checks:');
         const lines = [lead, first.msg];
-        if (more > 0) lines.push(`${more} more problem${more === 1 ? '' : 's'} after that. Fix this one, then check again.`);
+        if (more > 0) lines.push(`There ${more === 1 ? 'is 1 more thing' : `are ${more} more things`} to fix after that. Fix this one, then check again.`);
         show('error', lines); return;
       }
       const mismatch = checker().compare(stmts, cfg.expected);
