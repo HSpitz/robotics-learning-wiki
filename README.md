@@ -40,7 +40,25 @@ If you have already created or published this repository, do not create another 
 4. Check **Actions** for the finished deployment and open the Pages URL. Check the sidebar, search, roadmap preview → full article, mobile layout, dark mode, and reference calculator.
 5. The public site is a clearly marked development preview. Hosting can move later if school filtering requires it; no student access test or separate preview host is required to start. A successful PR build alone does **not** update the live site.
 
-For future changes: ChatGPT develops and you approve the content → Claude implements it on a branch → you review/merge the PR → Pages publishes → review the live result and iterate. Before student use, check school access with IT. For substantial changes, consider a separate preview deployment later.
+For future changes: ChatGPT develops and you approve the content → Claude implements it on a branch → you review/merge the PR → Pages publishes → review the live result and iterate. Before student use, check school access with IT. For substantial changes use the branch previews below.
+
+## Branch previews (Cloudflare Pages Free, optional, owner-configured)
+
+Lets you open a real build of a task branch before merging. GitHub Pages stays the main-branch site and its workflow is unchanged. Previews are public (the repository is public), free, with no tokens in the repo; free plan: 500 builds/month.
+
+One-time setup (Cloudflare dashboard, Workers & Pages → Create → Pages → Connect to Git; authorize only this repository):
+
+- Project name e.g. `robotics-learning-wiki` (gives `*.pages.dev`); production branch `main`; framework preset **None**; build output directory `site`; root directory empty.
+- Environment variable `PYTHON_VERSION` = `3.12.3` for **Production and Preview**.
+- Build command (Production and Preview; `CF_PAGES_URL` is supplied by Cloudflare):
+
+```sh
+python -m pip install -r requirements.txt && sed -i "s|^site_url = .*|site_url = \"${CF_PAGES_URL%/}/\"|" zensical.toml && python scripts/sync.py --check && zensical build --clean && python scripts/check_site.py site
+```
+
+- Under Settings → Builds → Branch control, set automatic production deployments to **Disabled** and preview deployments to **All non-Production branches** (or a `claude/*` pattern).
+
+The command sets `site_url` only inside Cloudflare's temporary checkout, so 404 assets, canonical URLs and paths work at the preview hostname; the committed `zensical.toml` and GitHub Pages build are unchanged. Open the preview from the Cloudflare dashboard or the Cloudflare check/comment on the PR; push fixes to the same branch to rebuild. Merge only after review. Status of an actual deployment is recorded in `project/STATUS.md`.
 
 ## 5. Set up ChatGPT for curriculum work
 
