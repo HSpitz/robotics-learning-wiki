@@ -2,7 +2,7 @@
 
 ## Current state and next action
 
-- Repository HSpitz/robotics-learning-wiki: baseline PR #1 merged into `main`; GitHub Actions publishing and Pages deployment succeeded then. PR #4 (mobile roadmap preview and search fixes, issue #3) is **merged**; Hunter's check on a **real phone** (issue #3) is still outstanding. PR #6 (branch previews, issue #5) was **merged on 2026-12-22**; Hunter verified a branch preview earlier. This update does not assert the current state of the production GitHub Pages site or a browser check of it.
+- Repository HSpitz/robotics-learning-wiki: baseline PR #1 merged into `main`; GitHub Actions publishing and Pages deployment succeeded then. PR #4 (mobile roadmap preview and search fixes, issue #3) is **merged**; Hunter reported the **real-phone** check done and issue #3 was closed on 2026-12-22. PR #6 (branch previews, issue #5) was **merged on 2026-12-22**; Hunter verified a branch preview earlier. This update does not assert the current state of the production GitHub Pages site or a browser check of it.
 - **P1 First Robot Program (issue #7):** draft lesson, interactive Motor Program Explorer, three self-checks, debug and sequence practice editors, term reminders, diagrams and optional hardware activities are implemented **on the task branch only** and are not merged or published. `roadmap.json` P1 status changed `outline` to `draft` (nothing else changed). Hunter reviews the Cloudflare branch preview and iterates on the same PR. Status moves to `published` only after explicit approval.
 - Decisions recorded: D28 (P1 pilot teaching decisions; keeps the lesson format provisional). Workflow: see WORKFLOW.md.
 - **Next:** owner reviews the P1 preview (explorer, phone layout, popup frequency, activity difficulty, visual density); then A3 and M3 pilots.
@@ -21,7 +21,7 @@
 - **Owner report (2026-12-22):** after creating the Cloudflare project (Workers route) Hunter reports the first deploy of `main` succeeded. Not independently verified: no URL or log seen yet, and `main` has no `wrangler.jsonc`, so how it was served (likely Wrangler auto-detection) is unconfirmed.
 - **Next (done):** PR #6 merged. Future task branches get previews from the same setup; the Cloudflare check on each PR gives the preview URL. The earlier "pending", "no preview deployment is claimed" and "owner to create the project" statements above are superseded.
 
-## UX maintenance from first live review (issue #3) — PR #4 merged into main (real-phone verification via issue #3 still outstanding)
+## UX maintenance from first live review (issue #3) — PR #4 merged into main (issue #3 closed 2026-12-22 after Hunter's phone check)
 
 - **Owner review:** Hunter opened the deployed site and reported two UX problems: (1) the roadmap preview's Close and Open article controls scrolled out of view; (2) search had no obvious exit, especially on a phone.
 - **Implemented and tested on branch `claude/epic-rubin-yu4ggp` (not merged, not live):**
@@ -32,7 +32,7 @@
   - Preview at 1280x800, 768x1024, 390x844, 320x568, 390x300 (short) and 568x320 (landscape), using the longest preview: Close and Open article fully inside the viewport at scroll top, 50% and end; content scrolls without horizontal overflow; last link ends above the bottom bar; Close works from the scrolled state; focus returns to the originating node; opening another node starts at scroll top; Escape closes; Open article lands on the selected topic; tab order stays inside the dialog; Enter on Close closes; JS-disabled node link still opens the article; targets 44 px high (40 px on screens shorter than 480 px); light and dark inspected.
   - Search at the same widths: one Close control, visible with empty and populated results and after scrolling results to the end; closes the whole panel, URL unchanged, focus returns to the trigger, page not blocked; reopening still styled and functional (query "pid" gives 10 results; ArrowDown+Enter opens the result); Ctrl+K opens, Escape closes; tab order Search > Filters > Close; accessible name "Close search" contains the visible "Close"; light/dark inspected; no console errors. Earlier full-site regression (64 nodes, 15 steps, 64/64 node links 200, no overflow at 1280/768/390/320, calculator, mobile drawer) re-run and passing.
 - **Not verified:** real phones and real on-screen keyboards (a 390x300 viewport only emulates the reduced height; iOS Safari keyboard/visual-viewport behaviour in particular), Firefox/Safari, screen readers, touch hover quirks. **Owner: please confirm on an actual phone after deployment** (open a long preview, scroll, use Close/Open article; open search with the keyboard up and tap Close). Search styling depends on the theme's `aria-label="Close search"` and shadow-root structure; re-check after any Zensical upgrade.
-- Merged/live status: PR #4 merged; GitHub Pages deployment of it not re-verified here. Real-phone confirmation outstanding.
+- Merged/live status: PR #4 merged; GitHub Pages deployment of it not re-verified here. Real-phone check reported done by Hunter on 2026-12-22.
 
 ## Baseline cloud validation (historical results from PR #1)
 
