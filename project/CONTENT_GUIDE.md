@@ -13,3 +13,5 @@ Keep self-directed activities and troubleshooting inside lessons, but formal coa
 When making factual claims, confirm official device APIs against the current VEX docs and the student's actual generated VEXcode version. Verify GRSF rules and clearly label hardware or software compatibility limits. Explain real versus simulated behavior. Use educational examples with clear permissions/credit and record reliable sources.
 
 Pilot P1 First Robot Program, A3 Inertial Sensor, M3 PID Control after the site is running. Review the student experience before expanding or imposing a fixed format.
+
+P1 pilot notes (provisional, see D28): the first draft tests read, predict, run, investigate, modify, make with typed practice at the end; first use of a term is a bold full-sentence definition and a few later uses are click/tap reminders backed by one glossary; conceptual activities need only a browser and hardware steps are optional, collapsed and safety-first; label simplified simulations and stylized drawings. Review density, repetition, popup frequency and activity difficulty on the real page before standardizing anything.

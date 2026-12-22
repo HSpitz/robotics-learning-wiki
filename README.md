@@ -1,6 +1,6 @@
 # Robotics Learning Wiki
 
-**Starter v0.2 — cloud-first development.** An independent, game-agnostic VEX V5 learning wiki for grades 6–8. The current C++ roadmap contains 64 topics and 15 recommended beginner steps. All article pages are outlines; other disciplines are placeholders.
+**Starter v0.2 — cloud-first development.** An independent, game-agnostic VEX V5 learning wiki for grades 6–8. The current C++ roadmap contains 64 topics and 15 recommended beginner steps. Most article pages are outlines (P1 is a draft lesson under review); other disciplines are placeholders.
 
 Read [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md) for the project context and [project/STATUS.md](project/STATUS.md) for current progress.
 

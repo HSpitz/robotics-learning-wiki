@@ -40,6 +40,23 @@ class ProjectTests(unittest.TestCase):
         cfg=tomllib.loads(sync.CONFIG.read_text())['project']
         for path in cfg.get('extra_css',[])+cfg.get('extra_javascript',[]):self.assertTrue((sync.DOCS/path).is_file(),path)
         self.assertIn('assets/javascripts/search-close.js',cfg['extra_javascript'])
+    def test_p1_lesson_references(self):
+        # Every term popup must point at a glossary definition on the same page (single definition source),
+        # and every widget used by the page must be registered by a local script.
+        import re, shutil, subprocess
+        text=(sync.DOCS/'programming/topics/p1.md').read_text()
+        terms=set(re.findall(r'data-term="([a-z-]+)"',text))
+        ids=set(re.findall(r'<dd id="term-([a-z-]+)"',text))
+        self.assertTrue(terms) ; self.assertLessEqual(terms,ids)
+        for href in re.findall(r'class="rlw-term"[^>]*href="#([^"]+)"',text):self.assertIn(href.removeprefix('term-'),ids)
+        js=''.join(p.read_text() for p in (sync.DOCS/'assets/javascripts').glob('*.js'))
+        for w in set(re.findall(r'data-widget="([a-z-]+)"',text)):self.assertIn("'%s'"%w,js,w)
+        self.assertEqual(self.by['P1']['status'],'draft')
+    @unittest.skipUnless(__import__('shutil').which('node'),'node not installed')
+    def test_lesson_widget_logic(self):
+        import subprocess
+        r=subprocess.run(['node',str(ROOT/'tests/js/lesson_widgets.test.js')],capture_output=True,text=True)
+        self.assertEqual(r.returncode,0,r.stdout+r.stderr)
     def test_edit_preservation(self):
         old='pre\n'+sync.START+'\nold\n'+sync.END+'\nstudent-facing prose\n'
         self.assertEqual(sync.replace_block(old,sync.START,sync.END,'new'),'pre\n'+sync.START+'\nnew\n'+sync.END+'\nstudent-facing prose\n')

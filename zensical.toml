@@ -5,8 +5,8 @@ site_description = "A practical learning wiki for VEX V5 robotics. Development p
 # update if a custom domain or different owner/repository name is used. Page content links stay relative.
 site_url = "https://hspitz.github.io/robotics-learning-wiki/"
 use_directory_urls = true
-extra_css = ["assets/stylesheets/wiki.css"]
-extra_javascript = ["assets/javascripts/roadmap.js", "assets/javascripts/widgets.js", "assets/javascripts/search-close.js"]
+extra_css = ["assets/stylesheets/wiki.css", "assets/stylesheets/lesson.css"]
+extra_javascript = ["assets/javascripts/roadmap.js", "assets/javascripts/widgets.js", "assets/javascripts/lesson-checker.js", "assets/javascripts/lesson-checks.js", "assets/javascripts/motor-explorer.js", "assets/javascripts/code-practice.js", "assets/javascripts/search-close.js"]
 # generated:nav:start
 nav = [
   { "Home" = "index.md" },
