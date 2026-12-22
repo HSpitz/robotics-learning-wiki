@@ -40,7 +40,26 @@ If you have already created or published this repository, do not create another 
 4. Check **Actions** for the finished deployment and open the Pages URL. Check the sidebar, search, roadmap preview → full article, mobile layout, dark mode, and reference calculator.
 5. The public site is a clearly marked development preview. Hosting can move later if school filtering requires it; no student access test or separate preview host is required to start. A successful PR build alone does **not** update the live site.
 
-For future changes: ChatGPT develops and you approve the content → Claude implements it on a branch → you review/merge the PR → Pages publishes → review the live result and iterate. Before student use, check school access with IT. For substantial changes, consider a separate preview deployment later.
+For future changes: ChatGPT develops and you approve the content → Claude implements it on a branch → you review/merge the PR → Pages publishes → review the live result and iterate. Before student use, check school access with IT. For substantial changes use the branch previews below.
+
+## Branch previews (Cloudflare Workers Builds, free, optional, owner-configured)
+
+Lets you open a real build of a task branch before merging. GitHub Pages stays the main-branch site and its workflow is unchanged. Previews are public (the repository is public); no tokens in the repo; the free plan has a monthly build limit. Cloudflare's dashboard now creates Git-connected sites as Workers with static assets (the separate Pages form may be hidden); `wrangler.jsonc` in the repo root tells it to serve `site/`.
+
+One-time setup (Cloudflare dashboard → Workers & Pages → Create application → connect `HSpitz/robotics-learning-wiki` only):
+
+- Project name `robotics-learning-wiki`; path `/`; leave the API token as the auto-created one.
+- Build command (also valid for preview builds):
+
+```sh
+python -m pip install -r requirements.txt && sed -i "s|^site_url = .*|site_url = \"${PREVIEW_SITE_URL:-https://robotics-learning-wiki.invalid/}\"|" zensical.toml && python scripts/sync.py --check && zensical build --clean && python scripts/check_site.py site
+```
+
+- Deploy command (production, `main`): `npx wrangler deploy`. Non-production branch deploy command: `npx wrangler versions upload` (gives a preview URL per branch/version).
+- Variable `PYTHON_VERSION` = `3.12.3` (build variables).
+- Settings → Build → Branch control: enable builds for non-production branches.
+
+`site_url` is rewritten only in Cloudflare's temporary checkout (host-independent root path so 404 assets and paths work on any preview hostname; canonical URLs point at a placeholder unless the optional `PREVIEW_SITE_URL` variable is set). The committed `zensical.toml` and the GitHub Pages build are unchanged. Find the preview URL in the build log, the Cloudflare dashboard (Deployments/Versions) or the Cloudflare PR check/comment; push fixes to the same branch to rebuild. Merge only after review. Real-deployment status is recorded in `project/STATUS.md`.
 
 ## 5. Set up ChatGPT for curriculum work
 

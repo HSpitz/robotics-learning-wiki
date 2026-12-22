@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers Builds: serves the built Zensical site as static assets only (no Worker script).
+  // Used by the optional branch-preview setup (README "Branch previews"); GitHub Pages does not read this file.
+  "name": "robotics-learning-wiki",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}

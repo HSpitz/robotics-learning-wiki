@@ -1,4 +1,4 @@
-# Status — 2026-12-18, baseline deployed; UX fixes awaiting review; preparing educational pilots
+# Status — 2026-12-22, baseline deployed; UX fixes merged (PR #4); branch preview verified by owner
 
 ## Current state and next action
 
@@ -6,7 +6,14 @@
 - ChatGPT GitHub connection confirmed. Owner requested conversational management and fewer administrative chats; new workflow/instructions consolidate responsibilities without changing site or curriculum. Follow WORKFLOW.md. Project-only memory is not required; prefer default if necessary for tools. Owner to refresh project settings with updated instructions once approved; static uploaded project sources are fallback snapshots.
 - Next: confirm owner's baseline review; begin P1 First Robot Program in a focused chat, then A3 and M3 pilot development. Discuss lesson scope and significant educational decisions before drafting final learner content. No new site/curriculum changes in this documentation-only update.
 
-## UX maintenance from first live review (issue #3) — implemented on branch, PR pending owner review/merge
+## Branch preview setup (issue #5) — PR #6 open; Cloudflare configured and preview verified by owner
+
+- **Status (updated):** Cloudflare Workers Builds project `robotics-learning-wiki` is configured. The branch build of this PR succeeded (Cloudflare check on the PR gives preview and branch-alias URLs). Hunter opened the preview alias and reported: site loads, roadmap preview "Open article" works, search "PID" works, 404 page works, and `main` also shows on Cloudflare. Not verified by Claude (workers.dev is blocked from the cloud session): the pages themselves, and how the first `main` deploy ran before `wrangler.jsonc` existed on main (probably Wrangler auto-detection). Original note: documentation and recorded build command only (README "Branch previews", D23, D26, WORKFLOW, ARCHITECTURE). **Pending:** owner creates the Cloudflare project (dashboard offered Workers, not Pages). **Not validated:** any actual Cloudflare deployment, Workers Builds branch controls, `wrangler versions upload` preview URL, preview URL or PR check. No preview deployment is claimed.
+- **Validated locally (Python 3.12.3, zensical 0.1.7, Chromium):** (a) production build under `/robotics-learning-wiki/` and (b) a root-hostname build with a test HTTPS URL (original Pages-style command), and (c) the current Workers command with its default placeholder `https://robotics-learning-wiki.invalid/` (build, sync, link check only; canonical rewritten, committed file untouched); `wrangler deploy --dry-run` accepts the new `wrangler.jsonc` (182 assets). All: `sync.py --check` pass; 5 unit tests pass; `node --check` pass; `zensical build --clean` no issues (79 pages); `check_site.py` 9231 references, 0 problems. Browser, builds (a) and (b): 64 roadmap nodes, preview dialog opens/closes, topic page m3, calculator inputs, search "PID" opens m3, `404.html` stylesheets all 200, no JS errors or failed requests.
+- **Owner report (2026-12-22):** after creating the Cloudflare project (Workers route) Hunter reports the first deploy of `main` succeeded. Not independently verified: no URL or log seen yet, and `main` has no `wrangler.jsonc`, so how it was served (likely Wrangler auto-detection) is unconfirmed.
+- **Next:** owner merges PR #6 when satisfied (merge also deploys `main` to GitHub Pages and Cloudflare production). Future task branches get previews from the same setup; note the Cloudflare check URL on each PR.
+
+## UX maintenance from first live review (issue #3) — PR #4 merged into main (real-phone verification via issue #3 still outstanding)
 
 - **Owner review:** Hunter opened the deployed site and reported two UX problems: (1) the roadmap preview's Close and Open article controls scrolled out of view; (2) search had no obvious exit, especially on a phone.
 - **Implemented and tested on branch `claude/epic-rubin-yu4ggp` (not merged, not live):**
@@ -17,7 +24,7 @@
   - Preview at 1280x800, 768x1024, 390x844, 320x568, 390x300 (short) and 568x320 (landscape), using the longest preview: Close and Open article fully inside the viewport at scroll top, 50% and end; content scrolls without horizontal overflow; last link ends above the bottom bar; Close works from the scrolled state; focus returns to the originating node; opening another node starts at scroll top; Escape closes; Open article lands on the selected topic; tab order stays inside the dialog; Enter on Close closes; JS-disabled node link still opens the article; targets 44 px high (40 px on screens shorter than 480 px); light and dark inspected.
   - Search at the same widths: one Close control, visible with empty and populated results and after scrolling results to the end; closes the whole panel, URL unchanged, focus returns to the trigger, page not blocked; reopening still styled and functional (query "pid" gives 10 results; ArrowDown+Enter opens the result); Ctrl+K opens, Escape closes; tab order Search > Filters > Close; accessible name "Close search" contains the visible "Close"; light/dark inspected; no console errors. Earlier full-site regression (64 nodes, 15 steps, 64/64 node links 200, no overflow at 1280/768/390/320, calculator, mobile drawer) re-run and passing.
 - **Not verified:** real phones and real on-screen keyboards (a 390x300 viewport only emulates the reduced height; iOS Safari keyboard/visual-viewport behaviour in particular), Firefox/Safari, screen readers, touch hover quirks. **Owner: please confirm on an actual phone after deployment** (open a long preview, scroll, use Close/Open article; open search with the keyboard up and tap Close). Search styling depends on the theme's `aria-label="Close search"` and shadow-root structure; re-check after any Zensical upgrade.
-- Merged/live status: pending. A PR build does not publish the site.
+- Merged/live status: PR #4 merged; GitHub Pages deployment of it not re-verified here. Real-phone confirmation outstanding.
 
 ## Baseline cloud validation (historical results from PR #1)
 
