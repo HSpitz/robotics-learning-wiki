@@ -1,11 +1,11 @@
-# Status — 2026-12-23: P1 published; shorter first-competition path and link index ready for review (issue #11)
+# Status — 2026-12-23: P1 published; PR #12 merged, P2 design approved
 
 ## Current state and next action
 
-- **P1 First Robot Program is merged and published.** PR #8 was merged on 2026-12-23 with Hunter's approval (issues #7, #9 and #10 closed). The GitHub Pages deployment of that merge succeeded. The live page itself was not opened from the cloud environment.
-- **Issue #11 is implemented on a branch and waits for Hunter's review and merge approval.** It changes the roadmap and the link checks. It does not write any lesson.
-- Decisions recorded: D32 to D35.
-- **Next lesson: P2 Variables & Values.** Hunter and ChatGPT develop it and hand it off as a GitHub issue (template: LESSON_HANDOFF_TEMPLATE.md). Scope: what a variable is and naming it, `int`, assigning, changing and reusing a value, and simple arithmetic. It starts from P1's repeated motor speed and stays shorter than P1. A3 and M3 remain later pilots.
+- **P1 First Robot Program is merged and published.** PR #8 was merged on 2026-12-23 with Hunter's approval (issues #7, #9 and #10 closed). The GitHub Pages deployment of that merge succeeded. ChatGPT opened the published lesson and stepped through the explorer.
+- **PR #12 merged and closed #11.** The revised roadmap and P1 link are live. The link checker and report workflow are on main. ChatGPT independently reran the 13 link tests successfully. The post-merge artifact was not independently inspected.
+- Decisions recorded through D36.
+- **Next lesson: P2 Variables & Values.** Design approved. Review student text and activities before preparing the implementation issue. P2 remains an outline. Scope: what a variable is and naming it, `int`, assigning, changing and reusing a value, and simple arithmetic. It starts from P1's repeated motor speed and stays shorter than P1. A3 and M3 remain later pilots.
 - **Before R1, A1 and A3 are written:** a small browser VEXcode test project from Hunter, to confirm the motor group and movement helper setup (D34).
 - **Still worth checking by a person:** the roadmap and P1 on a real phone and in Safari, and P1's optional hardware steps once.
 
