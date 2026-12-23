@@ -42,7 +42,7 @@ Reopen/export the original reports from the Library for detailed claims and cita
 
 ## Motor groups and VEX movement helpers (issue #11, D34)
 
-Reviewed by ChatGPT for the approved handoff. The pages could not be opened from the cloud environment on 2026-12-23 (those hosts are blocked), and nothing has been compiled or run on a robot. Check them again when R1, A1, A3 and R2 are written.
+Reviewed by ChatGPT for the approved handoff. On 2026-12-23 the api.vex.com pages could not be read from the cloud environment (the site asks automated visitors to pass a browser check), and nothing has been compiled or run on a robot. Check them again when R1, A1, A3 and R2 are written.
 
 - `drivetrain`, built from motor groups, with built-in movements: https://api.vex.com/v5/home/cpp/Drivetrain/index.html
 - `smartdrive`, which extends `drivetrain` with inertial turns; robot measurements, gearing and the generated calibration helper: https://api.vex.com/v5/home/cpp/Drivetrain/smartdrive.html
