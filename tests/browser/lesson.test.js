@@ -28,6 +28,7 @@ const ok = (cond, msg) => { if (cond) passes++; else { fails++; console.log('FAI
   await section('header, breadcrumb and anchors', async () => {
     const p = await open();
     ok((await p.locator('.md-content h1').textContent()).replace('\u00b6', '').trim() === 'First Robot Program', 'H1');
+    ok(!/draft/i.test(await p.locator('.md-content').innerText()), 'published lesson has no draft notice');
     const nav = p.getByRole('navigation', { name: 'Breadcrumb' });
     ok((await nav.locator('li').allInnerTexts()).join('|') === 'Home|Programming|Start Programming|First Robot Program', 'breadcrumb text');
     ok(await nav.locator('a').count() === 2 && await nav.locator('[aria-current=page] a').count() === 0, 'group and current page are not links');
@@ -37,6 +38,7 @@ const ok = (cond, msg) => { if (cond) passes++; else { fails++; console.log('FAI
     ok(y > 50 && y < 800, `roadmap node is visible below the header (${y})`);
     ok(await p.locator('dialog[open]').count() === 0, 'anchor does not open the preview dialog');
     await p.locator('#roadmap-p1 .rlw-node-link').click(); ok(await p.locator('dialog[open]').count() === 1, 'dialog still opens from the roadmap');
+    ok(!/draft|under development/i.test(await p.locator('dialog[open]').innerText()), 'published lesson has no draft notice in its preview');
     await p.getByRole('link', { name: /Open article/ }).click(); await p.waitForURL(/topics\/p1\/$/);
     ok(await p.locator('.rlw-explorer').count() === 1, 'explorer builds after roadmap navigation');
     ok(!p.errors.length, 'console: ' + p.errors); await p.context().close();

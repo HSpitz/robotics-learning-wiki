@@ -15,4 +15,4 @@ The highlighted beginner path gets you to driver controls and a reliable basic a
 
 Testing and debugging are part of every stage.
 
-> **Development preview:** All programming topic pages currently contain planning outlines. Full lessons will be added and reviewed incrementally.
+> **Development preview:** [First Robot Program](topics/p1.md) is the first complete lesson. The other programming topic pages currently contain planning outlines, and full lessons will be added and reviewed incrementally.

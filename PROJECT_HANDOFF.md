@@ -1,6 +1,6 @@
 # Robotics Learning Wiki — Project handoff
 
-Snapshot: 2026-12-18. Curriculum v1.2; approved visual prototype v2; cloud baseline merged, low-friction workflow update.
+Snapshot: 2026-12-23. Curriculum v1.2; approved visual prototype v2; cloud baseline merged; first lesson (P1) approved for publication.
 
 ## Start here
 
@@ -25,9 +25,9 @@ The original brief is a **historical** snapshot, superseded by the decision log.
 
 The canonical roadmap data is `docs/assets/data/roadmap.json`. It includes 64 unique nodes, 15 beginner steps, and 11 optional visual sections. Run `python scripts/sync.py` after approved metadata changes. It generates the roadmap, navigation, and marked topic metadata; handwritten lesson prose outside markers is preserved. No duplicate curriculum list. The standalone v2 prototype at `project/prototypes/roadmap-preview-v2.html` is a historical visual reference, not the metadata source.
 
-All nodes are visible, prerequisites are recommendations, and articles currently contain outlines. Programming is first; other areas are placeholders. Separate printed mastery requirements and physical Skill Passport remain outside the website.
+All nodes are visible, prerequisites are recommendations, and P1 First Robot Program is the first published lesson; the other articles contain outlines. Programming is first; other areas are placeholders. Separate printed mastery requirements and physical Skill Passport remain outside the website.
 
-**Immediate goal:** final owner review of the P1 First Robot Program draft (issues #7, #9 and #10, PR #8) on the Cloudflare branch preview; iterate on that PR until Hunter approves it. Then develop A3 (Inertial Sensor) and M3 (PID Control) as educational pilots with ChatGPT. P1 is a draft, not published or approved as final. Do not impose a fixed lesson format before the pilots.
+**Immediate goal:** Hunter approved P1 First Robot Program for publication on 2026-12-23. It goes live when Hunter approves and merges PR #8. **Next lesson: P2 Variables & Calculations**, developed in ChatGPT and handed off as a GitHub issue. A3 (Inertial Sensor) and M3 (PID Control) remain later pilots for sensor and control lessons. P1 is a reference for P2, not a fixed lesson format.
 
 ## Verification and context
 

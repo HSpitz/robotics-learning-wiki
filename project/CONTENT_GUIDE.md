@@ -12,9 +12,9 @@ Keep self-directed activities and troubleshooting inside lessons, but formal coa
 
 When making factual claims, confirm official device APIs against the current VEX docs and the student's actual generated VEXcode version. Verify GRSF rules and clearly label hardware or software compatibility limits. Explain real versus simulated behavior. Use educational examples with clear permissions/credit and record reliable sources.
 
-Pilot P1 First Robot Program, A3 Inertial Sensor, M3 PID Control after the site is running. Review the student experience before expanding or imposing a fixed format.
+P1 First Robot Program is the first approved lesson (D31). P2 Variables & Calculations is next; A3 Inertial Sensor and M3 PID Control remain later pilots. Review the student experience before imposing a fixed format.
 
-P1 pilot notes (provisional, see D28 to D30; test on the real page before standardizing anything):
+Approved P1 practices (D28 to D31). Reuse them where they fit the topic; they are not a required template:
 
 - **Opening:** title only, then one short authored "What you'll learn". No repeated roadmap metadata, and mention a prerequisite only when it is essential.
 - **Order:** predict, see it run, then explain the details. Students do not need all the syntax before exploring a working example.

@@ -51,13 +51,13 @@ class ProjectTests(unittest.TestCase):
         for href in re.findall(r'class="rlw-term"[^>]*href="#([^"]+)"',text):self.assertIn(href.removeprefix('term-'),ids)
         js=''.join(p.read_text() for p in (sync.DOCS/'assets/javascripts').glob('*.js'))
         for w in set(re.findall(r'data-widget="([a-z-]+)"',text)):self.assertIn("'%s'"%w,js,w)
-        self.assertEqual(self.by['P1']['status'],'draft')
+        self.assertEqual(self.by['P1']['status'],'published')
     def test_lesson_and_outline_headers(self):
         p1=self.by['P1'];head=sync.lesson_header(p1)
         self.assertIn('\n# First Robot Program\n',head);self.assertIn('../roadmap.md#roadmap-p1',head)
         self.assertIn('<li>Start Programming</li><li aria-current="page">First Robot Program</li>',head)
         for gone in('Level:','Topics covered','Before you start','Continue learning','Recommended beginner path'):self.assertNotIn(gone,head)
-        self.assertNotIn('Draft',sync.lesson_header({**p1,'status':'published'}))
+        self.assertNotIn('Draft',head);self.assertIn('Draft, under review',sync.lesson_header({**p1,'status':'draft'}))
         for n in self.data['nodes']:
             text=(sync.DOCS/n['page']).read_text()
             if n['status']=='outline':

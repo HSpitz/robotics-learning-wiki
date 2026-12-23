@@ -1,13 +1,20 @@
-# Status — 2026-12-23: P1 First Robot Program final refinements on the preview (owner review pending)
+# Status — 2026-12-23: P1 First Robot Program approved for publication; PR #8 ready, waiting for merge approval
 
 ## Current state and next action
 
 - Repository HSpitz/robotics-learning-wiki: baseline PR #1 merged into `main`; GitHub Actions publishing and Pages deployment succeeded then. PR #4 (mobile roadmap preview and search fixes, issue #3) is **merged**; Hunter reported the **real-phone** check done and issue #3 was closed on 2026-12-22. PR #6 (branch previews, issue #5) was **merged on 2026-12-22**; Hunter verified a branch preview earlier. This update does not assert the current state of the production GitHub Pages site or a browser check of it.
-- **P1 First Robot Program (issues #7, #9 and #10):** the draft lesson has Hunter's final refinements. It is on the task branch only (PR #8), not merged or published. `roadmap.json` P1 status is `draft`; no other metadata changed.
-- Decisions recorded: D28 to D30. Graphite is the only dark theme. The lesson format stays provisional.
-- **Next:** Hunter does the final preview review and decides on approval and merge. Then A3 and M3 pilots.
+- **P1 First Robot Program (issues #7, #9 and #10):** Hunter approved it for publication on 2026-12-23. `roadmap.json` status is `published`; no other roadmap metadata changed. It goes live only when PR #8 is merged, which needs Hunter's separate explicit approval. Merging closes the three issues.
+- Decisions recorded: D28 to D31.
+- **Next lesson: P2 Variables & Calculations.** Hunter and ChatGPT develop it and hand it off as a GitHub issue (template: LESSON_HANDOFF_TEMPLATE.md). Roadmap scope: variables, constants and assignment; `int`, `double` and `bool`; arithmetic and units; change a motor speed using a variable. P1 ends by promising a stored speed used in two places, so P2 can start there. A3 and M3 remain later pilots.
+- **After merge:** confirm the GitHub Pages deployment and open the live P1 page.
+- **Still worth checking by a person:** the page on a real phone and in Safari, and the optional hardware steps once with the single-motor setup.
 
-## P1 final refinements (issue #10) — task branch, not merged
+## Final validation before merge (2026-12-23)
+
+- **Local (zensical 0.1.7, Playwright Chromium, axe-core):** `sync.py --check` (64 nodes, 15 beginner steps, no cycles); 15 unit tests; `node --check`; clean builds and `check_site.py` (9791 references, 0 problems) for the `/robotics-learning-wiki/` prefix and a root build; `tests/browser/lesson.test.js` 155 of 155 checks on both builds, including axe scans in both themes with no WCAG A/AA violations and a check that no draft notice remains on P1 or its roadmap preview. No conformance claim.
+- **GitHub and preview:** build check, Cloudflare build and a re-run of the same suite on the deployed preview are reported in PR #8.
+- **Not verified:** real phones, Safari/Firefox, screen readers, Windows high contrast, school network, the optional hardware steps, and whether the external VEX links open today (those hosts are blocked from the cloud environment).
+## P1 final refinements (issue #10) — approved
 
 - **Implemented:** Light/Dark toggle with Graphite only; 20% canonical program; ten explorer speeds; first button keeps one width for Play, Pause and Replay; wheel keeps turning between steps with separate program time; full generated project, focused `main()` and filled `main()` in one viewer; device diagram arrow now runs from Devices to the code; new Compile text; revised review introduction, question 3 and API reference paragraph.
 - **Small wording changes needed by the above:** "Notice the indentation" no longer mentions a blank line, because the new example has none; the hardware steps say to keep the speed low when changing arguments; the explorer note says programs can use other values from 0 to 100.
@@ -97,8 +104,8 @@
 
 - Confirm the owner has opened the deployed Pages URL and reviewed sidebar, search, roadmap preview, mobile, dark mode and calculator. School access can be checked before student use.
 - Address prototype differences only if desired; not a separate gate for educational pilot discussion.
-- Start educational pilots using the streamlined workflow; refine the guide after reviewing the real pilot pages.
+- Continue lessons with P2 using the streamlined workflow; refine the guide as real pages are reviewed.
 
 ## Working style
 
-Small, focused tasks/branches; owner-approved educational handoff and merge; cloud tests and CI; live review and feedback; record decisions and blockers in the repository. Keep project records current, not chat-dependent. Do not finalize the lesson format before the pilots. Run `python scripts/sync.py` after approved metadata edits and the full check sequence in README.md before review.
+Small, focused tasks/branches; owner-approved educational handoff and merge; cloud tests and CI; live review and feedback; record decisions and blockers in the repository. Keep project records current, not chat-dependent. Keep the general lesson format open. Run `python scripts/sync.py` after approved metadata edits and the full check sequence in README.md before review.
