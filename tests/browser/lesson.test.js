@@ -227,6 +227,7 @@ const ok = (cond, msg) => { if (cond) passes++; else { fails++; console.log('FAI
 
   if (AXE) await section('axe-core', async () => {
     const scan = async (p, where) => {
+      await p.waitForTimeout(400); // let the theme's fades finish
       const v = await p.evaluate(async () => (await axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] })).violations.map(x => `${x.id} x${x.nodes.length}: ${x.nodes[0].target} ${(x.nodes[0].any[0] || {}).message || ''}`));
       ok(!v.length, `axe ${where}: ${v.join(' || ')}`);
     };
