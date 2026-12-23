@@ -40,6 +40,100 @@ class ProjectTests(unittest.TestCase):
         cfg=tomllib.loads(sync.CONFIG.read_text())['project']
         for path in cfg.get('extra_css',[])+cfg.get('extra_javascript',[]):self.assertTrue((sync.DOCS/path).is_file(),path)
         self.assertIn('assets/javascripts/search-close.js',cfg['extra_javascript'])
+    def test_p1_lesson_references(self):
+        # Every term popup must point at a glossary definition on the same page (single definition source),
+        # and every widget used by the page must be registered by a local script.
+        import re, shutil, subprocess
+        text=(sync.DOCS/'programming/topics/p1.md').read_text()
+        terms=set(re.findall(r'data-term="([a-z-]+)"',text))
+        ids=set(re.findall(r'<dd id="term-([a-z-]+)"',text))
+        self.assertTrue(terms) ; self.assertLessEqual(terms,ids)
+        for href in re.findall(r'class="rlw-term"[^>]*href="#([^"]+)"',text):self.assertIn(href.removeprefix('term-'),ids)
+        js=''.join(p.read_text() for p in (sync.DOCS/'assets/javascripts').glob('*.js'))
+        for w in set(re.findall(r'data-widget="([a-z-]+)"',text)):self.assertIn("'%s'"%w,js,w)
+        self.assertEqual(self.by['P1']['status'],'published')
+    def test_lesson_and_outline_headers(self):
+        p1=self.by['P1'];head=sync.lesson_header(p1)
+        self.assertIn('\n# First Robot Program\n',head);self.assertIn('../roadmap.md#roadmap-p1',head)
+        self.assertIn('<li>Start Programming</li><li aria-current="page">First Robot Program</li>',head)
+        for gone in('Level:','Topics covered','Before you start','Continue learning','Recommended beginner path'):self.assertNotIn(gone,head)
+        self.assertNotIn('Draft',head);self.assertIn('Draft, under review',sync.lesson_header({**p1,'status':'draft'}))
+        for n in self.data['nodes']:
+            text=(sync.DOCS/n['page']).read_text()
+            if n['status']=='outline':
+                for kept in('Under development','**Level:**','## Planned topics','## Before you start','## Continue learning'):self.assertIn(kept,text,n['id'])
+                self.assertFalse(text.startswith('---'),n['id'])
+            else:self.assertTrue(text.startswith(sync.LESSON_FRONT));self.assertIn(sync.lesson_header(n),text)
+    def test_front_matter_is_idempotent(self):
+        once=sync.set_front('body',True)
+        self.assertEqual(sync.set_front(once,True),once);self.assertEqual(sync.set_front(once,False),'body')
+        with self.assertRaises(AssertionError):sync.set_front('---\ntitle: x\n---\n',True)
+    def test_sync_is_stable(self):
+        import subprocess, sys
+        for _ in range(2):
+            r=subprocess.run([sys.executable,str(ROOT/'scripts/sync.py'),'--check'],capture_output=True,text=True)
+            self.assertEqual(r.returncode,0,r.stdout+r.stderr)
+    def test_roadmap_anchors(self):
+        import re
+        ids=re.findall(r' id="(roadmap-[^"]+)" data-id="([^"]+)"',(sync.DOCS/'programming/roadmap.md').read_text())
+        self.assertCountEqual(ids,[('roadmap-'+i.lower(),i) for i in self.by])
+    def test_palettes(self):
+        pal=tomllib.loads(sync.CONFIG.read_text())['project']['theme']['palette']
+        # The theme saves the index and clamps it to the list: light must stay first and dark last.
+        self.assertEqual([(p['scheme'],p['accent']) for p in pal],[('default','blue'),('slate','light blue')])
+    def test_token_contrast(self):
+        """WCAG 2.2 AA contrast of the shared colour tokens for every palette (text 4.5:1, essential graphics 3:1)."""
+        import re
+        css=(sync.DOCS/'assets/stylesheets/wiki.css').read_text()
+        def tokens(sel):
+            body=css.split('\n'+sel+' {',1)[1].split('}',1)[0]
+            return dict(re.findall(r'--rlw-([a-z-]+):(#[0-9a-f]{6})',body))
+        light=tokens('body');dark={**light,**tokens('body[data-md-color-scheme="slate"]')}
+        self.assertNotIn('graphite"',css)
+        def lum(c):
+            v=[int(c[i:i+2],16)/255 for i in(1,3,5)];v=[x/12.92 if x<=.04045 else((x+.055)/1.055)**2.4 for x in v]
+            return .2126*v[0]+.7152*v[1]+.0722*v[2]
+        def ratio(x,y):hi,lo=sorted((lum(x),lum(y)),reverse=True);return(hi+.05)/(lo+.05)
+        base=('page','surface','card')
+        text=[(t,g) for t in('title','heading','subheading','ink','muted','link','green','ok','bad','accent') for g in base]
+        text+=[(t,'surface') for t in light if t.startswith('code-')]+[('code-function','page'),('code-function','active')]+[(t,'page') for t in light if t.startswith('code-')]+[(t,'active') for t in('code-keyword','code-comment')]
+        text+=[('ink',g) for g in('active','plan','done','green-bg')]+[('muted','plan'),('muted','green-bg'),('green','green-bg'),('on-link','link'),('active-edge','active')]
+        graphic=[(t,g) for t in('edge','link','ok','bad','accent') for g in base]+[('active-edge','page'),('link','plan'),('bad','plan'),('ok','plan')]
+        for name,p in(('light',light),('dark',dark)):
+            for pairs,need in((text,4.5),(graphic,3)):
+                for fg,bg in pairs:
+                    with self.subTest(palette=name,fg=fg,bg=bg):self.assertGreaterEqual(ratio(p[fg],p[bg]),need,round(ratio(p[fg],p[bg]),2))
+        self.assertEqual(tuple(dark[k] for k in('page','surface','title','heading','ink','muted','link')),('#181818','#252525','#dedede','#d0d0d0','#c3c3c3','#a6a6a6','#8ebcf5'))
+    def test_p1_generated_project(self):
+        """The full project is the owner's VEXcode export, unchanged; the focused and filled views are derived from it."""
+        import hashlib, re
+        text=(sync.DOCS/'programming/topics/p1.md').read_text();views=text[text.index('data-widget="code-views"'):]
+        full,empty,filled=re.findall(r'```cpp[^\n]*\n(.*?)\n```',views,re.S)[:3]
+        self.assertEqual(hashlib.sha256(full.encode()).hexdigest(),'22db9a4c9671390df6faef104331001919a7b5f581be541566af4b8530ca0c9e')
+        self.assertTrue(full.endswith(empty));self.assertTrue(empty.startswith('int main() {'))
+        program='Motor1.spin(forward, 20, percent);\nwait(2, seconds);\nMotor1.stop();'
+        self.assertEqual(filled,empty.replace('code\n  \n','code\n'+''.join('  '+l+'\n' for l in program.split('\n'))))
+        first,last=map(int,re.search(r'hl_lines="(\d+)-(\d+)"',views).groups())
+        self.assertEqual('\n'.join(full.split('\n')[first-1:last]),empty)
+        self.assertGreaterEqual(text.count(program),2)
+        self.assertNotRegex(re.sub(r'<svg.*?</svg>','',text,flags=re.S),r'\b25\b')
+    def test_p1_structure(self):
+        import re
+        text=(sync.DOCS/'programming/topics/p1.md').read_text()
+        self.assertEqual(re.findall(r'^## (.+)$',text,re.M),["What you'll learn",'Your first robot program','Motor Program Explorer','Understanding the code','From writing code to running a robot','Find and fix mistakes','Write your own program','Check your understanding','Quick reference',"What's next?"])
+        terms=re.findall(r'<dt>([^<]+)</dt>',text[text.index('rlw-glossary'):])
+        self.assertEqual(len(terms),15);self.assertEqual(terms,sorted(terms,key=str.lower))
+        # Every choice question has one right answer and an explanation for every option.
+        blocks=re.findall(r'<ol class="rlw-q-options"[^>]*>.*?</ol>',text,re.S);self.assertEqual(len(blocks),text.count('rlw-q-options'))
+        for block in blocks:
+            self.assertEqual(block.count('data-correct'),1);self.assertEqual(block.count('<li'),block.count('rlw-fb'))
+        # Anchors shared from the first preview still resolve.
+        for old in('topics-covered','make-a-motor-move-with-code','read-your-first-instructions'):self.assertIn(f'id="{old}"',text)
+    @unittest.skipUnless(__import__('shutil').which('node'),'node not installed')
+    def test_lesson_widget_logic(self):
+        import subprocess
+        r=subprocess.run(['node',str(ROOT/'tests/js/lesson_widgets.test.js')],capture_output=True,text=True)
+        self.assertEqual(r.returncode,0,r.stdout+r.stderr)
     def test_edit_preservation(self):
         old='pre\n'+sync.START+'\nold\n'+sync.END+'\nstudent-facing prose\n'
         self.assertEqual(sync.replace_block(old,sync.START,sync.END,'new'),'pre\n'+sync.START+'\nnew\n'+sync.END+'\nstudent-facing prose\n')

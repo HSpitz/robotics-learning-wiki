@@ -37,4 +37,4 @@ Read the relevant latest repository files at the start of substantial work: PROJ
 
 Formal coach verification, mastery projects and printed Skill Passport remain separate deliverables. Self-directed mini-activities and learning checks can live in lessons. No logins, student-specific tracking or student records on this public site.
 
-Develop P1, A3 and M3 as focused educational pilots once the owner has reviewed the baseline. Review each actual page and visual interactions before standardizing the format. Changes to roadmap and prerequisites are expected as lesson development reveals better organization; obtain approval before implementation.
+P1 is approved (D31) and P2 Variables & Calculations is the next lesson; A3 and M3 remain later pilots. Review each actual page and visual interactions before standardizing the format. Changes to roadmap and prerequisites are expected as lesson development reveals better organization; obtain approval before implementation.

@@ -1,9 +1,61 @@
 /* Neutral documentation theme, inspired by SIGBots, not a recreation. */
-:root { --rlw-ink:#232a33; --rlw-muted:#586575; --rlw-line:#dce2e8; --rlw-card:#fff; --rlw-green:#286b4b; --rlw-green-bg:#f0f8f3; --rlw-link:#255f9e; --rlw-edge:#91a1b1; }
-[data-md-color-scheme="slate"] { --rlw-ink:#e2e8f0; --rlw-muted:#abb6c5; --rlw-line:#3d4653; --rlw-card:#242a32; --rlw-green:#9adeb2; --rlw-green-bg:#243b30; --rlw-link:#9cc8f6; --rlw-edge:#77889b; }
+/* ---------- shared tokens ----------
+   Change colours here only. Pages, roadmap and lesson widgets all read these names.
+   Light = the defaults. Dark (Graphite) = the theme's "slate" scheme. */
+body {
+  --rlw-page:#ffffff; --rlw-surface:#f6f8fa; --rlw-card:#ffffff;
+  --rlw-title:#1f2730; --rlw-heading:#2b3540; --rlw-subheading:#3a4652; --rlw-ink:#323c47; --rlw-muted:#586575; --rlw-link:#255f9e;
+  --rlw-line:#dce2e8; --rlw-edge:#748394; --rlw-green:#286b4b; --rlw-green-bg:#f0f8f3; --rlw-on-link:#ffffff;
+  --rlw-code-keyword:#2f5db3; --rlw-code-function:#7a3a9e; --rlw-code-number:#9a4300; --rlw-code-string:#17703f; --rlw-code-constant:#5b48c7; --rlw-code-special:#b5114a; --rlw-code-comment:#586575;
+  --rlw-active:#fff3c4; --rlw-active-edge:#946200; --rlw-ok:#17703f; --rlw-bad:#a8321f; --rlw-accent:#b83d0b;
+  --rlw-plan:#e8eef5; --rlw-done:#b5d2f2;
+}
+body[data-md-color-scheme="slate"] {
+  --rlw-page:#181818; --rlw-surface:#252525; --rlw-card:#252525;
+  --rlw-title:#dedede; --rlw-heading:#d0d0d0; --rlw-subheading:#c9c9c9; --rlw-ink:#c3c3c3; --rlw-muted:#a6a6a6; --rlw-link:#8ebcf5;
+  --rlw-line:#3d3d3d; --rlw-edge:#858585; --rlw-green:#8fd0a8; --rlw-green-bg:#26332b; --rlw-on-link:#101820;
+  --rlw-code-keyword:#8fb4f0; --rlw-code-function:#cda5ea; --rlw-code-number:#eeb07c; --rlw-code-string:#8fd0a8; --rlw-code-constant:#b9aef0; --rlw-code-special:#f09ab6; --rlw-code-comment:#a6a6a6;
+  --rlw-active:#403719; --rlw-active-edge:#d9b24c; --rlw-ok:#8fd0a8; --rlw-bad:#f2a093; --rlw-accent:#f0a06a;
+  --rlw-plan:#30353c; --rlw-done:#305072;
+}
+/* Hand the tokens to the theme (header, sidebar, search trigger, prose, code). */
+body[data-md-color-scheme][data-md-color-primary] {
+  --md-default-bg-color:var(--rlw-page); --md-default-fg-color:var(--rlw-ink); --md-default-fg-color--light:var(--rlw-muted);
+  --md-typeset-color:var(--rlw-ink); --md-typeset-a-color:var(--rlw-link); --md-accent-fg-color:var(--rlw-link);
+  --md-code-bg-color:var(--rlw-surface); --md-code-fg-color:var(--rlw-ink);
+  --md-code-hl-keyword-color:var(--rlw-code-keyword); --md-code-hl-function-color:var(--rlw-code-function); --md-code-hl-number-color:var(--rlw-code-number); --md-code-hl-string-color:var(--rlw-code-string);
+  --md-code-hl-constant-color:var(--rlw-code-constant); --md-code-hl-special-color:var(--rlw-code-special); --md-code-hl-comment-color:var(--rlw-code-comment);
+  --md-code-hl-name-color:var(--rlw-ink); --md-code-hl-operator-color:var(--rlw-ink); --md-code-hl-punctuation-color:var(--rlw-ink); --md-code-hl-generic-color:var(--rlw-ink); --md-code-hl-variable-color:var(--rlw-ink);
+}
 body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
-.md-typeset h1,.md-typeset h2 { letter-spacing:-.025em; font-weight:650; }
-.md-typeset h3 { font-weight:650; }
+body[data-md-color-scheme] .md-header__title, .md-typeset[class] h1 { color:var(--rlw-title); }
+.md-typeset[class] h2 { color:var(--rlw-heading); }
+.md-typeset[class] h3, .md-typeset[class] h4 { color:var(--rlw-subheading); }
+.md-typeset h1,.md-typeset h2 { letter-spacing:-.015em; font-weight:650; }
+.md-typeset h3 { font-weight:620; }
+/* Readable article type (1rem = 20px at the default browser size). The roadmap keeps its own compact sizing. */
+.md-typeset:not(:has(.rlw-graph)) { font-size:.82rem; line-height:1.65; letter-spacing:0; }
+.md-typeset:not(:has(.rlw-graph)) h1 { font-size:1.6rem; line-height:1.25; margin:0 0 .5rem; }
+.md-typeset:not(:has(.rlw-graph)) h2 { font-size:1.2rem; line-height:1.3; margin:2.3rem 0 .6rem; }
+.md-typeset:not(:has(.rlw-graph)) h3 { font-size:.95rem; line-height:1.4; margin:1.6rem 0 .45rem; }
+.md-typeset:not(:has(.rlw-graph)) pre > code { font-size:.72rem; line-height:1.6; }
+.md-typeset:not(:has(.rlw-graph)) > :is(p,ul,ol,blockquote) { max-width:36em; }
+.md-typeset:not(:has(.rlw-graph)) table:not([class]) { font-size:.76rem; }
+@media (max-width:480px) { .md-typeset:not(:has(.rlw-graph)) h1 { font-size:1.45rem; } .md-typeset:not(:has(.rlw-graph)) h2 { font-size:1.12rem; margin-top:2rem; } }
+html { scroll-padding-top:3.4rem; }
+:is(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline:2px solid var(--rlw-link); outline-offset:2px; }
+
+/* ---------- lesson header ---------- */
+.rlw-breadcrumb { margin:0 0 .8rem; font-size:.68rem; color:var(--rlw-muted); }
+.md-typeset .rlw-breadcrumb ol { display:flex; flex-wrap:wrap; list-style:none; margin:0; padding:0; }
+.md-typeset .rlw-breadcrumb ol li { margin:0; }
+.rlw-breadcrumb li + li::before { content:"\203A" / ""; margin:0 .45rem; }
+.rlw-breadcrumb a { display:inline-block; min-height:24px; text-decoration:underline; text-underline-offset:.2em; }
+.rlw-breadcrumb [aria-current] { color:var(--rlw-ink); }
+.md-typeset .rlw-lesson-meta { margin:0; font-size:.7rem; color:var(--rlw-muted); }
+.rlw-lesson-status::after { content:"\00b7" / ""; margin:0 .35rem; }
+.rlw-anchor { display:block; height:0; }
+
 .rlw-legend { font-size:.75em; color:var(--rlw-muted); display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; margin:1rem 0; }
 .rlw-key { display:inline-block; width:.65rem; height:.65rem; border:1px solid var(--rlw-line); border-radius:3px; background:var(--rlw-card); }
 .rlw-key-core { background:var(--rlw-green-bg); border-color:var(--rlw-green); }
@@ -16,12 +68,14 @@ body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
 .rlw-single { grid-template-columns:minmax(0,1fr); max-width:450px; margin-inline:auto; }
 .rlw-beginner .rlw-row { margin-bottom:.85rem; }
 .rlw-node { min-width:0; border:1px solid var(--rlw-line); border-radius:7px; background:var(--rlw-card); color:var(--rlw-ink); padding:.65rem .75rem; }
+.rlw-node { scroll-margin-top:4.5rem; }
+.rlw-node:target { outline:3px solid var(--rlw-link); outline-offset:3px; }
 .rlw-node:hover,.rlw-node:focus-within { border-color:var(--rlw-link); }
 .rlw-node.rlw-core { background:var(--rlw-green-bg); border-color:var(--rlw-green); }
 .md-typeset a.rlw-node-link,.rlw-node-link { display:flex; align-items:flex-start; gap:.5rem; color:var(--rlw-ink); text-decoration:none; line-height:1.4; }
 .rlw-node-link:hover strong { color:var(--rlw-link); }
 .rlw-node-link strong { display:block; font-size:.85em; overflow-wrap:anywhere; }
-.rlw-node-link small { display:block; color:var(--rlw-muted); font-size:.73em; margin-top:.12rem; }
+.md-typeset .rlw-node-link small { display:block; opacity:1; color:var(--rlw-muted); font-size:.73em; margin-top:.12rem; }
 .rlw-step { color:var(--rlw-green); font-weight:700; font-size:.75em; min-width:1.1rem; }
 .rlw-arrow { margin-left:auto; color:var(--rlw-muted); }
 .rlw-req { border-top:1px solid var(--rlw-line); margin-top:.45rem; padding-top:.35rem; font-size:.65em; color:var(--rlw-muted); overflow-wrap:anywhere; }
@@ -44,8 +98,7 @@ body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
 .rlw-close { flex:none; display:inline-flex; align-items:center; justify-content:center; gap:.3rem; min-width:44px; min-height:44px; padding:0 .6rem; background:transparent; color:var(--rlw-ink); border:0; border-radius:6px; font:inherit; font-size:.88rem; font-weight:600; cursor:pointer; }
 .rlw-close:hover { background:var(--rlw-green-bg); }
 .rlw-close-x { font-size:1.35rem; line-height:1; }
-.rlw-open { display:inline-flex; align-items:center; min-height:44px; background:var(--rlw-link); color:white!important; padding:0 1rem; border-radius:6px; font-weight:650; text-decoration:none; }
-[data-md-color-scheme="slate"] .rlw-open { color:#18232f!important; }
+.rlw-open { display:inline-flex; align-items:center; min-height:44px; background:var(--rlw-link); color:var(--rlw-on-link)!important; padding:0 1rem; border-radius:6px; font-weight:650; text-decoration:none; }
 @media (max-height:480px) { .rlw-close,.rlw-open { min-height:40px; } .rlw-pv-foot { padding-block:.25rem; } .rlw-dialog h2 { font-size:1.2rem; } }
 .rlw-widget { border:1px solid var(--rlw-line); padding:1rem; border-radius:8px; margin:1rem 0; }
 .rlw-widget label { display:block; margin:.65rem 0; }
@@ -53,3 +106,5 @@ body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
 .rlw-widget output { font-weight:700; display:block; }
 .rlw-node-link:focus-visible,.rlw-close:focus-visible,.rlw-open:focus-visible { outline:2px solid var(--rlw-link); outline-offset:3px; }
 @media(max-width:550px) { .rlw-row { grid-template-columns:minmax(0,1fr); gap:.65rem; } .rlw-edges { display:none; } .rlw-beginner .rlw-edges { display:block; } }
+/* The highlighter adds an empty link before every code line; without line numbers they are only unnamed keyboard stops. */
+.md-typeset a[id^="__codelineno-"]:empty { display:none; }
