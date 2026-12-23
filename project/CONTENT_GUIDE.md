@@ -14,7 +14,7 @@ When making factual claims, confirm official device APIs against the current VEX
 
 Pilot P1 First Robot Program, A3 Inertial Sensor, M3 PID Control after the site is running. Review the student experience before expanding or imposing a fixed format.
 
-P1 pilot notes (provisional, see D28 and D29; test on the real page before standardizing anything):
+P1 pilot notes (provisional, see D28 to D30; test on the real page before standardizing anything):
 
 - **Opening:** title only, then one short authored "What you'll learn". No repeated roadmap metadata, and mention a prerequisite only when it is essential.
 - **Order:** predict, see it run, then explain the details. Students do not need all the syntax before exploring a working example.
@@ -23,4 +23,6 @@ P1 pilot notes (provisional, see D28 and D29; test on the real page before stand
 - **Questions:** optional sets of about 2 to 4 short questions where they help, with specific feedback for every option, no score and no gate. Do not reuse a question word for word. Use think-then-compare for explanations instead of matching typed prose.
 - **Coding practice:** increase independence in steps (modify, write, optional challenge), keep the needed commands next to the editor, offer hints and an example at any time. Do not require memorization.
 - **Hardware:** optional, collapsed, with safety steps kept in full. Everything conceptual works in the browser.
-- **Simulations and drawings:** label them as simplified and separate what was commanded from what a real motor measures.
+- **Generated code:** show the real, complete file once for recognition, say it does not need to be understood yet, then narrow to the part students use. Do not abbreviate it or explain it early.
+- **Speeds:** the shared example uses 20%. Higher speeds are for the simulation; keep physical activities slow.
+- **Simulations and drawings:** label them as simplified and separate what was commanded from what a real motor measures, and program time from animation time.

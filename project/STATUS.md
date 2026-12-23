@@ -1,20 +1,26 @@
-# Status — 2026-12-22: P1 First Robot Program revised after preview review (owner review pending)
+# Status — 2026-12-23: P1 First Robot Program final refinements on the preview (owner review pending)
 
 ## Current state and next action
 
 - Repository HSpitz/robotics-learning-wiki: baseline PR #1 merged into `main`; GitHub Actions publishing and Pages deployment succeeded then. PR #4 (mobile roadmap preview and search fixes, issue #3) is **merged**; Hunter reported the **real-phone** check done and issue #3 was closed on 2026-12-22. PR #6 (branch previews, issue #5) was **merged on 2026-12-22**; Hunter verified a branch preview earlier. This update does not assert the current state of the production GitHub Pages site or a browser check of it.
-- **P1 First Robot Program (issues #7 and #9):** the draft lesson was revised after Hunter's first preview review. It is on the task branch only (PR #8), not merged or published. `roadmap.json` P1 status is `draft`; no other metadata changed.
-- Decisions recorded: D28 (pilot teaching decisions) and D29 (revision, two provisional dark themes). The lesson format stays provisional.
-- **Next:** Hunter reviews the updated preview, tries both dark themes and picks one (or neither); further changes go on PR #8. Then A3 and M3 pilots.
+- **P1 First Robot Program (issues #7, #9 and #10):** the draft lesson has Hunter's final refinements. It is on the task branch only (PR #8), not merged or published. `roadmap.json` P1 status is `draft`; no other metadata changed.
+- Decisions recorded: D28 to D30. Graphite is the only dark theme. The lesson format stays provisional.
+- **Next:** Hunter does the final preview review and decides on approval and merge. Then A3 and M3 pilots.
 
-## P1 revision (issue #9) — task branch, not merged
+## P1 final refinements (issue #10) — task branch, not merged
+
+- **Implemented:** Light/Dark toggle with Graphite only; 20% canonical program; ten explorer speeds; first button keeps one width for Play, Pause and Replay; wheel keeps turning between steps with separate program time; full generated project, focused `main()` and filled `main()` in one viewer; device diagram arrow now runs from Devices to the code; new Compile text; revised review introduction, question 3 and API reference paragraph.
+- **Small wording changes needed by the above:** "Notice the indentation" no longer mentions a blank line, because the new example has none; the hardware steps say to keep the speed low when changing arguments; the explorer note says programs can use other values from 0 to 100.
+- **Tests run locally (zensical 0.1.7, Playwright Chromium, axe-core):** `sync.py --check`; 15 unit tests; `node --check`; clean builds and `check_site.py` (9790 references, 0 problems) for the `/robotics-learning-wiki/` prefix and a root build. `tests/browser/lesson.test.js`: 153 checks pass on both builds, covering all of the above plus saved theme choices, keyboard and touch, reduced motion, no JavaScript, 1280 to 320 px and short landscape, text spacing and 200% text. axe reports no WCAG A/AA violations in either theme; this is not a conformance claim.
+- **Not verified:** real phones, Safari/Firefox, screen readers, Windows high contrast, school network, the optional hardware steps.
+
+## P1 revision (issue #9) — historical, themes and explorer superseded by the refinements above
 
 - **Implemented:** compact generated lesson header and stable roadmap anchors (outline pages unchanged); Light, Dark A and Dark B in a labelled appearance menu with shared tokens and larger type; new section order; device map, workflow figure and code blocks without embedded labels; explorer Step animates each statement and pauses at its boundary, with a larger stage and clearer status; question sets (1, 2, 1 and 4 questions); debug editor plus three-stage coding practice with an adjacent command reference; single-column glossary of 15 terms; short What's next.
 - **Tests run locally (zensical 0.1.7, Playwright Chromium, axe-core):** `sync.py --check`; 14 unit tests (header and anchor generation, repeated sync, palettes, token contrast, lesson structure, checker, explorer model); `node --check`; clean build; `check_site.py` 9779 references, 0 problems. `tests/browser/lesson.test.js` passes all 119 checks on a `/robotics-learning-wiki/` build and on a root build: header and anchors, theme choice and persistence (including the earlier saved dark choice), step and full play, reduced motion, questions, all practice stages, popups, no-JavaScript reading, 1280/768/390/320/568x320 without overflow (also with WCAG text spacing, and 200% text at 1280 and 768), 44 px widget targets, keyboard focus.
 - **Deployed Cloudflare preview (commit `32aec0d`):** the same 119 checks pass on the branch alias. Seven sections first hit page-load timeouts when run in parallel over the network and passed when re-run with less load.
 - **Accessibility:** axe WCAG A/AA rules report no violations in the three themes on P1 (initial, feedback and popup open, later stage and menu open), the roadmap and its dialog, an outline page, the math reference and Home. Two older issues found this way were fixed: dimmed roadmap card descriptions and unnamed links in code blocks. This is not a claim of WCAG conformance.
 - **Not verified:** real phones, Safari/Firefox, screen readers, Windows high contrast, school network, the optional hardware steps. Visual quality was judged from screenshots.
-- **Open questions for Hunter:** which dark theme to keep; whether the question frequency and the three practice stages feel right.
 
 ## P1 first draft (issue #7) — historical, presentation superseded by the revision above
 

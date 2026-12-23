@@ -10,15 +10,15 @@
   const wait = seconds => ({ type: 'wait', seconds });
   const stop = () => ({ type: 'stop' });
 
-  const START = 'Motor1.spin(forward, 25, percent);\nwait(2, seconds);\nMotor1.stop();';
+  const START = 'Motor1.spin(forward, 20, percent);\nwait(2, seconds);\nMotor1.stop();';
   const EXERCISES = {
     debug: {
-      start: 'Motor1.spin(forward, 25, percent)\nwait(2, seconds);\nmotor1.stop();',
-      expected: [spin('forward', 25), wait(2), stop()],
+      start: 'Motor1.spin(forward, 20, percent)\nwait(2, seconds);\nmotor1.stop();',
+      expected: [spin('forward', 20), wait(2), stop()],
       solution: START,
       hints: ['Look at where each statement ends.', 'Compare the motor names. Capitalization matters.'],
       success: 'You fixed the two errors. This corrected program sends a spin command, waits two seconds, then sends a stop command.',
-      plan: ['start the motor spinning forward at 25 percent', 'wait two seconds while the motor keeps spinning', 'stop the motor']
+      plan: ['start the motor spinning forward at 20 percent', 'wait two seconds while the motor keeps spinning', 'stop the motor']
     },
     modify: {
       start: START,
@@ -99,13 +99,8 @@
     if (stages.length > 1) {
       const ref = root.querySelector('.rlw-ref');
       root.setAttribute('role', 'group'); root.setAttribute('aria-label', root.dataset.label);
-      const list = h('div', 'rlw-steps'); list.setAttribute('role', 'group'); list.setAttribute('aria-label', 'Choose a stage');
-      const tabs = stages.map((st, k) => { const b = h('button', 'rlw-btn', `${k + 1}. ${st.dataset.name}`); b.type = 'button'; b.addEventListener('click', () => pager.show(k)); list.append(b); return b; });
-      const pager = window.RLW.pager(stages, 'Stage', k => {
-        tabs.forEach((t, i) => { if (i === k) t.setAttribute('aria-current', 'step'); else t.removeAttribute('aria-current'); });
-        stages[k].querySelector('.rlw-pr-label').before(ref); // the reference always sits directly above the visible editor
-      });
-      root.prepend(list); root.append(pager.nav); pager.show(0);
+      // the reference always sits directly above the visible editor
+      window.RLW.stepper(root, stages, 'Stage', 'Choose a stage', k => stages[k].querySelector('.rlw-pr-label').before(ref));
     }
     root.append(h('p', 'rlw-pr-tip', 'This practice checker only knows the commands in this lesson. VEXcode is where you compile real C++.'));
   }

@@ -1,8 +1,7 @@
 /* Neutral documentation theme, inspired by SIGBots, not a recreation. */
 /* ---------- shared tokens ----------
    Change colours here only. Pages, roadmap and lesson widgets all read these names.
-   Light = the defaults. Dark A = scheme "slate". Dark B = scheme "slate" + accent "graphite" (only the values that differ).
-   To keep a single dark theme later: move its values into the slate block, delete the graphite block and its zensical.toml entry. */
+   Light = the defaults. Dark (Graphite) = the theme's "slate" scheme. */
 body {
   --rlw-page:#ffffff; --rlw-surface:#f6f8fa; --rlw-card:#ffffff;
   --rlw-title:#1f2730; --rlw-heading:#2b3540; --rlw-subheading:#3a4652; --rlw-ink:#323c47; --rlw-muted:#586575; --rlw-link:#255f9e;
@@ -12,18 +11,12 @@ body {
   --rlw-plan:#e8eef5; --rlw-done:#b5d2f2;
 }
 body[data-md-color-scheme="slate"] {
-  --rlw-page:#0b0c0f; --rlw-surface:#1b1d21; --rlw-card:#1b1d21;
-  --rlw-title:#d6d6d8; --rlw-heading:#cdced1; --rlw-subheading:#c4c6ca; --rlw-ink:#bbbdc2; --rlw-muted:#999da5; --rlw-link:#86b7ed;
-  --rlw-line:#34383f; --rlw-edge:#777d88; --rlw-green:#8fd0a8; --rlw-green-bg:#1b2b23; --rlw-on-link:#101820;
-  --rlw-code-keyword:#8fb4f0; --rlw-code-function:#cda5ea; --rlw-code-number:#eeb07c; --rlw-code-string:#8fd0a8; --rlw-code-constant:#b9aef0; --rlw-code-special:#f09ab6; --rlw-code-comment:#999da5;
-  --rlw-active:#3a3113; --rlw-active-edge:#d9b24c; --rlw-ok:#8fd0a8; --rlw-bad:#f2a093; --rlw-accent:#f0a06a;
-  --rlw-plan:#262c35; --rlw-done:#2b4a6e;
-}
-body[data-md-color-scheme="slate"][data-md-color-accent="graphite"] {
   --rlw-page:#181818; --rlw-surface:#252525; --rlw-card:#252525;
   --rlw-title:#dedede; --rlw-heading:#d0d0d0; --rlw-subheading:#c9c9c9; --rlw-ink:#c3c3c3; --rlw-muted:#a6a6a6; --rlw-link:#8ebcf5;
-  --rlw-line:#3d3d3d; --rlw-edge:#858585; --rlw-green-bg:#26332b; --rlw-code-comment:#a6a6a6;
-  --rlw-active:#403719; --rlw-plan:#30353c; --rlw-done:#305072;
+  --rlw-line:#3d3d3d; --rlw-edge:#858585; --rlw-green:#8fd0a8; --rlw-green-bg:#26332b; --rlw-on-link:#101820;
+  --rlw-code-keyword:#8fb4f0; --rlw-code-function:#cda5ea; --rlw-code-number:#eeb07c; --rlw-code-string:#8fd0a8; --rlw-code-constant:#b9aef0; --rlw-code-special:#f09ab6; --rlw-code-comment:#a6a6a6;
+  --rlw-active:#403719; --rlw-active-edge:#d9b24c; --rlw-ok:#8fd0a8; --rlw-bad:#f2a093; --rlw-accent:#f0a06a;
+  --rlw-plan:#30353c; --rlw-done:#305072;
 }
 /* Hand the tokens to the theme (header, sidebar, search trigger, prose, code). */
 body[data-md-color-scheme][data-md-color-primary] {
@@ -51,18 +44,6 @@ body[data-md-color-scheme] .md-header__title, .md-typeset[class] h1 { color:var(
 @media (max-width:480px) { .md-typeset:not(:has(.rlw-graph)) h1 { font-size:1.45rem; } .md-typeset:not(:has(.rlw-graph)) h2 { font-size:1.12rem; margin-top:2rem; } }
 html { scroll-padding-top:3.4rem; }
 :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline:2px solid var(--rlw-link); outline-offset:2px; }
-
-/* ---------- appearance menu ---------- */
-.md-header__option[hidden] { display:none; }
-.rlw-theme { position:relative; }
-.rlw-theme-button { background:none; border:0; min-width:2.2rem; min-height:2.2rem; }
-.rlw-theme-button:focus-visible { outline:2px solid var(--rlw-link); }
-.rlw-theme-menu { position:absolute; z-index:5; top:100%; right:0; display:grid; min-width:13.5rem; padding:.3rem; border:1px solid var(--rlw-edge); border-radius:.4rem; background:var(--rlw-card); box-shadow:0 .4rem 1.4rem #0004; }
-.rlw-theme-menu[hidden] { display:none; }
-.rlw-theme-menu button { display:flex; align-items:center; gap:.4rem; min-height:44px; padding:0 .6rem; border:0; border-radius:.25rem; background:none; color:var(--rlw-ink); font:inherit; font-size:.75rem; text-align:left; cursor:pointer; }
-.rlw-theme-menu button::before { content:""; flex:none; width:1em; font-weight:700; }
-.rlw-theme-menu button[aria-checked="true"]::before { content:"\2713" / ""; color:var(--rlw-link); }
-.rlw-theme-menu button:hover, .rlw-theme-menu button:focus-visible { background:var(--rlw-plan); }
 
 /* ---------- lesson header ---------- */
 .rlw-breadcrumb { margin:0 0 .8rem; font-size:.68rem; color:var(--rlw-muted); }

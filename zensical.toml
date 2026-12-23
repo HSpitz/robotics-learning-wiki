@@ -6,7 +6,7 @@ site_description = "A practical learning wiki for VEX V5 robotics. Development p
 site_url = "https://hspitz.github.io/robotics-learning-wiki/"
 use_directory_urls = true
 extra_css = ["assets/stylesheets/wiki.css", "assets/stylesheets/lesson.css"]
-extra_javascript = ["assets/javascripts/theme-menu.js", "assets/javascripts/roadmap.js", "assets/javascripts/widgets.js", "assets/javascripts/lesson-checker.js", "assets/javascripts/lesson-checks.js", "assets/javascripts/motor-explorer.js", "assets/javascripts/code-practice.js", "assets/javascripts/search-close.js"]
+extra_javascript = ["assets/javascripts/roadmap.js", "assets/javascripts/widgets.js", "assets/javascripts/lesson-checker.js", "assets/javascripts/lesson-checks.js", "assets/javascripts/motor-explorer.js", "assets/javascripts/code-practice.js", "assets/javascripts/search-close.js"]
 # generated:nav:start
 nav = [
   { "Home" = "index.md" },
@@ -25,26 +25,18 @@ nav = [
 font = false
 features = ["navigation.path", "navigation.top", "content.code.copy"]
 
-# Order matters: the theme stores the selected index, so a saved light (0) or original dark (1) choice still works.
-# Both dark themes use the theme's "slate" scheme; the accent name selects the palette tokens in wiki.css.
-# docs/assets/javascripts/theme-menu.js turns this list into a labelled menu.
+# The theme saves the selected index. Light stays first and dark second, so earlier saved choices keep working
+# (an index beyond the list falls back to the last entry, dark). Colours are tokens in wiki.css.
 [[project.theme.palette]]
 scheme = "default"
 primary = "white"
 accent = "blue"
 toggle.icon = "lucide/sun"
-toggle.name = "Light"
+toggle.name = "Switch to dark mode"
 
 [[project.theme.palette]]
 scheme = "slate"
 primary = "black"
 accent = "light blue"
 toggle.icon = "lucide/moon"
-toggle.name = "Dark: Refined original (A)"
-
-[[project.theme.palette]]
-scheme = "slate"
-primary = "black"
-accent = "graphite"
-toggle.icon = "lucide/moon-star"
-toggle.name = "Dark: Graphite (B)"
+toggle.name = "Switch to light mode"

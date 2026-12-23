@@ -79,9 +79,8 @@ class ProjectTests(unittest.TestCase):
         self.assertCountEqual(ids,[('roadmap-'+i.lower(),i) for i in self.by])
     def test_palettes(self):
         pal=tomllib.loads(sync.CONFIG.read_text())['project']['theme']['palette']
-        # The theme saves the index: light and the original dark theme must keep positions 0 and 1.
-        self.assertEqual([(p['scheme'],p['accent']) for p in pal],[('default','blue'),('slate','light blue'),('slate','graphite')])
-        self.assertEqual(len({p['toggle']['name'] for p in pal}),3)
+        # The theme saves the index and clamps it to the list: light must stay first and dark last.
+        self.assertEqual([(p['scheme'],p['accent']) for p in pal],[('default','blue'),('slate','light blue')])
     def test_token_contrast(self):
         """WCAG 2.2 AA contrast of the shared colour tokens for every palette (text 4.5:1, essential graphics 3:1)."""
         import re
@@ -89,23 +88,35 @@ class ProjectTests(unittest.TestCase):
         def tokens(sel):
             body=css.split('\n'+sel+' {',1)[1].split('}',1)[0]
             return dict(re.findall(r'--rlw-([a-z-]+):(#[0-9a-f]{6})',body))
-        light=tokens('body');a={**light,**tokens('body[data-md-color-scheme="slate"]')}
-        b={**a,**tokens('body[data-md-color-scheme="slate"][data-md-color-accent="graphite"]')}
+        light=tokens('body');dark={**light,**tokens('body[data-md-color-scheme="slate"]')}
+        self.assertNotIn('graphite"',css)
         def lum(c):
             v=[int(c[i:i+2],16)/255 for i in(1,3,5)];v=[x/12.92 if x<=.04045 else((x+.055)/1.055)**2.4 for x in v]
             return .2126*v[0]+.7152*v[1]+.0722*v[2]
         def ratio(x,y):hi,lo=sorted((lum(x),lum(y)),reverse=True);return(hi+.05)/(lo+.05)
         base=('page','surface','card')
         text=[(t,g) for t in('title','heading','subheading','ink','muted','link','green','ok','bad','accent') for g in base]
-        text+=[(t,'surface') for t in light if t.startswith('code-')]+[('code-function','page'),('code-function','active')]
+        text+=[(t,'surface') for t in light if t.startswith('code-')]+[('code-function','page'),('code-function','active')]+[(t,'page') for t in light if t.startswith('code-')]+[(t,'active') for t in('code-keyword','code-comment')]
         text+=[('ink',g) for g in('active','plan','done','green-bg')]+[('muted','plan'),('muted','green-bg'),('green','green-bg'),('on-link','link'),('active-edge','active')]
         graphic=[(t,g) for t in('edge','link','ok','bad','accent') for g in base]+[('active-edge','page'),('link','plan'),('bad','plan'),('ok','plan')]
-        for name,p in(('light',light),('A',a),('B',b)):
+        for name,p in(('light',light),('dark',dark)):
             for pairs,need in((text,4.5),(graphic,3)):
                 for fg,bg in pairs:
                     with self.subTest(palette=name,fg=fg,bg=bg):self.assertGreaterEqual(ratio(p[fg],p[bg]),need,round(ratio(p[fg],p[bg]),2))
-        self.assertEqual((a['page'],a['surface'],a['title'],a['heading'],a['ink'],a['muted'],a['link']),('#0b0c0f','#1b1d21','#d6d6d8','#cdced1','#bbbdc2','#999da5','#86b7ed'))
-        self.assertEqual((b['page'],b['surface'],b['title'],b['heading'],b['ink'],b['muted'],b['link']),('#181818','#252525','#dedede','#d0d0d0','#c3c3c3','#a6a6a6','#8ebcf5'))
+        self.assertEqual(tuple(dark[k] for k in('page','surface','title','heading','ink','muted','link')),('#181818','#252525','#dedede','#d0d0d0','#c3c3c3','#a6a6a6','#8ebcf5'))
+    def test_p1_generated_project(self):
+        """The full project is the owner's VEXcode export, unchanged; the focused and filled views are derived from it."""
+        import hashlib, re
+        text=(sync.DOCS/'programming/topics/p1.md').read_text();views=text[text.index('data-widget="code-views"'):]
+        full,empty,filled=re.findall(r'```cpp[^\n]*\n(.*?)\n```',views,re.S)[:3]
+        self.assertEqual(hashlib.sha256(full.encode()).hexdigest(),'22db9a4c9671390df6faef104331001919a7b5f581be541566af4b8530ca0c9e')
+        self.assertTrue(full.endswith(empty));self.assertTrue(empty.startswith('int main() {'))
+        program='Motor1.spin(forward, 20, percent);\nwait(2, seconds);\nMotor1.stop();'
+        self.assertEqual(filled,empty.replace('code\n  \n','code\n'+''.join('  '+l+'\n' for l in program.split('\n'))))
+        first,last=map(int,re.search(r'hl_lines="(\d+)-(\d+)"',views).groups())
+        self.assertEqual('\n'.join(full.split('\n')[first-1:last]),empty)
+        self.assertGreaterEqual(text.count(program),2)
+        self.assertNotRegex(re.sub(r'<svg.*?</svg>','',text,flags=re.S),r'\b25\b')
     def test_p1_structure(self):
         import re
         text=(sync.DOCS/'programming/topics/p1.md').read_text()

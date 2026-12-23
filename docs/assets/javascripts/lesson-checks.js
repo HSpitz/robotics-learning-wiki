@@ -32,6 +32,28 @@
     return { nav, show };
   };
 
+  /* ---------- named steps plus the pager, for panels with a data-name (coding stages, code views) ---------- */
+  window.RLW.stepper = (root, panels, word, label, onShow) => {
+    const list = h('div', 'rlw-steps'); list.setAttribute('role', 'group'); list.setAttribute('aria-label', label);
+    const steps = panels.map((p, k) => { const b = h('button', 'rlw-btn', `${k + 1}. ${p.dataset.name}`); b.type = 'button'; b.addEventListener('click', () => pager.show(k)); list.append(b); return b; });
+    const pager = window.RLW.pager(panels, word, k => {
+      steps.forEach((b, i) => { if (i === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      if (onShow) onShow(k);
+    });
+    root.prepend(list); root.append(pager.nav); pager.show(0);
+  };
+
+  /* ---------- code views: the same program shown whole, focused and filled in. Without JavaScript they follow one another ---------- */
+  window.RLW.widgets['code-views'] = root => {
+    root.setAttribute('role', 'group'); root.setAttribute('aria-label', root.dataset.label); root.classList.add('is-ready');
+    root.querySelectorAll('details.rlw-view-code').forEach(d => {
+      const box = h('div', 'rlw-view-code'); d.querySelector('summary').remove(); box.append(...d.childNodes); d.replaceWith(box);
+      const code = box.querySelector('pre > code'); // the scrolling element
+      code.tabIndex = 0; code.setAttribute('role', 'region'); code.setAttribute('aria-label', 'Full generated project, scrollable');
+    });
+    window.RLW.stepper(root, [...root.querySelectorAll('.rlw-view')], 'View', 'Choose a view');
+  };
+
   /* ---------- question sets ---------- */
   function choices(q, name) {
     const list = q.querySelector('.rlw-q-options'); if (!list) return; // think-then-compare questions keep their <details>
