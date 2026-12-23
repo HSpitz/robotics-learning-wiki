@@ -1,6 +1,6 @@
 # Robotics Learning Wiki
 
-**Starter v0.2 — cloud-first development.** An independent, game-agnostic VEX V5 learning wiki for grades 6–8. The current C++ roadmap contains 64 topics and 15 recommended beginner steps. P1 First Robot Program is the first published lesson; the other article pages are outlines; other disciplines are placeholders.
+**Starter v0.2 — cloud-first development.** An independent, game-agnostic VEX V5 learning wiki for grades 6–8. The current C++ roadmap contains 64 topics, 8 of them on the recommended path to a first competition. P1 First Robot Program is the first published lesson; the other article pages are outlines; other disciplines are placeholders.
 
 Read [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md) for the project context and [project/STATUS.md](project/STATUS.md) for current progress.
 
@@ -85,8 +85,10 @@ python scripts/sync.py --check
 python -m unittest discover -s tests
 for f in docs/assets/javascripts/*.js; do node --check "$f"; done
 zensical build --clean
-python scripts/check_site.py site   # built-link, anchor and roadmap-preview check
+python scripts/check_site.py site --report-dir link-report   # check built links and write the link index
 ```
+
+To see which pages link to a page, open the link index: the `wiki-link-index` artifact on any GitHub Actions run, or `link-report/` after the command above. See [project/WORKFLOW.md](project/WORKFLOW.md), "Finding and fixing links".
 
 If needed, use `zensical serve` in the development environment for browser checks. Its loopback URL is not automatically available on the owner's computer. GitHub Actions independently builds `site/`. Zensical is pinned in `requirements.txt` to the release verified by the cloud build; upgrade deliberately (rebuild, run all checks, update the pin).
 

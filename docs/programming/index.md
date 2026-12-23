@@ -4,7 +4,7 @@ Learn C++ by making a real robot perform useful actions. You can start without p
 
 [Open the interactive roadmap](roadmap.md)
 
-The highlighted beginner path gets you to driver controls and a reliable basic autonomous. Every other skill is visible so you can explore as your robot and interests develop. Recommended prerequisites guide you; they never lock a page.
+The highlighted beginner path is the recommended route to a first competition: your own working driver program and a simple autonomous. It is a suggested order, not a requirement or a guarantee that a robot is ready. Every other skill is visible so you can explore as your robot and interests develop. Recommended prerequisites guide you; they never lock a page.
 
 - Start Programming
 - Robot Control

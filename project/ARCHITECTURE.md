@@ -6,7 +6,7 @@
 
 ## Canonical data and generator
 
-`docs/assets/data/roadmap.json` is the approved v2 prototype data extended with stable `page` paths and `status` fields. Each node has `id`, `name`, `description`, `group`, `level`, `prerequisites`, `topics`, `related`, `page`, `status`. `core` orders the 15 beginner steps. `sections` controls vertical optional group placement, with one or two nodes per row. Prerequisites are recommended, not access locks. Related links do not imply order. The reverse prerequisite relation generates possible next skills.
+`docs/assets/data/roadmap.json` is the approved v2 prototype data extended with stable `page` paths and `status` fields. Each node has `id`, `name`, `description`, `group`, `level`, `prerequisites`, `topics`, `related`, `page`, `status`. `core` orders the 8 recommended first-competition steps (D32). `sections` controls vertical optional group placement, with one or two nodes per row; a renamed section lists its old heading ID in `previous_anchors` so existing links still work. Prerequisites are recommended, not access locks. Related links do not imply order. The reverse prerequisite relation generates possible next skills.
 
 `python scripts/sync.py` validates unique IDs/paths, references, core order, exactly-one placement and acyclic prerequisites; generates `docs/programming/roadmap.md`, marked metadata on 64 article pages and marked nav in `zensical.toml`. `--check` validates without writing and fails on drift. Content below generated markers is preserved. No automated deletion. Edit roadmap data to change titles, lesson outlines, order and dependencies. When deleting or renaming a node, check old pages and links manually; preserve URLs when possible.
 
@@ -16,7 +16,26 @@ Every roadmap card has a stable `id="roadmap-<node id>"` (for example `#roadmap-
 
 ## Roadmap UI
 
-Roadmap is generated HTML embedded in Markdown with standard anchor links. Zensical rewrites raw-HTML `href`s like Markdown links (relative to the *source* file), so generated node links use source-relative paths such as `topics/p1.md`; the preview JSON (`data-rlw-preview`, deliberately not `data-preview`, which the theme styles with an icon) is not rewritten and holds output-relative URLs such as `../topics/p1/`. `scripts/check_site.py` verifies both against the built site. The local JS draws actual local forward prerequisite lines; the highlighted core line represents recommended sequence, not an additional requirement. Cross-section prerequisites are text links. No lines between independent sensors. On narrow displays optional groups stack and optional lines hide (links retain semantics). A native modal dialog shows topics, recommendations, next links, and Open article; `roadmap.js` builds it as a fixed top bar (label + Close, top right), an independently scrolling content region (focusable, labelled by the title) and a fixed bottom bar (Open article, bottom right), sized with `dvh`/safe-area limits so both actions stay visible on short phones; without JS each node directly links to its article. Navigation instant-loading is deliberately not enabled until the baseline works. Zensical default sidebar, search and TOC should be retained; verify rendering and paths in the cloud development environment/CI; owner reviews the published development preview.
+Roadmap is generated HTML embedded in Markdown with standard anchor links. Zensical rewrites raw-HTML `href`s like Markdown links (relative to the *source* file), so generated node links use source-relative paths such as `topics/p1.md`; the preview JSON (`data-rlw-preview`, deliberately not `data-preview`, which the theme styles with an icon) is not rewritten and holds output-relative URLs such as `../topics/p1/`. `scripts/check_site.py` verifies both against the built site (see "Link checks and backlink report"). The local JS draws actual local forward prerequisite lines; the highlighted core line represents recommended sequence, not an additional requirement. Cross-section prerequisites are text links. No lines between independent sensors. On narrow displays optional groups stack and optional lines hide (links retain semantics). A native modal dialog shows topics, recommendations, next links, and Open article; `roadmap.js` builds it as a fixed top bar (label + Close, top right), an independently scrolling content region (focusable, labelled by the title) and a fixed bottom bar (Open article, bottom right), sized with `dvh`/safe-area limits so both actions stay visible on short phones; without JS each node directly links to its article. Navigation instant-loading is deliberately not enabled until the baseline works. Zensical default sidebar, search and TOC should be retained; verify rendering and paths in the cloud development environment/CI; owner reviews the published development preview.
+
+## Link checks and backlink report
+
+`python scripts/check_site.py site` checks every `href`, `src` and roadmap preview URL in the built HTML, including anchors, percent-encoding and the site prefix. It uses only the standard library and never opens the network. It exits with 1 if anything is broken. Add `--report-dir <folder>` to also write a report, even when the check fails:
+
+| File | Contents |
+|---|---|
+| `SUMMARY.md` | counts, pages with no content backlinks, problems |
+| `backlinks.csv` | one row per destination, referring page and link: article links, roadmap cards, prerequisites and previews |
+| `site-links.csv` | menu, page contents, heading, code line and page setup links, grouped by destination because they repeat on every page |
+| `link-errors.csv` | every broken link with the page it is on |
+| `external-links.csv` | links to other sites, not opened |
+| `link-index.json` | all of the above for scripts |
+
+- **Destinations** are paths from the wiki's own root (`/programming/topics/p2/`), so a GitHub Pages build and a Cloudflare build list the same backlinks.
+- **`referring_source` and `source_lines`** point to the Markdown file and lines. Lines are found by matching links in the source, so they stay blank when there is no sure match. `built_html_line` in the error file is a line of the built HTML, not of the Markdown.
+- **`origin`** is `authored` for hand-written links and `generated` for links that `sync.py` makes from `roadmap.json`.
+- **Absolute links to this wiki** are checked against the local build. The known addresses are `site_url`, the two in `WIKI_BASES` (GitHub Pages and the Cloudflare production site), and any `--base-url` you add, such as a preview. They are fixed in the script because the Cloudflare build rewrites `site_url`. Other projects on the same `github.io` host count as external.
+- **CI** uploads the folder as the `wiki-link-index` artifact on pull requests and `main`, also when the link check fails. It is separate from the Pages artifact, and an upload problem does not stop publishing.
 
 ## Appearance
 

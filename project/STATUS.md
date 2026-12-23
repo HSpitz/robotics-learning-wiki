@@ -1,19 +1,30 @@
-# Status — 2026-12-23: P1 First Robot Program approved for publication; PR #8 ready, waiting for merge approval
+# Status — 2026-12-23: P1 published; shorter first-competition path and link index ready for review (issue #11)
 
 ## Current state and next action
 
-- Repository HSpitz/robotics-learning-wiki: baseline PR #1 merged into `main`; GitHub Actions publishing and Pages deployment succeeded then. PR #4 (mobile roadmap preview and search fixes, issue #3) is **merged**; Hunter reported the **real-phone** check done and issue #3 was closed on 2026-12-22. PR #6 (branch previews, issue #5) was **merged on 2026-12-22**; Hunter verified a branch preview earlier. This update does not assert the current state of the production GitHub Pages site or a browser check of it.
-- **P1 First Robot Program (issues #7, #9 and #10):** Hunter approved it for publication on 2026-12-23. `roadmap.json` status is `published`; no other roadmap metadata changed. It goes live only when PR #8 is merged, which needs Hunter's separate explicit approval. Merging closes the three issues.
-- Decisions recorded: D28 to D31.
-- **Next lesson: P2 Variables & Calculations.** Hunter and ChatGPT develop it and hand it off as a GitHub issue (template: LESSON_HANDOFF_TEMPLATE.md). Roadmap scope: variables, constants and assignment; `int`, `double` and `bool`; arithmetic and units; change a motor speed using a variable. P1 ends by promising a stored speed used in two places, so P2 can start there. A3 and M3 remain later pilots.
-- **After merge:** confirm the GitHub Pages deployment and open the live P1 page.
-- **Still worth checking by a person:** the page on a real phone and in Safari, and the optional hardware steps once with the single-motor setup.
+- **P1 First Robot Program is merged and published.** PR #8 was merged on 2026-12-23 with Hunter's approval (issues #7, #9 and #10 closed). The GitHub Pages deployment of that merge succeeded. The live page itself was not opened from the cloud environment.
+- **Issue #11 is implemented on a branch and waits for Hunter's review and merge approval.** It changes the roadmap and the link checks. It does not write any lesson.
+- Decisions recorded: D32 to D35.
+- **Next lesson: P2 Variables & Values.** Hunter and ChatGPT develop it and hand it off as a GitHub issue (template: LESSON_HANDOFF_TEMPLATE.md). Scope: what a variable is and naming it, `int`, assigning, changing and reusing a value, and simple arithmetic. It starts from P1's repeated motor speed and stays shorter than P1. A3 and M3 remain later pilots.
+- **Before R1, A1 and A3 are written:** a small browser VEXcode test project from Hunter, to confirm the motor group and movement helper setup (D34).
+- **Still worth checking by a person:** the roadmap and P1 on a real phone and in Safari, and P1's optional hardware steps once.
 
-## Final validation before merge (2026-12-23)
+## Roadmap revision and link index (issue #11)
+
+- **Roadmap:** the beginner path is P1, P2, R1, A1, A3, R2, R3, R4. The other 56 lessons each appear once as optional. New section "Programming foundations & reference" (P3 to P6); D1 joins the debugging section; A2 and A4 join "Improve autonomous" (renamed, old link kept). P2 and A1 have new titles. All 64 IDs and page addresses are unchanged, and P1 changed only in its link text to P2.
+- **Choices made within the handoff:** the debugging section moved up to second place so Debugging Basics stays easy to find; optional lessons are labelled "Optional path"; related links that repeated a "next" link were removed from the revised core lessons; two P6 topics were reworded so they do not suggest writing classes; "Custom turns using sensor feedback" moved from A3 to M2.
+- **Link index:** `check_site.py --report-dir` writes the backlink report, and CI uploads it as `wiki-link-index` (WORKFLOW.md, "Finding and fixing links"). Checks are also stricter: relative links that climb out of the site prefix, absolute links to this wiki, and an empty build folder now fail.
+- **Tests run locally (zensical 0.1.7, Python 3.13, Playwright Chromium, axe-core):** `sync.py` and `--check` (64 nodes, 8 beginner steps, 12 sections, no cycles); 29 unit tests, 13 of them for links and the report; `node --check`; clean builds for the `/robotics-learning-wiki/` prefix and a root address, each with 9851 local references and 0 problems and the same backlinks; `tests/browser/lesson.test.js` 199 of 199 checks on both builds, covering the new roadmap at 1280, 390 and 320 px, P1's widgets, both themes and axe scans. A link and an anchor broken on purpose in a copy of the site were both reported and failed the check.
+- **External links:** 8 different addresses. zensical.org and the 3 kb.vex.com articles opened. The 3 api.vex.com pages and codev5.vex.com are **inconclusive**: those sites answer automated requests with a browser check (HTTP 403), so a person should open them.
+- **GitHub and preview:** in PR #12, the build check passed and uploaded `wiki-link-index`. The deployed Cloudflare preview (commit `88a07ca`) passes the same 199 browser checks, and its roadmap page matches the local root build.
+- **Not verified:** real phones, Safari/Firefox, screen readers, any robot code or hardware, and the VEX API pages listed in RESEARCH.md.
+
+## P1 final validation before merge (2026-12-23) — historical
 
 - **Local (zensical 0.1.7, Playwright Chromium, axe-core):** `sync.py --check` (64 nodes, 15 beginner steps, no cycles); 15 unit tests; `node --check`; clean builds and `check_site.py` (9791 references, 0 problems) for the `/robotics-learning-wiki/` prefix and a root build; `tests/browser/lesson.test.js` 155 of 155 checks on both builds, including axe scans in both themes with no WCAG A/AA violations and a check that no draft notice remains on P1 or its roadmap preview. No conformance claim.
 - **GitHub and preview:** build check, Cloudflare build and a re-run of the same suite on the deployed preview are reported in PR #8.
 - **Not verified:** real phones, Safari/Firefox, screen readers, Windows high contrast, school network, the optional hardware steps, and whether the external VEX links open today (those hosts are blocked from the cloud environment).
+
 ## P1 final refinements (issue #10) — approved
 
 - **Implemented:** Light/Dark toggle with Graphite only; 20% canonical program; ten explorer speeds; first button keeps one width for Play, Pause and Replay; wheel keeps turning between steps with separate program time; full generated project, focused `main()` and filled `main()` in one viewer; device diagram arrow now runs from Devices to the code; new Compile text; revised review introduction, question 3 and API reference paragraph.

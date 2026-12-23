@@ -38,6 +38,7 @@ def validate(d):
     for s in sections:
         assert re.fullmatch(r'[a-z0-9-]+',s['id'])
         assert all(1<=len(row)<=2 for row in s['rows']), 'Use one or two nodes per row'
+        assert all(re.fullmatch(r'[a-z0-9-]+',a) for a in s.get('previous_anchors',[])), s['id']  # heading anchors kept after a rename
     seen=set(); active=set()
     def visit(i):
         assert i not in active, ('Cycle',i)
@@ -72,9 +73,9 @@ def outline_header(n,by,core,nodes):
     def itemlinks(ids):return ' · '.join(mdlink(by[i]) for i in ids) if ids else 'None — start here.'
     info=f'# {title(n)}\n\n{n["description"].capitalize()}.\n\n'
     info+='> **Under development:** This page currently contains the planned learning topics, not a completed lesson.\n\n'
-    info+=f'**Level:** {n["level"]}'+(' · Recommended beginner path' if id in core else '')+'\n\n'
+    info+=f'**Level:** {n["level"]}'+(' · Recommended beginner path' if id in core else ' · Optional path')+'\n\n'
     info+='## Planned topics\n\n'+''.join('- '+t+'\n' for t in n['topics'])+'\n'
-    info+='## Before you start\n\n'+itemlinks(n['prerequisites'])+'\n\n'
+    info+='## Before you start\n\n'+('Recommended first: ' if n['prerequisites'] else '')+itemlinks(n['prerequisites'])+'\n\n'
     if id in core and core.index(id)+1<len(core):info+='**Next on the beginner path:** '+mdlink(by[core[core.index(id)+1]])+'\n\n'
     ni=[m['id'] for m in nodes if id in m['prerequisites']]
     info+='## Continue learning\n\n'+(itemlinks(ni) if ni else 'Explore another related topic.')+'\n\n'
@@ -100,7 +101,7 @@ def main():
         write(p,set_front(replace_block(old,START,END,info),lesson))
     def link(id):return f'<a href="{esc(src_href(by[id]))}" data-node="{id}">{esc(by[id]["name"])}</a>'
     def card(id, step=None):
-        n=by[id]; req=n['prerequisites']; label=' · '.join([n['level'],f'Beginner step {step}' if step else 'Optional path'])
+        n=by[id]; req=n['prerequisites']; label=f'Recommended step {step} of {len(core)}' if step else n['level']+' · Optional path'
         preview={'title':title(n),'description':n['description'],'label':label,'topics':n['topics'],'status':n['status'],'url':url(n),'prerequisites':[{'name':by[x]['name'],'url':url(by[x])} for x in req],'related':[{'name':by[x]['name'],'url':url(by[x])} for x in n['related']], 'next':[{'name':by[x]['name'],'url':url(by[x])} for x in next_ids(id)]}
         payload=esc(json.dumps(preview,ensure_ascii=False,separators=(',',':')))
         markup=f'<div class="rlw-node{" rlw-core" if step else ""}" id="{anchor(n)}" data-id="{id}" data-prereqs="{esc(" ".join(req))}"><a class="rlw-node-link" href="{esc(src_href(n))}" data-rlw-preview="{payload}">'
@@ -112,8 +113,10 @@ def main():
         chunks=['<div class="rlw-graph'+(' rlw-beginner' if beginner else '')+'" data-graph="'+('core' if beginner else 'branch')+'">','<svg class="rlw-edges" aria-hidden="true"></svg>']
         for i,row in enumerate(rows):chunks.append('<div class="rlw-row'+(' rlw-single' if len(row)==1 else '')+'">'+''.join(card(id,i+1 if beginner else None) for id in row)+'</div>')
         chunks.append('</div>');return '\n'.join(chunks)
-    roadmap=['# VEX V5 C++ Roadmap','Learn to program a competition robot, from your first line of C++ to advanced motion control.','> **Development preview:** All topics are visible; most articles are outlines. Nothing is locked.','**Start here:** follow the recommended beginner sequence. Explore any other skills when you need them.','<div class="rlw-legend"><span class="rlw-key rlw-key-core"></span> Beginner path <span class="rlw-key"></span> Optional skill · Lines show local recommended progression; linked prerequisites connect other sections.</div>','## Beginner path',graph([[i] for i in core],True),'## Explore other skills','These sections group related capabilities. Only the connecting lines and recommended prerequisites indicate learning relationships. Independent skills can be learned in any order.']
-    for s in d['sections']:roadmap.extend(['### '+s['title'],s['description'],graph(s['rows'])])
+    roadmap=['# VEX V5 C++ Roadmap','Learn to program a competition robot, from your first line of C++ to advanced motion control.','> **Development preview:** All topics are visible; most articles are outlines. Nothing is locked.','**Start here:** follow the beginner path below. Explore any other skill when you need it.','<div class="rlw-legend"><span class="rlw-key rlw-key-core"></span> Beginner path <span class="rlw-key"></span> Optional skill · Lines show local recommended progression; linked prerequisites connect other sections.</div>','## Beginner path','This is the recommended route to a first competition: a driver program you wrote yourself and a simple autonomous. The order is a suggestion, not a set of requirements, and finishing it does not guarantee that a robot is ready to compete. Each lesson introduces the programming ideas it needs.','**No Inertial Sensor?** You can still read that lesson, use timed or distance-based movement instead, and continue.',graph([[i] for i in core],True),'## Explore other skills','These sections group related capabilities. Only the connecting lines and recommended prerequisites indicate learning relationships. Independent skills can be learned in any order.']
+    for s in d['sections']:
+        roadmap.extend(f'<span class="rlw-anchor" id="{a}"></span>' for a in s.get('previous_anchors',[]))  # links to a renamed heading keep working
+        roadmap.extend(['### '+s['title'],s['description'],graph(s['rows'])])
     roadmap.append('<dialog id="rlw-preview" class="rlw-dialog" aria-labelledby="rlw-preview-title"><div id="rlw-preview-body"></div></dialog>')
     write(DOCS/'programming/roadmap.md','\n\n'.join(roadmap)+'\n')
     # Explicit nav generated from same data, no third-party TOML dependency.

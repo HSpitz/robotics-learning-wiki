@@ -33,8 +33,18 @@ Use **one** ongoing management/setup chat for project-wide questions when conven
 
 Read the relevant latest repository files at the start of substantial work: PROJECT_HANDOFF.md, STATUS.md, DECISIONS.md, CONTENT_GUIDE.md, canonical roadmap JSON and relevant lesson(s), plus WORKFLOW/ARCHITECTURE/RESEARCH as needed. Check outstanding PRs/issues when relevant. Uploaded reference files and old chats are historical/fallback snapshots; identify staleness if GitHub is unavailable. No need to duplicate the codebase or continuously upload new copies. Keep separate historical research reports when useful. No need to monitor exact token counts.
 
+## Finding and fixing links
+
+Every build checks all links. It also writes a link index that shows which pages link to each page, heading and image.
+
+- **Hunter:** open the pull request's **Checks** tab (or **Actions** and the latest run), choose **Build and publish wiki**, and download `wiki-link-index` under **Artifacts**. Start with `SUMMARY.md`. The CSV files open in any spreadsheet. GitHub deletes old artifacts after a while; any new run makes a fresh one.
+- **Claude and other agents:** build, then run `python scripts/check_site.py site --report-dir link-report`. To find what links to P2: `grep '^/programming/topics/p2/' link-report/backlinks.csv`. The folder is ignored by Git; do not commit it.
+- **Renaming a lesson:** change only the title in `roadmap.json`, run `sync.py`, then fix the hand-written link text that the index marks `authored`. Rows marked `generated` update themselves. Keep the page path and heading IDs.
+- **If a URL must move:** list its backlinks first, update them and `roadmap.json` once, keep the old address working with a small page that points to the new one, and test both.
+- **Links to other sites:** builds only list them. Now and then, or before publishing a lesson, run `python scripts/audit_external_links.py link-report/external-links.csv` from a machine that can reach those sites. "Inconclusive" means blocked, limited or timed out, not broken; open those links in a browser.
+
 ## Assessment and first pilots
 
 Formal coach verification, mastery projects and printed Skill Passport remain separate deliverables. Self-directed mini-activities and learning checks can live in lessons. No logins, student-specific tracking or student records on this public site.
 
-P1 is approved (D31) and P2 Variables & Calculations is the next lesson; A3 and M3 remain later pilots. Review each actual page and visual interactions before standardizing the format. Changes to roadmap and prerequisites are expected as lesson development reveals better organization; obtain approval before implementation.
+P1 is published (D31) and P2 Variables & Values is the next lesson; A3 and M3 remain later pilots. Review each actual page and visual interactions before standardizing the format. Changes to roadmap and prerequisites are expected as lesson development reveals better organization; obtain approval before implementation.

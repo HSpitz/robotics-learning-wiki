@@ -16,6 +16,20 @@ class ProjectTests(unittest.TestCase):
     def test_graph(self):
         self.assertEqual(len(self.by),len(self.data['nodes']));self.assertTrue(self.data['core'])
         for n in self.data['nodes']:self.assertTrue((sync.DOCS/n['page']).is_file())
+    def test_first_competition_route(self):
+        # Approved in issue #11: eight recommended lessons; every other node stays available exactly once as an optional skill.
+        core=self.data['core'];self.assertEqual(core,['P1','P2','R1','A1','A3','R2','R3','R4'])
+        placed=[i for s in self.data['sections'] for row in s['rows'] for i in row]
+        self.assertEqual((len(self.by),len(placed),len(set(placed))),(64,56,56));self.assertFalse(set(core)&set(placed))
+        want={'P1':[],'P2':['P1'],'R1':['P1','P2'],'A1':['R1'],'A3':['A1','R1'],'R2':['R1'],'R3':['R1','R2'],'R4':['A1','R2','R3'],'P5':['P1','P2'],'D2':['D1','R1'],'D3':['D1','P2'],'T1':['P5']}
+        self.assertEqual({i:self.by[i]['prerequisites'] for i in want},want)
+        rows={s['id']:s['rows'] for s in self.data['sections']}
+        self.assertEqual(rows['foundations'],[['P3','P5'],['P4','P6']]);self.assertEqual(rows['auton'],[['A2'],['A4'],['A5','A6'],['A7']]);self.assertEqual(rows['debug'],[['D1'],['D2','D3']])
+        self.assertEqual([i for i in self.by if self.by[i]['status']!='outline'],['P1'])
+        text=(sync.DOCS/'programming/roadmap.md').read_text()
+        self.assertEqual(text.count('Recommended step '),8);self.assertEqual(text.count('Optional path'),56);self.assertIn('id="autonomous-extensions"',text)
+        for i,n in self.by.items():
+            if n['status']=='outline':self.assertIn('Recommended beginner path' if i in core else 'Optional path',(sync.DOCS/n['page']).read_text(),i)
     def test_roadmap_links(self):
         p=Links();p.feed((sync.DOCS/'programming/roadmap.md').read_text())
         self.assertCountEqual(p.nodes,self.by.keys());self.assertEqual(len(p.previews),len(self.by))
