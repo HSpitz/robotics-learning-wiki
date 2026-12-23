@@ -24,7 +24,16 @@ jobs:
         run: for f in docs/assets/javascripts/*.js; do node --check "$f"; done
       - run: zensical build --clean
       - name: Check built links (site_url prefix, anchors, roadmap previews)
-        run: python scripts/check_site.py site
+        id: links
+        run: python scripts/check_site.py site --report-dir link-report
+      # Separate from the Pages artifact. Also uploaded when the check fails; an upload problem never blocks publishing.
+      - name: Upload the link index
+        if: ${{ !cancelled() && steps.links.outcome != 'skipped' }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: wiki-link-index
+          path: link-report
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
         with:

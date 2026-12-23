@@ -2,17 +2,26 @@
 
 ChatGPT authors and designs educational content; Hunter approves it. Claude Code implements the approved handoff (see LESSON_HANDOFF_TEMPLATE.md) and flags suspected educational inaccuracies instead of silently changing substance. Keep teaching choices and verified sources with each approved lesson.
 
-Do not finalize one rigid lesson template until we can review actual pilot pages in the website. Keep explanations short, approachable and accurate. Use technical vocabulary with clear concrete meanings. Teach a small concept in the context of useful robot behavior; never assume experience in another programming language. Avoid references to Blocks in this C++ track.
+Do not finalize one rigid lesson template until we can review actual pilot pages in the website. Keep explanations short, approachable and accurate. Link to other pages with relative links, so they work on every host. Use technical vocabulary with clear concrete meanings. Teach a small concept in the context of useful robot behavior; never assume experience in another programming language. Avoid references to Blocks in this C++ track.
 
 Possible teaching sequence: robot problem → predict behavior → explain the relevant concept → small working example → explain important lines → modify or create something → test and troubleshoot → check understanding → links. Not every page needs each component. Use diagrams/interactive widgets when they help, not decoration. Keep examples original, small, safe and game-agnostic. Don't publish ready-to-copy competition programs. Students can use abstractions before understanding internals, then revisit internals as needed.
 
-Core priorities: safe testing, meaningful names, motor control, decisions/loops/functions, reading generated code and constructors, driver and mechanism control, competition lifecycle, measured distance, early inertial sensor turns, reliable autonomous. PID is not a prerequisite for first autonomous. Before third-party motion libraries, implement own PID and learn tuning; custom odometry implementation is not required before library-assisted odometry. Teach geometry and math just-in-time; references available separately. Advanced topics remain visible but optional.
+Core priorities (D32): safe testing, meaningful names, motor and motor group control, a simple autonomous with timed and measured movement, early inertial sensor turns, driver and mechanism control, and the competition lifecycle. Teach loops, decisions and `bool` inside the core lesson that first needs them, only as deep as that lesson needs (D33). Functions, constructors, project structure, encoder math and more reliable routines are optional depth. PID is not a prerequisite for first autonomous. Before third-party motion libraries, implement own PID and learn tuning; custom odometry implementation is not required before library-assisted odometry. Teach geometry and math just-in-time; references available separately. Advanced topics remain visible but optional.
 
 Keep self-directed activities and troubleshooting inside lessons, but formal coach verification, projects for stamps, competency stickers and physical Skill Passport separate. No student data, online assessment gates or account requirements. Notebook prompts must not write student notebook entries for them.
 
 When making factual claims, confirm official device APIs against the current VEX docs and the student's actual generated VEXcode version. Verify GRSF rules and clearly label hardware or software compatibility limits. Explain real versus simulated behavior. Use educational examples with clear permissions/credit and record reliable sources.
 
-P1 First Robot Program is the first approved lesson (D31). P2 Variables & Calculations is next; A3 Inertial Sensor and M3 PID Control remain later pilots. Review the student experience before imposing a fixed format.
+P1 First Robot Program is the first approved lesson (D31). P2 Variables & Values is next; A3 Inertial Sensor and M3 PID Control remain later pilots. Review the student experience before imposing a fixed format.
+
+Planned scopes for the core lessons (provisional until each handoff is approved; topics are in `roadmap.json`):
+
+- **P2** is shorter than P1 and starts from P1's repeated motor speed. No type survey, required constants, `bool`, conversions or integer division.
+- **R1, A1, A3** use one set of motor groups plus a VEX movement helper (D34). Use a simple configured example with real robot measurements, and leave derivations to A2. Check the exact setup in browser VEXcode before writing it.
+- **A3** works without hardware. Say clearly which steps are optional hardware checks, and always offer timed or distance-based movement to students without the sensor.
+- **R2 and R3** teach controls students write themselves. Curves, deadbands and slew rate stay in R5 and R6; toggles, combined conditions and macros stay in P3, U3, U5 and U6.
+- **R4** starts from the real browser VEXcode competition template. No ready-to-copy match program. Check current GRSF rules when writing it.
+- **Optional lessons** should not repeat what a core lesson already explains. Link to it instead.
 
 Approved P1 practices (D28 to D31). Reuse them where they fit the topic; they are not a required template:
 

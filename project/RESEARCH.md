@@ -6,7 +6,7 @@ Previous reports in ChatGPT Library (not full copies in this starter):
 - **Research Report: Architecture for an Original VEX V5 C++ Programming Skill Roadmap** (2026-12-10): VEX ecosystem, practice robot options, staged learning, control theory, libraries, testing and rules.
 - **Deep Research Review: Simplifying the VEX V5 C++ Programming Roadmap** (2026-12-14): consolidation of early units, early inertial/encoder movements, VEXcode as default, integrated debugging, optional advanced branches.
 
-Key adopted conclusions: practical C++ learning instead of an isolated CS course; low-friction VEXcode first; beginner route embedded inside specialization; early useful built-in distance and inertial turns; reliability/testing from the beginning; learn advanced topics as relevant; existing curricula for inspiration only. User overrides: all nodes remain visible, individual relevant sensor nodes, early generated-code literacy, own PID implementation before motion libraries, formal mastery handout separate, Zensical rather than MkDocs.
+Key adopted conclusions: practical C++ learning instead of an isolated CS course; low-friction VEXcode first; beginner route embedded inside specialization; early useful built-in distance and inertial turns; reliability/testing from the beginning; learn advanced topics as relevant; existing curricula for inspiration only. User overrides: all nodes remain visible, individual relevant sensor nodes, early generated-code literacy (now recognition first, with depth optional: D32, D33), own PID implementation before motion libraries, formal mastery handout separate, Zensical rather than MkDocs.
 
 Technical primary source starting points (verify exact current versions before authoring):
 - VEX V5 C++ API: https://api.vex.com/v5/home/cpp/
@@ -39,3 +39,13 @@ Reopen/export the original reports from the Library for detailed claims and cita
 
 - Source: the owner's file `VEXcode Project C++ with one motor from devices menu configured.v5cpp`, Web VEXcode V5 app 4.68.1, SDK 20240802.15.00.00, Motor1 on Smart Port 1, `ratio18_1`, not reversed. Only its program text is published, and the lesson calls it one real example, not what every version produces. A unit test keeps the source text identical to issue #10. The Markdown renderer drops the spaces on two otherwise blank lines.
 - `spin` accepts 0 to 100 percent, does not wait, and the motor keeps following it until another movement or stop command: VEX motor reference above. API landing page linked for students: https://api.vex.com/v5/home/cpp/
+
+## Motor groups and VEX movement helpers (issue #11, D34)
+
+Reviewed by ChatGPT for the approved handoff. The pages could not be opened from the cloud environment on 2026-12-23 (those hosts are blocked), and nothing has been compiled or run on a robot. Check them again when R1, A1, A3 and R2 are written.
+
+- `drivetrain`, built from motor groups, with built-in movements: https://api.vex.com/v5/home/cpp/Drivetrain/index.html
+- `smartdrive`, which extends `drivetrain` with inertial turns; robot measurements, gearing and the generated calibration helper: https://api.vex.com/v5/home/cpp/Drivetrain/smartdrive.html
+- Motors and motor groups: https://api.vex.com/v5/home/cpp/Motors_and_MotorControllers/motor_and_motor_group.html
+- Controller: https://api.vex.com/v5/home/cpp/Controller/index.html ; custom controller code: https://kb.vex.com/hc/en-us/articles/17776059505684-Custom-Controller-Code-in-VEXcode-V5
+- **To verify in browser VEXcode with a small test project from Hunter:** names and visibility of generated group and drivetrain objects, whether a student-owned `smartdrive` can use the configured groups, motor directions, when calibration finishes, and behavior inside the competition callbacks.

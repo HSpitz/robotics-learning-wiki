@@ -10,7 +10,7 @@ The authoritative repository is HSpitz/robotics-learning-wiki (default branch ma
 
 Grades 6–8, competitive VEX V5 under GRSF rules. Programming specialization is C++ only, starting from no coding experience after shared V5 hardware and basic VEXcode operation. Keep content game-agnostic, original, practical and student-owned; avoid turnkey competition code. Explain why, not just how; emphasize useful early robot behavior, independent experimentation, debugging, repeatability and gradually advanced capabilities. Define terms clearly and integrate mathematics when relevant. Verify current official VEX APIs, hardware/software assumptions and applicable GRSF rules.
 
-All roadmap nodes remain visible and accessible. Beginner path and prerequisites are recommendations, not restrictions. Teach useful motor and inertial movement and generated-code/object literacy early. Teach student-created PID controllers before third-party motion libraries. Keep coach verification, formal mastery requirements and physical Skill Passport separate from the student-facing site.
+All roadmap nodes remain visible and accessible. Beginner path and prerequisites are recommendations, not restrictions. The recommended path is a short route to a first competition (D32). Teach useful motor and inertial movement early, with a sensor-free option, and teach programming ideas in the lesson that needs them; object and project-structure depth is optional (D33, D34). Teach student-created PID controllers before third-party motion libraries. Keep coach verification, formal mastery requirements and physical Skill Passport separate from the student-facing site.
 
 ## Lesson development
 

@@ -66,6 +66,31 @@ const ok = (cond, msg) => { if (cond) passes++; else { fails++; console.log('FAI
     ok(!p.errors.length, 'console: ' + p.errors); await p.context().close();
   });
 
+  await section('roadmap route', async () => {
+    const core = ['p1', 'p2', 'r1', 'a1', 'a3', 'r2', 'r3', 'r4'];
+    const moved = { foundations: ['P3', 'P5', 'P4', 'P6'], debug: ['D1', 'D2', 'D3'], auton: ['A2', 'A4', 'A5', 'A6', 'A7'] };
+    const headings = { foundations: 'programming-foundations-reference', debug: 'troubleshooting-diagnostics', auton: 'improve-autonomous' };
+    for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 640 }]) {
+      const p = await open({ viewport }, ROADMAP), at = ` at ${viewport.width}`;
+      const ids = await p.locator('.rlw-node').evaluateAll(n => n.map(e => e.id)); ok(ids.length === 64 && new Set(ids).size === 64, '64 cards' + at);
+      ok((await p.locator('.rlw-beginner .rlw-node').evaluateAll(n => n.map(e => e.id.slice(8)))).join() === core.join(), 'beginner path order' + at);
+      ok((await p.locator('.rlw-step').allInnerTexts()).join() === '01,02,03,04,05,06,07,08', 'step numbers' + at);
+      ok(await p.locator('.rlw-beginner .rlw-edges path').count() === 7, 'beginner lines' + at);
+      for (const [name, nodes] of Object.entries(moved)) ok((await p.locator(`#${headings[name]} ~ .rlw-graph`).first().locator('.rlw-node').evaluateAll(n => n.map(e => e.dataset.id))).join() === nodes.join(), name + ' section' + at);
+      ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scrolling' + at);
+      for (const [id, label, title] of [['p2', 'Recommended step 2 of 8', 'Variables & Values'], ['a1', 'Recommended step 4 of 8', 'First Autonomous'], ['a3', 'Recommended step 5 of 8', 'Inertial Sensor'], ['p3', 'Optional path', 'Conditionals'], ['d1', 'Optional path', 'Debugging Basics']]) {
+        await p.locator(`#roadmap-${id} .rlw-node-link`).click(); const d = p.locator('dialog[open]');
+        ok((await d.locator('.rlw-pv-label').innerText()).includes(label) && (await d.locator('h2').innerText()).startsWith(title), `${id} preview` + at);
+        await d.getByRole('button', { name: 'Close' }).click();
+      }
+      ok(!p.errors.length, 'console: ' + p.errors); await p.context().close();
+    }
+    const p = await open({}, ROADMAP + '#autonomous-extensions'); await p.waitForTimeout(300);
+    const y = await p.locator('#improve-autonomous').evaluate(e => e.getBoundingClientRect().top); ok(y > 0 && y < 500, `renamed heading keeps its old link (${y})`);
+    await p.goto(P1); await p.getByRole('link', { name: 'Variables & Values' }).last().click(); await p.waitForURL(/topics\/p2\/$/);
+    ok(/^Variables & Values/.test(await p.locator('.md-content h1').innerText()), 'P1 leads to P2'); await p.context().close();
+  });
+
   await section('explorer', async () => {
     const p = await open(); const ex = p.locator('.rlw-explorer'); await ex.scrollIntoViewIfNeeded();
     const d = async k => ex.getAttribute('data-' + k); const angle = async () => parseFloat(await d('angle'));
