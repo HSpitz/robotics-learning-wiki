@@ -16,7 +16,7 @@ P1 First Robot Program is the first approved lesson (D31). P2 Variables & Values
 
 Planned scopes for the core lessons (provisional until each handoff is approved; topics are in `roadmap.json`):
 
-- **P2** is shorter than P1 and starts from P1's repeated motor speed. No type survey, required constants, `bool`, conversions or integer division.
+- **P2** is shorter than P1 and starts from P1's repeated motor speed. No type survey, required constants, `bool`, conversions or integer division. Follow D36. Use the pause between changing a variable and sending another command to ask what the motor is doing. Keep command references and optional hints beside practice. Aim for 15–25 minutes before optional hardware, pending student testing.
 - **R1, A1, A3** use one set of motor groups plus a VEX movement helper (D34). Use a simple configured example with real robot measurements, and leave derivations to A2. Check the exact setup in browser VEXcode before writing it.
 - **A3** works without hardware. Say clearly which steps are optional hardware checks, and always offer timed or distance-based movement to students without the sensor.
 - **R2 and R3** teach controls students write themselves. Curves, deadbands and slew rate stay in R5 and R6; toggles, combined conditions and macros stay in P3, U3, U5 and U6.

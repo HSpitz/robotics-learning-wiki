@@ -27,7 +27,7 @@ The canonical roadmap data is `docs/assets/data/roadmap.json`. It includes 64 un
 
 All nodes are visible, prerequisites are recommendations, and P1 First Robot Program is the first published lesson; the other articles contain outlines. Programming is first; other areas are placeholders. Separate printed mastery requirements and physical Skill Passport remain outside the website.
 
-**Immediate goal:** P1 First Robot Program is merged (PR #8, 2026-12-23) and its GitHub Pages deployment succeeded. The shorter first-competition path and the link index (issue #11, D32 to D35) take effect when Hunter merges their pull request. **Next lesson: P2 Variables & Values**, developed in ChatGPT and handed off as a GitHub issue. A3 (Inertial Sensor) and M3 (PID Control) remain later pilots for sensor and control lessons. P1 is a reference for P2, not a fixed lesson format.
+**Immediate goal:** P1 First Robot Program is merged (PR #8, 2026-12-23) and its GitHub Pages deployment succeeded. PR #12 merged the shorter path and link index (issue #11, D32 to D35). The revised path is live. **Next lesson: P2 Variables & Values**, design approved (D36), student text pending review before any implementation handoff. A3 (Inertial Sensor) and M3 (PID Control) remain later pilots for sensor and control lessons. P1 is a reference for P2, not a fixed lesson format.
 
 ## Verification and context
 
