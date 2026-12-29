@@ -44,6 +44,7 @@ Accepted decisions are changeable through review. Current choices override the h
 | D37 | Motors before variables (Hunter, 2026-12-28) | Approved order P1 → R1 → P2 → A1 → A3 → R2 → R3 → R4 supersedes D31/D32 ordering and D36's starting context. Keep IDs, URLs and unrestricted access. Develop R1 next. P2 is paused. Preserve D34's single set of groups, built-in autonomous helpers and sensor-free option. |
 | D38 | Autonomous ramps and steering sensitivity | P2 introduces a fixed sequence of speed increases. R6 teaches autonomous acceleration and deceleration limits. R5 teaches driver sensitivity curves, deadbands and precision. Introduce math as needed, with optional help and references. |
 | D39 | Practice design | Reuse a limited teaching simulator across embedded demonstrations and a selectable practice workspace. See CONTENT_GUIDE for the approved direction. DriveLab.html is an unapproved standalone experiment. No widget or lesson implementation is authorized by these decisions. |
+| D40 | Reinforce earlier learning across lessons | Revisit earlier terminology with concise contextual reminders and accessible hover, focus and tap definitions. Use meaningful example names and distinguish conventions from language rules. See CONTENT_GUIDE for R1 scope. |
 
 ## Open decisions
 
