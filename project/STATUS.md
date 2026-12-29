@@ -4,10 +4,19 @@
 
 - **P1 First Robot Program is merged and published.** PR #8 was merged on 2026-12-23 with Hunter's approval (issues #7, #9 and #10 closed). The GitHub Pages deployment of that merge succeeded. ChatGPT opened the published lesson and stepped through the explorer.
 - **PR #12 merged and closed #11.** The revised roadmap and P1 link are live. The link checker and report workflow are on main. ChatGPT independently reran the 13 link tests successfully. The post-merge artifact was not independently inspected.
-- D37–D39 approved, site changes pending. P1 → R1 → P2 → A1 → A3 → R2 → R3 → R4 supersedes the historical order below. Verify merge and deployment separately.
+- **Issue #15 (D37, D38) is implemented in PR #16.** Hunter approved the merge on 2026-12-28. The GitHub Pages deployment runs after the merge; check it separately. P1 → R1 → P2 → A1 → A3 → R2 → R3 → R4 supersedes the historical order below.
 - **Next lesson: R1 Motors & Drivetrains.** Discuss scope and verify D34 in browser VEXcode before drafting. P2 is paused. Resume later from CONTENT_GUIDE and the private DriveLab.html prototype. Its JS exercise checks ran, but visual browser and hardware review remain outstanding. No R1/P2 lesson or prototype implementation approved.
 - **Before R1, A1 and A3 are written:** a small browser VEXcode test project from Hunter, to confirm the motor group and movement helper setup (D34).
 - **Still worth checking by a person:** the roadmap and P1 on a real phone and in Safari, and P1's optional hardware steps once.
+
+## Motors before variables (issue #15) — merge approved by Hunter 2026-12-28
+
+- **Implemented:** beginner path P1, R1, P2, A1, A3, R2, R3, R4; approved topics and prerequisites for R1, P2, A1, R5 and R6; P1's "What's next?" now leads to R1. All 64 IDs, page addresses, titles and statuses are unchanged. No lesson, simulator or prototype was added.
+- **Editorial choices, included in the approved merge:** A1 recommends R1 and P2; R6 Slew Rate recommends A1 and P4 and sits beside A2 in the first "Improve autonomous" row, with no connecting line.
+- **Removed on Hunter's request after review:** R2 Controller & Driving no longer lists R6 as related.
+- **Left as they were:** R6 stays in the sidebar's Robot Control group although its roadmap card is now under autonomous. R5 has no next or related lesson, so its page says "Explore another related topic."
+- **Tests run locally (zensical 0.1.7, Python 3.13, Playwright Chromium, axe-core 4.14.1):** `sync.py --check` (64 nodes, 8 beginner steps, 12 sections, no cycles); 29 unit tests; `node --check`; clean builds for the `/robotics-learning-wiki/` prefix and a root address, each with 9848 local references and 0 problems and the same backlinks (P1 20, R1 19, P2 36, A1 19, R6 8 rows); `tests/browser/lesson.test.js` 212 of 212 checks on both builds, covering the route at 1280, 390 and 320 px, the lines around Slew Rate, P1's widgets, both themes and axe scans. Sidebar, search and page outlines were also checked in Chromium.
+- **Not verified:** real phones, Safari/Firefox, screen readers, any robot code or hardware. GitHub and preview results are reported in the PR.
 
 ## Historical baseline — roadmap revision and link index (issue #11)
 
@@ -115,7 +124,7 @@
 
 - Confirm the owner has opened the deployed Pages URL and reviewed sidebar, search, roadmap preview, mobile, dark mode and calculator. School access can be checked before student use.
 - Address prototype differences only if desired; not a separate gate for educational pilot discussion.
-- Continue lessons with P2 using the streamlined workflow; refine the guide as real pages are reviewed.
+- Continue lessons with R1 (P2 is paused) using the streamlined workflow; refine the guide as real pages are reviewed.
 
 ## Working style
 

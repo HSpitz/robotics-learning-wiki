@@ -47,4 +47,4 @@ Every build checks all links. It also writes a link index that shows which pages
 
 Formal coach verification, mastery projects and printed Skill Passport remain separate deliverables. Self-directed mini-activities and learning checks can live in lessons. No logins, student-specific tracking or student records on this public site.
 
-P1 is published (D31) and P2 Variables & Values is the next lesson; A3 and M3 remain later pilots. Review each actual page and visual interactions before standardizing the format. Changes to roadmap and prerequisites are expected as lesson development reveals better organization; obtain approval before implementation.
+P1 is published (D31) and R1 Motors & Drivetrains is the next lesson (D37). P2 Variables & Values is paused and follows R1. A3 and M3 remain later pilots. Review each actual page and visual interactions before standardizing the format. Changes to roadmap and prerequisites are expected as lesson development reveals better organization; obtain approval before implementation.
