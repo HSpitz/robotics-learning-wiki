@@ -1,12 +1,12 @@
-# Status — 2026-12-28: R1 next, P2 paused
+# Status — 2026-12-29: R1 planning, P2 paused
 
 ## Current state and next action
 
 - **P1 First Robot Program is merged and published.** PR #8 was merged on 2026-12-23 with Hunter's approval (issues #7, #9 and #10 closed). The GitHub Pages deployment of that merge succeeded. ChatGPT opened the published lesson and stepped through the explorer.
 - **PR #12 merged and closed #11.** The revised roadmap and P1 link are live. The link checker and report workflow are on main. ChatGPT independently reran the 13 link tests successfully. The post-merge artifact was not independently inspected.
-- **Issue #15 (D37, D38) is implemented in PR #16.** Hunter approved the merge on 2026-12-28. The GitHub Pages deployment runs after the merge; check it separately. P1 → R1 → P2 → A1 → A3 → R2 → R3 → R4 supersedes the historical order below.
+- **Issue #15 (D37, D38) closed with merged PR #16.** Hunter approved the merge on 2026-12-28. The GitHub Pages deployment runs after the merge; check it separately. P1 → R1 → P2 → A1 → A3 → R2 → R3 → R4 supersedes the historical order below.
 - **Next lesson: R1 Motors & Drivetrains.** Discuss scope and verify D34 in browser VEXcode before drafting. P2 is paused. Resume later from CONTENT_GUIDE and the private DriveLab.html prototype. Its JS exercise checks ran, but visual browser and hardware review remain outstanding. No R1/P2 lesson or prototype implementation approved.
-- **Before R1, A1 and A3 are written:** a small browser VEXcode test project from Hunter, to confirm the motor group and movement helper setup (D34).
+- **D34 evidence.** Browser VEXcode (https://codev5.vex.com/) exports inspected. Motor Group generated LeftDrive and RightDrive (choose the first port before naming). Four-motor Drivetrain generated LeftDriveSmart and RightDriveSmart and passed both to drivetrain. Neither export tests student commands. Hunter prefers manual groups for six motors. Confirm whether individual motors use Devices or C++. Compile three motors per side with direct commands and a shared helper. Sensor setup and physical calibration remain unverified. Resolve main() context, turn scope and wheel math placement before drafting. See D40 and CONTENT_GUIDE.
 - **Still worth checking by a person:** the roadmap and P1 on a real phone and in Safari, and P1's optional hardware steps once.
 
 ## Motors before variables (issue #15) — merge approved by Hunter 2026-12-28
