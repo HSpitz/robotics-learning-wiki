@@ -1,12 +1,12 @@
-# Status — 2026-12-28: R1 next, P2 paused
+# Status — 2026-12-29: R1 planning, P2 paused
 
 ## Current state and next action
 
 - **P1 First Robot Program is merged and published.** PR #8 was merged on 2026-12-23 with Hunter's approval (issues #7, #9 and #10 closed). The GitHub Pages deployment of that merge succeeded. ChatGPT opened the published lesson and stepped through the explorer.
 - **PR #12 merged and closed #11.** The revised roadmap and P1 link are live. The link checker and report workflow are on main. ChatGPT independently reran the 13 link tests successfully. The post-merge artifact was not independently inspected.
-- **Issue #15 (D37, D38) is implemented in PR #16.** Hunter approved the merge on 2026-12-28. The GitHub Pages deployment runs after the merge; check it separately. P1 → R1 → P2 → A1 → A3 → R2 → R3 → R4 supersedes the historical order below.
-- **Next lesson: R1 Motors & Drivetrains.** Discuss scope and verify D34 in browser VEXcode before drafting. P2 is paused. Resume later from CONTENT_GUIDE and the private DriveLab.html prototype. Its JS exercise checks ran, but visual browser and hardware review remain outstanding. No R1/P2 lesson or prototype implementation approved.
-- **Before R1, A1 and A3 are written:** a small browser VEXcode test project from Hunter, to confirm the motor group and movement helper setup (D34).
+- **Issue #15 (D37, D38) closed with merged PR #16.** Hunter approved the merge on 2026-12-28. The GitHub Pages deployment runs after the merge; check it separately. P1 → R1 → P2 → A1 → A3 → R2 → R3 → R4 supersedes the historical order below.
+- **Next lesson: R1 Motors & Drivetrains.** Review the streamlined plan with Hunter. See D40–D41. P2 is paused. Resume later from CONTENT_GUIDE and the private DriveLab.html prototype. Its JS exercise checks ran, but visual browser and hardware review remain outstanding. No R1/P2 lesson or prototype implementation approved.
+- **D34 evidence.** Hunter reported a successful Build in https://codev5.vex.com/ (4.68.1). Inspected the export. Six individual motors in Devices, two manual groups of three above main, direct commands, braking, a shared drivetrain distance command and direct control again. The four-motor wizard also generated two groups internally. The Motor Group wizard requires selecting a port before naming. No robot tests. Check the exact four-motor teaching example during lesson QA, measured calibration in A1 and smartdrive in A3. P2 examples remain open for review.
 - **Still worth checking by a person:** the roadmap and P1 on a real phone and in Safari, and P1's optional hardware steps once.
 
 ## Motors before variables (issue #15) — merge approved by Hunter 2026-12-28

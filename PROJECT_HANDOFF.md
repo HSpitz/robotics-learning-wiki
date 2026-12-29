@@ -27,7 +27,7 @@ The canonical roadmap data is `docs/assets/data/roadmap.json`. It includes 64 un
 
 All nodes are visible, prerequisites are recommendations, and P1 First Robot Program is the first published lesson; the other articles contain outlines. Programming is first; other areas are placeholders. Separate printed mastery requirements and physical Skill Passport remain outside the website.
 
-**Immediate goal:** Develop R1 Motors & Drivetrains after published P1. D37–D39 supersede the earlier P2-first plan. The approved order is P1 → R1 → P2 → A1 → A3 → R2 → R3 → R4. The roadmap data and generated pages use this order (issue #15); check STATUS for merge and deployment status. Discuss R1 and verify D34 in browser VEXcode before drafting. P2 is paused. A3 and M3 remain later pilots.
+**Immediate goal:** Develop R1 Motors & Drivetrains after published P1. D37–D39 supersede the earlier P2-first plan. The approved order is P1 → R1 → P2 → A1 → A3 → R2 → R3 → R4. The roadmap data and generated pages use this order (issue #15); check STATUS for merge and deployment status. Review R1 scope with Hunter. D40–D41 cover reminders and manual motor groups. See STATUS for the successful six-motor build and remaining validation. P2 is paused. A3 and M3 remain later pilots.
 
 ## Verification and context
 
