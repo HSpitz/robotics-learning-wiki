@@ -67,9 +67,9 @@ const ok = (cond, msg) => { if (cond) passes++; else { fails++; console.log('FAI
   });
 
   await section('roadmap route', async () => {
-    const core = ['p1', 'p2', 'r1', 'a1', 'a3', 'r2', 'r3', 'r4'];
-    const moved = { foundations: ['P3', 'P5', 'P4', 'P6'], debug: ['D1', 'D2', 'D3'], auton: ['A2', 'A4', 'A5', 'A6', 'A7'] };
-    const headings = { foundations: 'programming-foundations-reference', debug: 'troubleshooting-diagnostics', auton: 'improve-autonomous' };
+    const core = ['p1', 'r1', 'p2', 'a1', 'a3', 'r2', 'r3', 'r4'];
+    const moved = { foundations: ['P3', 'P5', 'P4', 'P6'], debug: ['D1', 'D2', 'D3'], driver: ['R5', 'R7'], auton: ['A2', 'R6', 'A4', 'A5', 'A6', 'A7'] };
+    const headings = { foundations: 'programming-foundations-reference', debug: 'troubleshooting-diagnostics', driver: 'driver-control', auton: 'improve-autonomous' };
     for (const viewport of [{ width: 1280, height: 900 }, { width: 390, height: 844 }, { width: 320, height: 640 }]) {
       const p = await open({ viewport }, ROADMAP), at = ` at ${viewport.width}`;
       const ids = await p.locator('.rlw-node').evaluateAll(n => n.map(e => e.id)); ok(ids.length === 64 && new Set(ids).size === 64, '64 cards' + at);
@@ -77,8 +77,12 @@ const ok = (cond, msg) => { if (cond) passes++; else { fails++; console.log('FAI
       ok((await p.locator('.rlw-step').allInnerTexts()).join() === '01,02,03,04,05,06,07,08', 'step numbers' + at);
       ok(await p.locator('.rlw-beginner .rlw-edges path').count() === 7, 'beginner lines' + at);
       for (const [name, nodes] of Object.entries(moved)) ok((await p.locator(`#${headings[name]} ~ .rlw-graph`).first().locator('.rlw-node').evaluateAll(n => n.map(e => e.dataset.id))).join() === nodes.join(), name + ' section' + at);
+      if (viewport.width === 1280) { // lines in this section: A2 to A4, then A4 to A5, A6 and A7; Slew Rate is an independent option
+        const auton = p.locator('#improve-autonomous ~ .rlw-graph').first(); ok(await auton.locator('.rlw-edges path').count() === 4, 'autonomous lines' + at);
+        ok(await auton.evaluate(g => { const r = g.querySelector('[data-id=R6]').getBoundingClientRect(); return [...g.querySelectorAll('.rlw-edges path')].every(e => { const b = e.getBoundingClientRect(); return b.right < r.left || b.top > r.bottom + 1; }); }), 'no line touches Slew Rate' + at);
+      }
       ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scrolling' + at);
-      for (const [id, label, title] of [['p2', 'Recommended step 2 of 8', 'Variables & Values'], ['a1', 'Recommended step 4 of 8', 'First Autonomous'], ['a3', 'Recommended step 5 of 8', 'Inertial Sensor'], ['p3', 'Optional path', 'Conditionals'], ['d1', 'Optional path', 'Debugging Basics']]) {
+      for (const [id, label, title] of [['r1', 'Recommended step 2 of 8', 'Motors & Drivetrains'], ['p2', 'Recommended step 3 of 8', 'Variables & Values'], ['a1', 'Recommended step 4 of 8', 'First Autonomous'], ['a3', 'Recommended step 5 of 8', 'Inertial Sensor'], ['p3', 'Optional path', 'Conditionals'], ['d1', 'Optional path', 'Debugging Basics'], ['r6', 'Optional path', 'Slew Rate']]) {
         await p.locator(`#roadmap-${id} .rlw-node-link`).click(); const d = p.locator('dialog[open]');
         ok((await d.locator('.rlw-pv-label').innerText()).includes(label) && (await d.locator('h2').innerText()).startsWith(title), `${id} preview` + at);
         await d.getByRole('button', { name: 'Close' }).click();
@@ -87,8 +91,13 @@ const ok = (cond, msg) => { if (cond) passes++; else { fails++; console.log('FAI
     }
     const p = await open({}, ROADMAP + '#autonomous-extensions'); await p.waitForTimeout(300);
     const y = await p.locator('#improve-autonomous').evaluate(e => e.getBoundingClientRect().top); ok(y > 0 && y < 500, `renamed heading keeps its old link (${y})`);
-    await p.goto(P1); await p.getByRole('link', { name: 'Variables & Values' }).last().click(); await p.waitForURL(/topics\/p2\/$/);
-    ok(/^Variables & Values/.test(await p.locator('.md-content h1').innerText()), 'P1 leads to P2'); await p.context().close();
+    await p.goto(P1); await p.locator('.md-content').getByRole('link', { name: 'Motors & Drivetrains' }).click(); await p.waitForURL(/topics\/r1\/$/);
+    ok(/^Motors & Drivetrains/.test(await p.locator('.md-content h1').innerText()), 'P1 leads to R1');
+    // the outline pages carry the rest of the route: P1, R1, P2, A1
+    for (const [id, name] of [['p2', 'Variables & Values'], ['a1', 'First Autonomous']]) {
+      await p.locator('.md-content p', { hasText: 'Next on the beginner path:' }).getByRole('link').click(); await p.waitForURL(new RegExp(`topics/${id}/$`));
+      ok((await p.locator('.md-content h1').innerText()).startsWith(name), `route continues to ${id}`);
+    } await p.context().close();
   });
 
   await section('explorer', async () => {
