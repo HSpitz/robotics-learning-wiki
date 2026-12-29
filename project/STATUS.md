@@ -1,4 +1,4 @@
-# Status — 2026-12-23: P1 published; PR #12 merged, P2 design approved
+# Status — 2026-12-28: R1 next, P2 paused
 
 ## Current state and next action
 
@@ -9,7 +9,7 @@
 - **Before R1, A1 and A3 are written:** a small browser VEXcode test project from Hunter, to confirm the motor group and movement helper setup (D34).
 - **Still worth checking by a person:** the roadmap and P1 on a real phone and in Safari, and P1's optional hardware steps once.
 
-## Roadmap revision and link index (issue #11)
+## Historical baseline — roadmap revision and link index (issue #11)
 
 - **Roadmap:** the beginner path is P1, P2, R1, A1, A3, R2, R3, R4. The other 56 lessons each appear once as optional. New section "Programming foundations & reference" (P3 to P6); D1 joins the debugging section; A2 and A4 join "Improve autonomous" (renamed, old link kept). P2 and A1 have new titles. All 64 IDs and page addresses are unchanged, and P1 changed only in its link text to P2.
 - **Choices made within the handoff:** the debugging section moved up to second place so Debugging Basics stays easy to find; optional lessons are labelled "Optional path"; related links that repeated a "next" link were removed from the revised core lessons; two P6 topics were reworded so they do not suggest writing classes; "Custom turns using sensor feedback" moved from A3 to M2.
