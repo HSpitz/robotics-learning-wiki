@@ -128,8 +128,8 @@
 
     // --- program with three editable arguments
     const code = h('div', 'rlw-ex-code'); code.setAttribute('role', 'group'); code.setAttribute('aria-label', 'Program. Direction, speed and time can be changed.');
-    const lines = [h('div', 'rlw-ex-line'), h('div', 'rlw-ex-line'), h('div', 'rlw-ex-line')];
     const sp = (cls, text) => h('span', cls, text);
+    const lines = [1, 2, 3].map(() => { const l = h('div', 'rlw-ex-line'), n = sp('rlw-ex-num'); n.setAttribute('aria-hidden', 'true'); l.append(n); return l; }); // the number itself is drawn by CSS
     const mk = (key, label, options, value) => {
       const sel = h('select', 'rlw-ex-sel'); sel.id = `${id}-${key}`; sel.setAttribute('aria-label', label);
       for (const o of options) { const op = h('option', '', String(o)); op.value = String(o); op.selected = o === value; sel.append(op); }
@@ -282,6 +282,7 @@
   }
 
   (window.RLW = window.RLW || { widgets: {} });
+  window.RLW.motorArt = { drawWheel: wheelSvg, DEG_PER_SEC_AT_100 }; // shared with program-player.js
   window.RLW.widgets = window.RLW.widgets || {};
   window.RLW.widgets['motor-program-explorer'] = build;
 })();

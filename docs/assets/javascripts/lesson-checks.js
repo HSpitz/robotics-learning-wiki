@@ -2,7 +2,8 @@
    Questions: <div data-widget="question-set"> holds one or more .rlw-q blocks. Each has .rlw-q-text, optional code, an optional
    .rlw-q-options list (each <li> carries its own hidden .rlw-fb explanation, the right one has data-correct) and a
    <details class="rlw-q-answer">. Without JavaScript every question and expandable answer is readable. With it, choices become
-   radio buttons with specific feedback and several questions share one space. Nothing is scored, stored or required.
+   radio buttons with specific feedback and several questions share one space. A wrong option shows its clue first; an optional
+   .rlw-more inside .rlw-fb holds stronger help that opens on request. Nothing is scored, stored or required.
    Terms: <a class="rlw-term" data-term="x" href="#term-x"> points at a glossary <dd id="term-x"> (the single definition source). */
 (() => {
   'use strict';
@@ -11,6 +12,9 @@
   window.RLW = window.RLW || { widgets: {} };
   window.RLW.widgets = window.RLW.widgets || {};
   let count = 0;
+
+  /* ---------- stronger help that stays closed until it is asked for ---------- */
+  window.RLW.moreHelp = (...content) => { const d = h('details', 'rlw-more'), p = h('p'); p.append(...content); d.append(h('summary', '', 'More help'), p); return d; };
 
   /* ---------- pager shared with the coding stages: shows one panel at a time, keeps every panel's state ---------- */
   window.RLW.pager = (panels, word, onShow) => {
@@ -76,9 +80,10 @@
       if (!pick) { out.dataset.kind = 'info'; out.replaceChildren(h('p', '', 'Choose an answer first, or skip this question.')); return; }
       const kind = pick.correct ? 'success' : 'error';
       pick.label.dataset.result = out.dataset.kind = kind; pick.mark.textContent = pick.correct ? '\u2713 Correct' : '\u2717 Not quite';
-      const p = h('p'); p.append(h('strong', '', pick.correct ? 'Correct. ' : 'Not quite. '), pick.fb.cloneNode(true));
+      const p = h('p'), fb = pick.fb.cloneNode(true), more = fb.querySelector('.rlw-more'); if (more) more.remove();
+      p.append(h('strong', '', pick.correct ? 'Correct. ' : 'Not quite. '), fb);
       if (!pick.correct) p.append(' You can try again.');
-      out.replaceChildren(p);
+      out.replaceChildren(p, ...(more ? [window.RLW.moreHelp(...more.childNodes)] : []));
     });
     text.replaceWith(fs); list.remove(); q.querySelector('.rlw-q-answer')?.remove();
     q.append(check, out);
@@ -96,7 +101,7 @@
   function initTerms() {
     const triggers = [...document.querySelectorAll('a.rlw-term[data-term]')];
     if (!triggers.length) return;
-    let pop = null, current = null, pinned = false, hoverTimer = 0;
+    let pop = null, current = null, pinned = false, byFocus = false, hoverTimer = 0;
     const defOf = a => { const d = document.getElementById('term-' + a.dataset.term); return d ? d.textContent.trim() : ''; };
     function ensure() {
       if (pop) return pop;
@@ -105,11 +110,12 @@
       pop.addEventListener('pointerenter', () => clearTimeout(hoverTimer)); pop.addEventListener('pointerleave', leave);
       document.body.appendChild(pop); return pop;
     }
-    function leave(e) { if (e.pointerType !== 'mouse') return; clearTimeout(hoverTimer); if (!pinned) hoverTimer = setTimeout(() => { if (!pinned) close(false); }, 300); }
+    function leave(e) { if (e.pointerType !== 'mouse') return; clearTimeout(hoverTimer); if (!pinned && !byFocus) hoverTimer = setTimeout(() => { if (!pinned) close(false); }, 300); }
     function place() {
       if (!current || !pop || pop.hidden) return;
       const r = current.getBoundingClientRect();
-      const vw = document.documentElement.clientWidth;
+      const vw = Math.min(document.documentElement.clientWidth, document.body.clientWidth); // without the scroll bar
+      pop.style.maxWidth = `min(17rem, ${vw - 16}px)`;
       const w = pop.offsetWidth, hgt = pop.offsetHeight;
       let left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), vw - w - 8);
       let top = r.bottom + 8;
@@ -120,7 +126,7 @@
     function open(btn, pin) {
       const p = ensure();
       if (current && current !== btn) current.setAttribute('aria-expanded', 'false');
-      current = btn; pinned = pin;
+      current = btn; pinned = pin; byFocus = false;
       p.hidden = false; p.textContent = '';
       p.appendChild(h('strong', '', btn.dataset.name + ': '));
       p.appendChild(document.createTextNode(btn.dataset.def));
@@ -132,7 +138,7 @@
       const b = current; current = null; pinned = false;
       b.setAttribute('aria-expanded', 'false'); b.removeAttribute('aria-describedby');
       if (pop) pop.hidden = true;
-      if (returnFocus) b.focus();
+      if (returnFocus && (pop.contains(document.activeElement))) b.focus();
     }
     triggers.forEach(a => {
       const def = defOf(a);
@@ -143,14 +149,15 @@
       b.setAttribute('aria-label', a.textContent + ' (show meaning)');
       a.replaceWith(b);
       b.addEventListener('click', () => { if (current === b && pinned) close(false); else open(b, true); });
-      b.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || pinned) return; clearTimeout(hoverTimer); hoverTimer = setTimeout(() => open(b, false), 150); });
+      b.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || pinned) return; clearTimeout(hoverTimer); if (current !== b) hoverTimer = setTimeout(() => open(b, false), 150); });
       b.addEventListener('pointerleave', leave);
+      b.addEventListener('focus', () => { if (current !== b && b.matches(':focus-visible')) { open(b, false); byFocus = true; } }); // keyboard focus shows it; Enter keeps it open
       b.addEventListener('focusout', e => { if (current === b && !(e.relatedTarget && pop && pop.contains(e.relatedTarget))) close(false); });
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && current) { e.stopPropagation(); close(true); } }, true);
     document.addEventListener('pointerdown', e => { if (current && !current.contains(e.target) && !(pop && pop.contains(e.target))) close(false); });
     window.addEventListener('resize', place);
-    window.addEventListener('scroll', () => { if (current && pinned) place(); }, { passive: true });
+    window.addEventListener('scroll', () => { if (current) place(); }, { passive: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTerms, { once: true }); else initTerms();
 })();
