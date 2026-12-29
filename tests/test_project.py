@@ -23,6 +23,7 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual((len(self.by),len(placed),len(set(placed))),(64,56,56));self.assertFalse(set(core)&set(placed))
         want={'P1':[],'R1':['P1'],'P2':['R1'],'A1':['R1','P2'],'A3':['A1','R1'],'R2':['R1'],'R3':['R1','R2'],'R4':['A1','R2','R3'],'P5':['P1','P2'],'D2':['D1','R1'],'D3':['D1','P2'],'T1':['P5'],'R5':['R2'],'R6':['A1','P4']}
         self.assertEqual({i:self.by[i]['prerequisites'] for i in want},want)
+        self.assertEqual([i for i in self.by if 'R6' in self.by[i]['related']],['M6'])  # slew rate is an autonomous skill, not a driving one
         rows={s['id']:s['rows'] for s in self.data['sections']}
         self.assertEqual(rows['foundations'],[['P3','P5'],['P4','P6']]);self.assertEqual(rows['driver'],[['R5','R7']]);self.assertEqual(rows['auton'],[['A2','R6'],['A4'],['A5','A6'],['A7']]);self.assertEqual(rows['debug'],[['D1'],['D2','D3']])
         self.assertEqual([i for i in self.by if self.by[i]['status']!='outline'],['P1'])

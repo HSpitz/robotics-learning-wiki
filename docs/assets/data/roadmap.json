@@ -164,8 +164,7 @@
         "Write your own controls instead of using generated joystick mapping"
       ],
       "related": [
-        "P4",
-        "R6"
+        "P4"
       ],
       "page": "programming/topics/r2.md",
       "status": "outline"
