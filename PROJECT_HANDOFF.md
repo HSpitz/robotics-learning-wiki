@@ -27,7 +27,7 @@ The canonical roadmap data is `docs/assets/data/roadmap.json`. It includes 64 un
 
 All nodes are visible, prerequisites are recommendations, and P1 First Robot Program is the first published lesson; the other articles contain outlines. Programming is first; other areas are placeholders. Separate printed mastery requirements and physical Skill Passport remain outside the website.
 
-**Immediate goal:** P1 First Robot Program is merged (PR #8, 2026-12-23) and its GitHub Pages deployment succeeded. PR #12 merged the shorter path and link index (issue #11, D32 to D35). The revised path is live. **Next lesson: P2 Variables & Values**, design approved (D36), student text pending review before any implementation handoff. A3 (Inertial Sensor) and M3 (PID Control) remain later pilots for sensor and control lessons. P1 is a reference for P2, not a fixed lesson format.
+****Immediate goal:** Develop R1 Motors & Drivetrains after published P1. D37–D39 supersede the earlier P2-first plan. The approved order is P1 → R1 → P2 → A1 → A3 → R2 → R3 → R4. Check STATUS and the roadmap issue for implementation status. Discuss R1 and verify D34 in browser VEXcode before drafting. P2 is paused. A3 and M3 remain later pilots.
 
 ## Verification and context
 

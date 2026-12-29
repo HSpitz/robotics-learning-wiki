@@ -1,15 +1,15 @@
-# Status — 2026-12-23: P1 published; PR #12 merged, P2 design approved
+# Status — 2026-12-28: R1 next, P2 paused
 
 ## Current state and next action
 
 - **P1 First Robot Program is merged and published.** PR #8 was merged on 2026-12-23 with Hunter's approval (issues #7, #9 and #10 closed). The GitHub Pages deployment of that merge succeeded. ChatGPT opened the published lesson and stepped through the explorer.
 - **PR #12 merged and closed #11.** The revised roadmap and P1 link are live. The link checker and report workflow are on main. ChatGPT independently reran the 13 link tests successfully. The post-merge artifact was not independently inspected.
-- Decisions recorded through D36.
-- **Next lesson: P2 Variables & Values.** Design approved. Review student text and activities before preparing the implementation issue. P2 remains an outline. Scope: what a variable is and naming it, `int`, assigning, changing and reusing a value, and simple arithmetic. It starts from P1's repeated motor speed and stays shorter than P1. A3 and M3 remain later pilots.
+- D37–D39 approved, site changes pending. P1 → R1 → P2 → A1 → A3 → R2 → R3 → R4 supersedes the historical order below. Verify merge and deployment separately.
+- **Next lesson: R1 Motors & Drivetrains.** Discuss scope and verify D34 in browser VEXcode before drafting. P2 is paused. Resume later from CONTENT_GUIDE and the private DriveLab.html prototype. Its JS exercise checks ran, but visual browser and hardware review remain outstanding. No R1/P2 lesson or prototype implementation approved.
 - **Before R1, A1 and A3 are written:** a small browser VEXcode test project from Hunter, to confirm the motor group and movement helper setup (D34).
 - **Still worth checking by a person:** the roadmap and P1 on a real phone and in Safari, and P1's optional hardware steps once.
 
-## Roadmap revision and link index (issue #11)
+## Historical baseline — roadmap revision and link index (issue #11)
 
 - **Roadmap:** the beginner path is P1, P2, R1, A1, A3, R2, R3, R4. The other 56 lessons each appear once as optional. New section "Programming foundations & reference" (P3 to P6); D1 joins the debugging section; A2 and A4 join "Improve autonomous" (renamed, old link kept). P2 and A1 have new titles. All 64 IDs and page addresses are unchanged, and P1 changed only in its link text to P2.
 - **Choices made within the handoff:** the debugging section moved up to second place so Debugging Basics stays easy to find; optional lessons are labelled "Optional path"; related links that repeated a "next" link were removed from the revised core lessons; two P6 topics were reworded so they do not suggest writing classes; "Custom turns using sensor feedback" moved from A3 to M2.
