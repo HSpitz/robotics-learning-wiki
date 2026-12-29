@@ -187,23 +187,34 @@ const ok = (cond, msg) => { if (cond) passes++; else { fails++; console.log('FAI
 
   await section('coding practice', async () => {
     const p = await open(); const w = p.locator('#command-reference');
-    const ed = () => w.locator('textarea:visible'), fb = () => w.locator('.rlw-stage:visible .rlw-feedback').innerText();
+    const ed = () => w.locator('textarea:visible'), fb = () => w.locator('.rlw-stage:visible > .rlw-feedback').innerText();
     const check = () => w.getByRole('button', { name: 'Check code' }).click();
-    const refNear = async () => { const a = await w.locator('.rlw-ref').boundingBox(), b = await ed().boundingBox(); return b.y - a.y - a.height; };
+    // order on screen: reference, goal, editor, with nothing else between the goal (and its timeline) and the editor label
+    const order = async () => { const box = s => w.locator(s).boundingBox(), r = await box('.rlw-ref'), g = await box('.rlw-goal:visible'), l = await box('.rlw-pr-label:visible'), e = await box('.rlw-ed:visible'); return { ok: r.y + r.height <= g.y && g.y + g.height <= l.y && l.y + l.height <= e.y + 1, gap: l.y - g.y - g.height }; };
+    ok(/Command reference . Examples/.test(await w.locator('.rlw-ref').innerText()), 'reference label');
     ok(/forward, 20/.test(await ed().inputValue()), 'stage 1 starts from the working program'); await check(); ok(/direction/.test(await fb()), 'stage 1 names the first difference');
     await ed().fill('Motor1.spin(reverse, 30, percent);\nwait(1, seconds);\nMotor1.stop();'); await check(); ok(/matches the goal/.test(await fb()), 'stage 1 answer');
-    const gaps = [await refNear()];
-    await w.getByRole('button', { name: '2. Write your own' }).click(); gaps.push(await refNear());
+    const places = [await order()];
+    await w.getByRole('button', { name: '2. Write your own' }).click(); places.push(await order());
     await ed().fill('Motor1.spin(forward, 40, percent)\nwait(3, seconds);\nMotor1.stop();'); await check(); ok(/stop the program from compiling/.test(await fb()), 'stage 2 syntax feedback');
     await ed().fill('// mine\nMotor1.spin( forward , 40 , percent ) ;\n\nwait(3,seconds); Motor1.stop();'); await check(); ok(/complete program/.test(await fb()), 'stage 2 answer with other formatting');
-    await w.getByRole('button', { name: 'Next' }).click(); gaps.push(await refNear()); ok(await w.locator('.rlw-strip').isVisible(), 'stage 3 timeline');
+    await w.getByRole('button', { name: 'Next' }).click(); places.push(await order()); ok(await w.locator('.rlw-strip').isVisible(), 'stage 3 timeline');
     const parts = await w.locator('.rlw-strip-bar span').evaluateAll(e => e.map(x => x.getBoundingClientRect().width)); ok(Math.abs(parts[2] / parts[0] - 2) < .05 && Math.abs(parts[1] / parts[0] - 1) < .05, 'strip is 1:1:2');
     await w.getByRole('button', { name: 'Hint' }).click(); ok(/Hint 1/.test(await fb()), 'hint');
     await w.locator('.rlw-stage:visible summary').click(); await ed().fill(await w.locator('.rlw-stage:visible .rlw-example code').innerText()); await check(); ok(/matches the goal/.test(await fb()), 'stage 3 example passes');
-    ok(gaps.every(g => g >= 0 && g < 90), 'reference sits directly above every editor: ' + gaps);
+    ok(places.every(x => x.ok) && places[0].gap < 40 && places[1].gap < 40 && places[2].gap < 140, 'reference, then goal, then editor: ' + JSON.stringify(places));
+    ok(/Spin forward at 30 percent/.test(await ed().evaluate(e => e.getAttribute('aria-describedby').split(' ').map(i => document.getElementById(i).textContent).join(' '))), 'goal describes its editor');
     await w.getByRole('button', { name: '1. Modify a program' }).click(); ok(/reverse, 30/.test(await ed().inputValue()), 'stage text kept');
     await ed().fill('<img src=x onerror=alert(1)>'); await check(); ok(await w.locator('img').count() === 0, 'student text is never markup');
     const dbg = p.locator('.rlw-practice').first(); await dbg.getByRole('button', { name: 'Check code' }).click(); ok(/semicolon/.test(await dbg.locator('.rlw-feedback').innerText()), 'debug exercise');
+    // a clue first, stronger help on request, and no answer inside either
+    await w.getByRole('button', { name: '2. Write your own' }).click(); await ed().fill('Motor1.spin(forward, 40, percent);\nMotor1.stop();\nwait(3, seconds);'); await check();
+    const more = w.locator('.rlw-stage:visible .rlw-more'); ok(!/pause the instructions/.test(await fb()) && /\?/.test(await fb()), 'clue only'); await more.locator('summary').click(); ok(/pause the instructions/.test(await fb()), 'more help on request');
+    ok(!/wait\(3|Motor1\.(spin|stop)\(/.test(await fb()), 'no replacement line');
+    await ed().press('End'); await ed().pressSequentially(' '); ok(await w.locator('.rlw-pr-old:visible').count() === 1 && await w.locator('.rlw-ed-line.is-issue:visible').count() === 0, 'an edit marks the old result');
+    await ed().fill('Motor1.spin(forward, 40, percent);\nwait(3, seconds);\nMotor1.stop(brake);'); await check();
+    ok(/can.t check this line/.test(await fb()) && /only checks stop\(\) with nothing between the parentheses\. You.ll learn about stopping modes in Motors & Drivetrains/.test(await fb()) && !/Not yet|compiling:/.test(await fb()) && await w.locator('.rlw-stage:visible > .rlw-feedback').getAttribute('data-kind') === 'info', 'a stopping mode is unsupported, not wrong');
+    await ed().fill('Motor1.spin(forward, 40, percent);\nwait(1, seconds);\nwait(2, seconds);\nMotor1.stop();'); await check(); ok(/complete program/.test(await fb()) && /same motion/.test(await fb()), 'equivalent program passes');
     ok(!p.errors.length, 'console: ' + p.errors); await p.context().close();
   });
 
@@ -216,6 +227,92 @@ const ok = (cond, msg) => { if (cond) passes++; else { fails++; console.log('FAI
     ok(new Set(await g.locator('dt').evaluateAll(e => e.map(x => Math.round(x.getBoundingClientRect().left)))).size === 1, 'glossary is one column');
     const code = await p.locator('.md-content pre code').allTextContents(); ok(code.some(c => c.trim() === 'int main() {\n  // Initializing Robot Configuration. DO NOT REMOVE!\n  vexcodeInit();\n  // Begin project code\n  Motor1.spin(forward, 20, percent);\n  wait(2, seconds);\n  Motor1.stop();\n}'), 'main example is exact');
     await p.context().close();
+  });
+
+  await section('term reminders on focus, tap and dismissal', async () => {
+    for (const name of PALETTES) {
+      const p = await open(); await choose(p, name); const terms = p.locator('button.rlw-term'), pop = p.locator('.rlw-pop'); ok(await terms.count() === 9, 'every marked term is a control: ' + await terms.count());
+      await p.mouse.move(0, 0); const looks = await terms.evaluateAll(e => [...new Set(e.map(x => { const c = getComputedStyle(x); return [c.textDecorationStyle, c.textDecorationLine, c.color].join(); }))]); ok(looks.length === 1 && /^dotted,underline/.test(looks[0]), name + ' one look: ' + looks);
+      await terms.nth(0).focus(); await p.keyboard.press('Shift+Tab'); ok(await pop.count() === 0 || await pop.isHidden(), 'closes when focus leaves'); await p.keyboard.press('Tab');
+      ok(await pop.isVisible() && await terms.nth(0).getAttribute('aria-describedby') === 'rlw-pop' && await terms.nth(0).evaluate(e => getComputedStyle(e).outlineStyle !== 'none'), name + ' Tab shows the meaning and the focus ring');
+      await p.keyboard.press('Escape'); ok(await pop.isHidden() && await terms.nth(0).evaluate(e => e === document.activeElement), 'Escape closes and keeps focus'); await p.context().close();
+    }
+    const t = await open({ hasTouch: true, isMobile: true, viewport: { width: 320, height: 640 } }), b = t.locator('button.rlw-term').first(), pop = t.locator('.rlw-pop'); await b.tap(); ok(await pop.isVisible(), 'tap opens');
+    const r = await pop.boundingBox(); ok(r.x >= 0 && r.x + r.width <= 320, 'fits a narrow screen'); await b.tap(); ok(await pop.isHidden(), 'second tap closes'); await b.tap(); await t.touchscreen.tap(5, 300); ok(await pop.isHidden(), 'tap elsewhere closes'); await t.context().close();
+  });
+
+  await section('line numbers', async () => {
+    const p = await open(); await p.context().grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {});
+    // numbers are drawn, never text; every shown program has them
+    const shown = await p.evaluate(() => [...document.querySelectorAll('.md-content pre > code')].filter(c => !c.closest('.rlw-map')).map(c => {
+      const rows = [...c.querySelectorAll('span[id^=__span-], .rlw-code-line')];
+      const num = r => getComputedStyle(r.querySelector('.hll') || r, '::before').content; return { rows: rows.length, lines: c.textContent.replace(/\n$/, '').split('\n').length, numbered: rows.every(r => /counter/.test(num(r))) };
+    }));
+    ok(shown.length >= 10 && shown.every(x => x.rows === x.lines && x.numbered), 'one number for every source line: ' + shown.length + JSON.stringify(shown.filter(x => x.rows !== x.lines || !x.numbered)));
+    ok(await p.locator('.rlw-ref td code').first().evaluate(e => getComputedStyle(e, '::before').content === 'none'), 'lookup cells have no numbers'); ok(await p.locator('.rlw-ex-num').count() === 3, 'explorer lines');
+    const v = p.locator('[data-widget=code-views]'); await v.locator('.rlw-steps .rlw-btn').nth(2).click(); const view = v.locator('.rlw-view:visible');
+    ok((await view.locator('.hll').evaluateAll(e => e.map(x => x.textContent.trim()))).join('|') === 'Motor1.spin(forward, 20, percent);|wait(2, seconds);|Motor1.stop();', 'only the added lines are highlighted'); ok(/Added instructions: lines 84 to 86/.test(await view.innerText()), 'visible label');
+    await view.locator('.highlight').hover(); await view.locator('.md-code__button, .md-clipboard').first().click(); const text = await view.locator('pre code').evaluate(e => e.textContent);
+    ok((await p.evaluate(() => navigator.clipboard.readText())).trimEnd() === text.trimEnd() && !/8\d|\+|Added/.test(text), 'copy button takes only code');
+    await view.locator('pre code').evaluate(e => { const s = getSelection(); s.removeAllRanges(); const r = document.createRange(); r.selectNodeContents(e); s.addRange(r); }); await p.keyboard.press('Control+C');
+    ok((await p.evaluate(() => navigator.clipboard.readText())).replace(/\n+/g, '\n').trim() === text.trim(), 'selecting and copying takes only code');
+    const aria = await view.locator('pre').ariaSnapshot(); ok(!/8[0-7]/.test(aria), 'numbers are not announced: ' + aria);
+    await p.context().close();
+
+    // editor: each number sits beside the first row of its own source line, however the text wraps
+    const long = '// ' + 'a long comment that has to wrap on every screen '.repeat(4);
+    const aligned = q => q.locator('#command-reference textarea:visible').evaluate(ta => {
+      const rows = [...ta.parentElement.querySelectorAll('.rlw-ed-line')], cs = getComputedStyle(ta), lines = ta.value.split('\n'); let top = 0;
+      // ask a second textarea how tall the first k lines are
+      const probe = ta.cloneNode(); probe.removeAttribute('id'); probe.rows = 1; probe.style.cssText = `position:absolute;visibility:hidden;height:0;width:${ta.getBoundingClientRect().width}px`; ta.parentElement.parentElement.append(probe);
+      const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom), bad = [];
+      rows.forEach((r, k) => { if (Math.abs(r.offsetTop - rows[0].offsetTop - top) > 2) bad.push([k + 1, r.offsetTop - rows[0].offsetTop, top]); probe.value = lines.slice(0, k + 1).join('\n'); top = probe.scrollHeight - pad; }); probe.remove();
+      return { ok: rows.length === lines.length && !bad.length && ta.scrollTop === 0 && ta.scrollHeight <= ta.clientHeight + 1, bad: bad.slice(0, 3), n: rows.length, h: [ta.scrollHeight, ta.clientHeight] };
+    });
+    for (const [width, css] of [[1280, ''], [390, ''], [320, ''], [1280, 'html{font-size:250%!important}'], [390, '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}']]) {
+      const q = await open({ viewport: { width, height: 800 } }), at = `${width} ${css.slice(0, 14)}`; await q.context().grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {}); if (css) await q.addStyleTag({ content: css }); const w = q.locator('#command-reference'), ta = w.locator('textarea:visible');
+      await ta.fill(''); await q.evaluate(s => navigator.clipboard.writeText(s), `${long}\r\n\r\nMotor1.spin(forward, 40, percent);\r\n\t// indented ${long}\r\nwait(3, seconds)\r\n${'\r\n'.repeat(30)}Motor1.stop();`); await ta.focus(); await q.keyboard.press('Control+V');
+      let a = await aligned(q); ok(a.ok && a.n === 36, `${at} after paste: ${JSON.stringify(a)}`);
+      await w.getByRole('button', { name: 'Check code' }).click(); ok(/Line 5:/.test(await w.locator('.rlw-stage:visible > .rlw-feedback').innerText()) && await w.locator('.rlw-ed-line:visible').nth(4).evaluate(e => e.classList.contains('is-issue')), `${at} diagnostic matches its line`);
+      ok(!/^\s*\d/m.test(await ta.inputValue()), 'numbers never enter the text');
+      await q.setViewportSize({ width: width === 1280 ? 700 : 568, height: 700 }); a = await aligned(q); ok(a.ok, `${at} after resizing: ${JSON.stringify(a)}`);
+      // typing at the end of a tall program keeps the caret in view, and numbers scroll with the text
+      await ta.focus(); await q.keyboard.press('Control+End'); await q.keyboard.press('Enter'); await q.keyboard.type('// end'); a = await aligned(q); ok(a.ok && a.n === 37, `${at} after typing: ${JSON.stringify(a)}`);
+      ok(await w.locator('.rlw-ed:visible').evaluate(e => { const r = e.querySelector('.rlw-ed-line:last-child').getBoundingClientRect(), b = e.getBoundingClientRect(); return tol = r.height * .3; return r.top >= b.top - 1 && r.bottom <= b.bottom + tol && r.bottom <= innerHeight + tol; }), `${at} caret line is visible`);
+      await w.getByRole('button', { name: 'Reset' }).click(); ok((await aligned(q)).n === 3, 'reset renumbers'); await q.context().close();
+    }
+  });
+
+  await section('run my code', async () => {
+    const p = await open(); const w = p.locator('#command-reference'); await w.getByRole('button', { name: '3. Optional challenge' }).click(); ok(await p.getByRole('button', { name: 'Run my code' }).count() === 1, 'only the challenge can run');
+    const run = w.locator('.rlw-run'), ta = w.locator('textarea:visible'), status = () => run.locator('.rlw-feedback').innerText(), go = () => run.getByRole('button', { name: 'Run my code' }).click();
+    const read = async () => (await run.locator('.rlw-ex-read').innerText()).replace(/\s+/g, ' '), d = k => run.getAttribute('data-' + k), at = t => p.waitForFunction(x => Number(document.querySelector('.rlw-run').dataset.elapsed) >= x, t), done = () => p.waitForFunction(() => document.querySelector('.rlw-run').dataset.running === 'false');
+    const angle = async () => Number(await d('angle')), line = () => w.locator('.rlw-ed-line.is-run').evaluateAll(e => e.map(x => [...x.parentElement.children].indexOf(x) + 1).join());
+    await go(); ok(/Nothing was played/.test(await status()) && !await run.locator('.rlw-run-view').isVisible(), 'an empty editor plays nothing');
+    // the goal, including its stopped second
+    await ta.fill('Motor1.spin(forward, 30, percent);\nwait(1, seconds);\nMotor1.stop();\n\nwait(1, seconds);\n\nMotor1.spin(reverse, 20, percent);\nwait(2, seconds);\nMotor1.stop();'); await go();
+    await at(.3); ok(/forward.*30%/.test(await read()) && await line() === '2', 'forward: ' + await read()); await at(1.15); const a = await angle(); ok(/stopped.*0%/.test(await read()) && await line() === '5' && /stays stopped because of line 3/.test(await status()), 'stopped wait'); await p.waitForTimeout(300); ok(await angle() === a, 'wheel is still while stopped');
+    await at(2.3); ok(/reverse.*20%/.test(await read()) && await angle() < a && await line() === '8', 'reverse'); await done(); ok(await d('elapsed') === '4.00' && /last command was stop \(line 9\)/.test(await status()) && await line() === '', 'finishes stopped');
+    ok(await w.locator('.rlw-stage:visible > .rlw-feedback').innerText() === '', 'running does not check');
+    // a wrong but supported attempt plays as written; the last request is told apart from the end of playback
+    await ta.fill('Motor1.spin(reverse, 70, percent);\nwait(0.5, seconds);'); ok(/Your code changed/.test(await status()) && !await run.locator('.rlw-run-view').isVisible(), 'an edit clears the old run'); await go(); await at(.2); ok(/reverse.*70%/.test(await read()), 'changed speed'); await done();
+    ok(/Playback finished/.test(await status()) && /last command is still spin in reverse at 70%/.test(await status()) && /reverse.*70%/.test(await read()), 'last request is still active'); const end = await angle(); await p.waitForTimeout(250); ok(await angle() === end, 'animation has ended');
+    ok(/0 s to 0\.5 s: spin in reverse at 70%/.test(await run.locator('ol').innerText()), 'the same information in words');
+    await w.getByRole('button', { name: 'Check code' }).click(); ok(/does not match the goal/.test(await w.locator('.rlw-stage:visible > .rlw-feedback').innerText()) && /Playback finished/.test(await status()), 'checking leaves the run alone');
+    // unsupported and malformed input clears the old result and says why
+    for (const [src, why] of [['Motor1.spin(forward, 30, percent);\nwait(1, seconds);\nMotor1.stop(hold);', /only checks stop\(\)/], ['Motor1.spin(forward, 30, percent)\nwait(1, seconds);', /Line 1: this statement is missing/], ['wait(99, seconds);', /up to 60 seconds/]]) {
+      await ta.fill('Motor1.spin(forward, 30, percent);\nwait(1, seconds);'); await go(); await ta.fill(src); await go(); ok(/Nothing was played/.test(await status()) && why.test(await status()) && !await run.locator('.rlw-run-view').isVisible() && await d('running') === 'false', 'not played: ' + src.split('\n').pop());
+    }
+    // stops on request, on an edit, on reset and on a stage change
+    const start = async () => { await ta.fill('Motor1.spin(forward, 50, percent);\nwait(5, seconds);'); await go(); await at(.1); };
+    await start(); await run.getByRole('button', { name: 'Stop playback' }).click(); const held = await angle(); await p.waitForTimeout(200); ok(await angle() === held && /You stopped the playback/.test(await status()), 'stop button');
+    await start(); await ta.press('End'); await ta.pressSequentially(' '); ok(await d('running') === 'false', 'edit stops'); await start(); await w.getByRole('button', { name: 'Reset' }).click(); ok(await d('running') === 'false' && await status() === '', 'reset stops and clears');
+    await start(); await w.getByRole('button', { name: 'Previous' }).click(); ok(await d('running') === 'false', 'stage change stops'); await w.getByRole('button', { name: 'Next' }).click(); ok(await status() === '' && /wait\(5/.test(await ta.inputValue()), 'and keeps the code');
+    ok(!p.errors.length, 'console: ' + p.errors);
+    // leaving and coming back
+    await start(); await p.goto(ROADMAP); await p.goBack(); await p.waitForLoadState('load'); await p.waitForTimeout(300); ok(await p.locator('.rlw-explorer').count() === 1 && await p.locator('.rlw-ed').count() === 4, 'widgets are built once after going back'); ok(await p.locator('.rlw-ed').evaluateAll(e => e.every(x => x.querySelectorAll('.rlw-ed-line').length === x.querySelector('textarea').value.split('\n').length)), 'numbers match the text after going back'); await p.context().close();
+    const r = await open({ reducedMotion: 'reduce' }); const rw = r.locator('#command-reference'); await rw.getByRole('button', { name: '3. Optional challenge' }).click(); await rw.locator('textarea:visible').fill('Motor1.spin(forward, 50, percent);\nwait(1, seconds);\nMotor1.stop();'); await rw.getByRole('button', { name: 'Run my code' }).focus(); await r.keyboard.press('Enter'); await r.waitForTimeout(700);
+    ok(/rotate\(0 /.test(await rw.locator('.rlw-wheel').getAttribute('transform')) && /0\.5 s/.test(await rw.locator('.rlw-ex-read').innerText()) && /forward[\s\S]*50%/.test(await rw.locator('.rlw-ex-read').innerText()), 'reduced motion: no turning, text still updates'); await r.context().close();
   });
 
   await section('without JavaScript', async () => {
@@ -245,7 +342,7 @@ const ok = (cond, msg) => { if (cond) passes++; else { fails++; console.log('FAI
           const small = await p.locator('.md-content :is(.rlw-btn,.rlw-q-option,summary):visible').evaluateAll(e => e.filter(x => x.getBoundingClientRect().height < 43.5).map(x => x.textContent.slice(0, 20)));
           ok(!small.length, `${width} small targets: ${small}`);
         }
-        if (width === 390 && !mode) { const a = await p.locator('.rlw-ex-stage').boundingBox(), b = await p.locator('.rlw-explorer .rlw-controls').boundingBox(), c = await p.locator('.rlw-ex-code').boundingBox(); ok(b.y + b.height - c.y < 700, 'code, wheel and controls share a phone screen: ' + (b.y + b.height - c.y) + ' ' + a.height); }
+        if (width === 390 && !mode) { const a = await p.locator('.rlw-explorer .rlw-ex-stage').boundingBox(), b = await p.locator('.rlw-explorer .rlw-controls').boundingBox(), c = await p.locator('.rlw-ex-code').boundingBox(); ok(b.y + b.height - c.y < 700, 'code, wheel and controls share a phone screen: ' + (b.y + b.height - c.y) + ' ' + a.height); }
         await p.context().close();
       }
     }
@@ -278,6 +375,7 @@ const ok = (cond, msg) => { if (cond) passes++; else { fails++; console.log('FAI
       await p.locator('.rlw-explorer').getByRole('button', { name: 'Step', exact: true }).click(); await p.waitForTimeout(1100);
       await p.locator('button.rlw-term').first().click(); await scan(p, name + ' P1 with feedback, popup and open details');
       await p.locator('#command-reference').getByRole('button', { name: 'Next' }).click(); await p.locator('[data-widget=code-views]').getByRole('button', { name: 'Next' }).click(); await scan(p, name + ' P1 later stage and view');
+      const cp = p.locator('#command-reference'); await cp.getByRole('button', { name: 'Next' }).click(); await p.locator('[data-widget=code-views]').getByRole('button', { name: 'Next' }).click(); await cp.locator('textarea:visible').fill('Motor1.spin(forward, 50, percent);\nwait(9, seconds);'); await cp.getByRole('button', { name: 'Check code' }).click(); await cp.locator('.rlw-more:visible summary').click(); await cp.getByRole('button', { name: 'Run my code' }).click(); await scan(p, name + ' P1 challenge running, added lines');
       for (const [url, act] of [[ROADMAP], [ROADMAP, q => q.locator('#roadmap-p1 .rlw-node-link').click()], [BASE + 'programming/topics/p2/'], [BASE + 'reference/math/'], [BASE]]) {
         await p.goto(url); if (act) await act(p); await p.evaluate(AXE); await scan(p, `${name} ${url.slice(BASE.length) || 'home'}${act ? ' dialog' : ''}`);
       }

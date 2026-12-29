@@ -15,13 +15,19 @@
 .rlw-feedback[data-kind="error"], .rlw-feedback[data-kind="goal"] { border-color:var(--rlw-bad); }
 .rlw-feedback[data-kind="hint"] { border-color:var(--rlw-link); }
 .md-typeset .rlw-feedback p { margin:.15rem 0; }
+.md-typeset details.rlw-more { margin:.3rem 0 0; padding:0; border:0; background:none; box-shadow:none; font-size:inherit; }
+.md-typeset .rlw-more > summary { display:flex; align-items:center; gap:.4rem; width:fit-content; min-height:44px; margin:0; padding:0 .4rem 0 0; background:none; color:var(--rlw-link); font-weight:600; font-size:.76rem; }
+.md-typeset .rlw-more > summary::before { content:"\25B8" / ""; position:static; width:auto; height:auto; margin:0; background:none; mask-image:none; } .md-typeset .rlw-more[open] > summary::before { content:"\25BE" / ""; }
+.md-typeset .rlw-more > summary::after { display:none; }
 .md-typeset :is(.rlw-optional,.rlw-glossary,.rlw-example,.rlw-q-answer,details.rlw-view-code,.rlw-nojs details) { margin:1rem 0; padding:0 .8rem; border:1px solid var(--rlw-edge); border-radius:.4rem; background:var(--rlw-card); color:var(--rlw-ink); font-size:inherit; }
 .md-typeset :is(.rlw-optional,.rlw-glossary,.rlw-example,.rlw-q-answer,.rlw-nojs details) > summary { display:flex; align-items:center; min-height:44px; margin:0 -.8rem; padding:.3rem 2rem .3rem .8rem; font-weight:600; font-size:.78rem; }
 .md-typeset :is(.rlw-optional,.rlw-glossary,.rlw-example,.rlw-q-answer,.rlw-nojs details) > summary::before { display:none; }
 .md-typeset :is(.rlw-optional,.rlw-glossary,.rlw-example,.rlw-q-answer,.rlw-nojs details) > summary::after { top:calc(50% - .5rem); }
 
 /* ---------- term reminders ---------- */
-.md-typeset .rlw-term { display:inline; padding:0; border:0; background:none; color:inherit; font:inherit; letter-spacing:inherit; text-decoration:underline dotted var(--rlw-link) 2px; text-underline-offset:.22em; cursor:help; }
+/* One look for every defined term, in every lesson: accent colour plus a dotted underline. Ordinary links have no dots. */
+.md-typeset .rlw-term { display:inline; padding:0; border:0; border-radius:.15rem; background:none; color:var(--rlw-link); font:inherit; letter-spacing:inherit; text-decoration:underline dotted var(--rlw-link) 2px; text-underline-offset:.22em; cursor:help; }
+.md-typeset .rlw-term:is(:hover,[aria-expanded="true"]) { background:var(--rlw-plan); text-decoration-style:solid; }
 .rlw-pop { position:absolute; z-index:3; box-sizing:border-box; width:max-content; max-width:min(17rem,calc(100vw - 16px)); padding:.5rem .7rem; border:1px solid var(--rlw-edge); border-radius:.35rem; background:var(--rlw-card); color:var(--rlw-ink); box-shadow:0 .3rem 1.2rem #0005; font-size:.76rem; line-height:1.5; }
 
 /* ---------- question sets ---------- */
@@ -47,8 +53,10 @@
 /* ---------- motor program explorer ---------- */
 .rlw-explorer { margin:1.2rem 0; padding:1rem; border:1px solid var(--rlw-line); border-radius:.5rem; background:var(--rlw-surface); }
 .rlw-ex-code { padding:.3rem 0; border-radius:.3rem; background:var(--rlw-page); font-family:var(--md-code-font-family); font-size:.74rem; line-height:2.1rem; }
-.rlw-ex-line { position:relative; padding:.05rem .5rem .05rem 1.6rem; border-left:4px solid transparent; }
+.rlw-ex-code { counter-reset:rlw-line; }
+.rlw-ex-line { position:relative; counter-increment:rlw-line; padding:.05rem .5rem .05rem 2.6rem; border-left:4px solid transparent; }
 .rlw-ex-line.is-active { background:var(--rlw-active); border-left-color:var(--rlw-active-edge); }
+.rlw-ex-num::before { content:counter(rlw-line) / ""; position:absolute; left:1.4rem; width:.8rem; color:var(--rlw-muted); text-align:right; user-select:none; }
 .rlw-ex-line::before { position:absolute; left:.35rem; font-family:system-ui,sans-serif; }
 .rlw-ex-line.is-active::before { content:"\25B6" / "Running:"; color:var(--rlw-active-edge); }
 .rlw-ex-line.is-done::before { content:"\2713" / "Done:"; color:var(--rlw-ok); }
@@ -95,7 +103,28 @@
 .rlw-steps { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.9rem; }
 .md-typeset .rlw-goal { margin:0 0 .8rem; }
 .rlw-pr-label { display:block; margin:.8rem 0 .3rem; font-size:.76rem; font-weight:600; }
-.rlw-pr-text { box-sizing:border-box; display:block; width:100%; padding:.6rem .7rem; border:1px solid var(--rlw-edge); border-radius:.3rem; background:var(--rlw-page); color:var(--rlw-ink); font-family:var(--md-code-font-family); font-size:max(.74rem,14px); line-height:1.6; tab-size:4; resize:vertical; }
+.rlw-ed { display:grid; grid-template-columns:minmax(0,1fr); max-height:70vh; overflow:hidden auto; border:1px solid var(--rlw-edge); border-radius:.3rem; background:var(--rlw-page); counter-reset:rlw-line; }
+/* The textarea and the numbered copy behind it share one grid cell and must keep identical text metrics, or wrapped lines drift apart. */
+.rlw-ed-lines, .rlw-pr-text { grid-area:1 / 1; box-sizing:border-box; display:block; width:100%; min-width:0; margin:0; padding:.6rem .5rem .6rem 2.4rem; border:0; font-family:var(--md-code-font-family); font-size:max(.74rem,14px); font-weight:400; line-height:1.6; letter-spacing:normal; word-spacing:normal; text-align:left; text-indent:0; tab-size:4; white-space:pre-wrap; overflow-wrap:break-word; word-break:normal; }
+.rlw-pr-text { position:relative; overflow:hidden; resize:none; background:transparent; color:var(--rlw-ink); }
+.rlw-pr-text:focus-visible { outline-offset:-2px; border-radius:.3rem; }
+.rlw-ed-lines { user-select:none; pointer-events:none; color:var(--rlw-muted); }
+.rlw-ed-line { position:relative; counter-increment:rlw-line; }
+.rlw-ed-line > span { visibility:hidden; }
+.rlw-ed-line::before { content:counter(rlw-line) / ""; position:absolute; left:-2.3rem; width:1.55rem; text-align:right; }
+.rlw-ed-line:is(.is-issue,.is-run)::after { content:""; position:absolute; z-index:-1; inset:0 -.5rem 0 -2.4rem; background:var(--rlw-active); box-shadow:inset 4px 0 0 var(--rlw-active-edge); }
+.rlw-ed-line.is-issue:not(.is-run)::after { background:var(--rlw-plan); box-shadow:inset 4px 0 0 var(--rlw-bad); } /* running lines keep the explorer's yellow */
+.rlw-ed-lines { isolation:isolate; }
+.rlw-ed-line:is(.is-issue,.is-run)::before { color:var(--rlw-ink); font-weight:600; }
+.md-typeset .rlw-pr-old { margin:.4rem 0 0; font-size:.7rem; color:var(--rlw-muted); }
+.md-typeset .rlw-code { margin:.2rem 0 .8rem; } .rlw-code code { counter-reset:rlw-line; }
+.rlw-code-line { counter-increment:rlw-line; }
+
+/* ---------- run my code (optional challenge) ---------- */
+.rlw-run { margin-top:1rem; padding-top:.2rem; border-top:1px solid var(--rlw-line); }
+.rlw-run-view { display:grid; gap:.8rem; margin-top:.8rem; } .rlw-run-view[hidden] { display:none; }
+.rlw-run .rlw-ex-stage { max-width:16rem; } .rlw-run .rlw-ex-svg { max-height:34vh; }
+.md-typeset .rlw-run-words { font-size:.76rem; } .md-typeset .rlw-run-words p { margin:0; font-weight:600; } .md-typeset .rlw-run-words ol { margin:.2rem 0 0 1.4rem; } .md-typeset .rlw-run-words li { margin:.1rem 0; }
 .rlw-practice .rlw-controls { margin-top:.6rem; }
 .md-typeset .rlw-pr-tip { margin:.8rem 0 0; font-size:.68rem; color:var(--rlw-muted); }
 .md-typeset .rlw-ref-title { margin:0; font-size:.76rem; font-weight:600; }
@@ -110,6 +139,13 @@
 .rlw-strip-rev { background:var(--rlw-active); }
 .rlw-strip-time { position:relative; margin-top:.2rem; } .rlw-strip-time span:last-child { position:absolute; right:0; }
 
+/* ---------- line numbers in shown code ----------
+   Drawn by CSS, so they are never part of the text: copying, selecting and screen readers get only the code. One number per
+   source line, blank lines and comments included. An excerpt can start at its real line with style="--rlw-line-start:79". */
+.md-typeset .highlight pre > code { counter-reset:rlw-line var(--rlw-line-start,0); }
+.md-typeset pre > code > span[id^="__span-"] { counter-increment:rlw-line; }
+.md-typeset pre > code > span[id^="__span-"]:not(:has(> .hll))::before, .md-typeset pre > code .hll::before, .rlw-code-line::before { content:counter(rlw-line) / ""; display:inline-block; min-width:2ch; margin-right:1.4ch; color:var(--rlw-muted); text-align:right; user-select:none; }
+
 /* ---------- code views ---------- */
 .rlw-views { margin:1.2rem 0; }
 .rlw-views.is-ready { padding:.9rem 1rem 1rem; border:1px solid var(--rlw-line); border-radius:.5rem; background:var(--rlw-surface); }
@@ -117,6 +153,12 @@
 .is-ready .rlw-view .highlight code { background:var(--rlw-page); }
 .md-typeset .rlw-view-code pre > code { max-height:20rem; overflow:auto; }
 .md-typeset .rlw-view .hll { background:var(--rlw-active); }
+/* Lines a lesson adds to a program: highlighted, with a + in the number column and a visible label above the code. */
+.md-typeset .rlw-added-label { display:flex; align-items:center; gap:.5rem; width:fit-content; margin:.6rem 0 0; padding:.15rem .6rem; border-left:4px solid var(--rlw-active-edge); background:var(--rlw-active); font-size:.74rem; font-weight:600; }
+.md-typeset .rlw-added-label + .highlight { margin-top:.4rem; }
+.md-typeset .rlw-added pre > code > span[id^="__span-"]:not(:has(> .hll))::before { content:counter(rlw-line) "\a0" / ""; }
+.md-typeset .rlw-added .hll { box-shadow:inset 4px 0 0 var(--rlw-active-edge); }
+.md-typeset .rlw-added pre > code .hll::before { content:counter(rlw-line) "+" / ""; color:var(--rlw-ink); font-weight:700; }
 
 /* ---------- hardware, Devices and code map ---------- */
 .rlw-map-wrap { margin:1.2rem 0; container-type:inline-size; }
@@ -175,13 +217,14 @@
 
 /* ---------- small screens ---------- */
 .rlw-map-code .md-code__nav, .rlw-q .md-code__nav { display:none; }
+.md-typeset .rlw-map-code pre > code > span[id^="__span-"]::before { content:none !important; } /* one command inside a diagram: no number, so the whole command fits */
 @media (max-width:480px) {
   .rlw-explorer, .rlw-qs.is-ready, .rlw-views.is-ready, .rlw-practice.is-ready { padding:.8rem .7rem; }
   .rlw-explorer .rlw-controls { gap:.3rem; }
   .md-typeset .rlw-explorer .rlw-btn { flex:1 1 auto; padding:.3rem .35rem; }
   .md-typeset .rlw-steps .rlw-btn { flex:1 1 auto; padding:.3rem .5rem; }
-  .rlw-ex-line { padding-left:1.35rem; }
-  .rlw-pr-text { padding:.5rem .4rem; }
+  .rlw-ex-line { padding-left:2.15rem; }
+  .rlw-ex-num::before { left:1.15rem; width:.65rem; }
   .md-typeset .rlw-ref :is(tr,td):is(tr,td) { display:block; }
   .md-typeset .rlw-ref td + td { padding-top:0; border-top:0; }
   .md-typeset .rlw-q pre > code { padding-left:.2rem; padding-right:.2rem; }

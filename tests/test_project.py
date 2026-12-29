@@ -131,6 +131,11 @@ class ProjectTests(unittest.TestCase):
         first,last=map(int,re.search(r'hl_lines="(\d+)-(\d+)"',views).groups())
         self.assertEqual('\n'.join(full.split('\n')[first-1:last]),empty)
         self.assertGreaterEqual(text.count(program),2)
+        # The excerpts keep the project's line numbers, and exactly the added lines are highlighted and labelled.
+        self.assertEqual(re.findall(r'--rlw-line-start:(\d+)',views),[str(first-1)]*2)
+        a,b=map(int,re.findall(r'hl_lines="(\d+)-(\d+)"',views)[1])
+        self.assertEqual([l.strip() for l in filled.split('\n')[a-1:b]],program.split('\n'))
+        self.assertIn(f'Added instructions: lines {first-1+a} to {first-1+b}</p>',views)
         self.assertNotRegex(re.sub(r'<svg.*?</svg>','',text,flags=re.S),r'\b25\b')
     def test_p1_structure(self):
         import re
@@ -142,6 +147,12 @@ class ProjectTests(unittest.TestCase):
         blocks=re.findall(r'<ol class="rlw-q-options"[^>]*>.*?</ol>',text,re.S);self.assertEqual(len(blocks),text.count('rlw-q-options'))
         for block in blocks:
             self.assertEqual(block.count('data-correct'),1);self.assertEqual(block.count('<li'),block.count('rlw-fb'))
+        # A wrong option gives a clue first and keeps its stronger help apart; it never names the right option.
+        for item in re.findall(r'<li( data-correct)?>(.*?)</li>',''.join(blocks),re.S):
+            self.assertEqual('rlw-more' in item[1],not item[0],item[1])
+            if not item[0]:
+                self.assertNotRegex(item[1].split('rlw-fb',1)[1],r'(?i)other way around|correct answer|answer is|option [abc]')
+                self.assertIn('?',item[1].split('rlw-more')[0].split('rlw-fb')[1],item[1])
         # Anchors shared from the first preview still resolve.
         for old in('topics-covered','make-a-motor-move-with-code','read-your-first-instructions'):self.assertIn(f'id="{old}"',text)
     @unittest.skipUnless(__import__('shutil').which('node'),'node not installed')

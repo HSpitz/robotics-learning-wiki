@@ -1,13 +1,27 @@
-# Status — 2026-12-29: R1 planning, P2 paused
+# Status — 2026-12-29: P1 refinements in review, R1 planning, P2 paused
 
 ## Current state and next action
 
+- **P1 refinements from learner feedback (issue #18, D42) are in a pull request for Hunter's review.** Not merged and not live. See the section below.
 - **P1 First Robot Program is merged and published.** PR #8 was merged on 2026-12-23 with Hunter's approval (issues #7, #9 and #10 closed). The GitHub Pages deployment of that merge succeeded. ChatGPT opened the published lesson and stepped through the explorer.
 - **PR #12 merged and closed #11.** The revised roadmap and P1 link are live. The link checker and report workflow are on main. ChatGPT independently reran the 13 link tests successfully. The post-merge artifact was not independently inspected.
 - **Issue #15 (D37, D38) closed with merged PR #16.** Hunter approved the merge on 2026-12-28. The GitHub Pages deployment runs after the merge; check it separately. P1 → R1 → P2 → A1 → A3 → R2 → R3 → R4 supersedes the historical order below.
 - **Next lesson: R1 Motors & Drivetrains.** Review the streamlined plan with Hunter. See D40–D41. P2 is paused. Resume later from CONTENT_GUIDE and the private DriveLab.html prototype. Its JS exercise checks ran, but visual browser and hardware review remain outstanding. No R1/P2 lesson or prototype implementation approved.
 - **D34 evidence.** Hunter reported a successful Build in https://codev5.vex.com/ (4.68.1). Inspected the export. Six individual motors in Devices, two manual groups of three above main, direct commands, braking, a shared drivetrain distance command and direct control again. The four-motor wizard also generated two groups internally. The Motor Group wizard requires selecting a port before naming. No robot tests. Check the exact four-motor teaching example during lesson QA, measured calibration in A1 and smartdrive in A3. P2 examples remain open for review.
 - **Still worth checking by a person:** the roadmap and P1 on a real phone and in Safari, and P1's optional hardware steps once.
+
+## P1 refinements from learner feedback (issue #18) — in review
+
+- **Placement and numbers:** the third project view highlights only the spin, wait and stop lines, with a `+` beside their numbers and the label "Added instructions: lines 84 to 86". Shown programs, the explorer, editors and solutions have line numbers. The two `main()` excerpts keep the numbers of the full project (from line 80).
+- **Practice layout:** "Command reference · Examples" sits above the stages, and each goal sits directly above its editor.
+- **Checker:** compares requested motion, so two waits can equal one. It separates C++ errors, code it cannot check, exercise requirements and motion. `stop(brake)` is now "only checks stop() with nothing between the parentheses", not a mistake. Diagnostics name and mark the source line of the problem, also inside a statement that spans several lines.
+- **Feedback:** every wrong option and every goal mismatch gives a clue first and stronger help under "More help".
+- **Terms:** one dotted, accent-coloured style that also opens on keyboard focus. Four more reminders, and 11 of the 15 glossary definitions reworded in plainer language.
+- **Run my code:** included. It fitted the existing design and did not need new architecture (one new script, `program-player.js`).
+- **Choices to review:** the reworded glossary definitions; the short names `fwd`, `rev` and `sec` are accepted like `pct`; the single command inside the device diagram has no line number, so that it fits.
+- **Tests run locally (zensical 0.1.7, Python 3.13, Playwright Chromium, axe-core 4.14.1):** `sync.py --check` (64 nodes, no cycles); 29 unit tests, including about 90 checker, comparison and playback cases; `node --check`; clean builds for the `/robotics-learning-wiki/` prefix and a root address, each with 9931 local references and 0 problems; `tests/browser/lesson.test.js` 305 of 305 checks on both builds. New checks cover number alignment after paste, wrapping, typing, resizing, 200% text and WCAG text spacing at 320 to 1280 px, copying, terms by keyboard and touch, the challenge playback (the goal with its stopped second, wrong attempts, unsupported and malformed code, stop, edit, reset, stage change, reduced motion) and axe scans in both themes
+- **Sources checked:** the VEX motor and control pages listed in RESEARCH.md (`stop` with an optional `coast`, `brake` or `hold`; `wait` uses milliseconds when no unit is given).
+- **Not verified:** real phones, Safari and Firefox, screen readers, any robot code or hardware. Instant navigation is not enabled on this site, so ordinary navigation and the Back button were tested instead.
 
 ## Motors before variables (issue #15) — merge approved by Hunter 2026-12-28
 
